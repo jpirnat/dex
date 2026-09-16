@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Middleware;
 
-use DateTime;
+use DateTimeImmutable;
 use Jp\Dex\Application\CookieNames;
 use Jp\Dex\Domain\BattleData\Usage\UsageQueriesInterface;
 use Jp\Dex\Domain\Formats\FormatId;
@@ -60,7 +60,7 @@ final readonly class CurrentStatsMiddleware implements MiddlewareInterface
         $month = $this->usageQueries->getNewest($format->id);
         if ($month === null) {
             // This format has no data ever, so it doesn't matter what month we use.
-            $month = new DateTime('-1 month');
+            $month = new DateTimeImmutable('-1 month');
         }
 
         // Set the attributes.

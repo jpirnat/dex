@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Middleware;
 
-use DateTime;
+use DateTimeImmutable;
 use Dflydev\FigCookies\FigResponseCookies;
 use Dflydev\FigCookies\SetCookie;
 use Jp\Dex\Application\CookieNames;
@@ -73,7 +73,7 @@ final readonly class LanguageMiddleware implements MiddlewareInterface
         if ($setNewLanguage) {
             $setCookie = SetCookie::create(CookieNames::LANGUAGE);
             $setCookie = $setCookie->withValue((string) $languageId);
-            $setCookie = $setCookie->withExpires(new DateTime('+5 years'));
+            $setCookie = $setCookie->withExpires(new DateTimeImmutable('+5 years'));
             $setCookie = $setCookie->withPath('/');
             $response = FigResponseCookies::set($response, $setCookie);
         }

@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models;
 
-use DateTime;
+use DateTimeImmutable;
 use Jp\Dex\Domain\BattleData\Usage\UsageQueriesInterface;
 
 final class StatsIndexModel
 {
-    /** @var DateTime[] $months */
+    /** @var DateTimeImmutable[] $months */
     private(set) array $months = [];
 
 

@@ -5,7 +5,7 @@ namespace Jp\Dex\Domain\BattleData\Trends\Generators;
 
 use DateInterval;
 use DatePeriod;
-use DateTime;
+use DateTimeImmutable;
 use Jp\Dex\Domain\BattleData\Trends\Lines\TrendPoint;
 use Jp\Dex\Domain\BattleData\Usage\UsageQueriesInterface;
 use Jp\Dex\Domain\Formats\FormatId;
@@ -22,7 +22,7 @@ final readonly class TrendPointCalculator
      *
      * @param float[] $usageDatas
      */
-    private function getFirstDate(array $usageDatas, FormatId $formatId): DateTime
+    private function getFirstDate(array $usageDatas, FormatId $formatId): DateTimeImmutable
     {
         if ($usageDatas === []) {
             // If there's no usage data for this request, let's default our
@@ -31,13 +31,13 @@ final readonly class TrendPointCalculator
 
             if ($month === null) {
                 // If the format has no usage data at all, just do this.
-                return new DateTime('first day of last month');
+                return new DateTimeImmutable('first day of last month');
             }
 
             return $month;
         }
 
-        return new DateTime(array_key_first($usageDatas));
+        return new DateTimeImmutable(array_key_first($usageDatas));
     }
 
     /**
@@ -46,7 +46,7 @@ final readonly class TrendPointCalculator
      *
      * @param float[] $usageDatas
      */
-    private function getFinalDate(array $usageDatas, FormatId $formatId): DateTime
+    private function getFinalDate(array $usageDatas, FormatId $formatId): DateTimeImmutable
     {
         if ($usageDatas === []) {
             // If there's no usage data for this request, let's default our
@@ -55,13 +55,13 @@ final readonly class TrendPointCalculator
 
             if ($month === null) {
                 // If the format has no usage data at all, just do this.
-                return new DateTime('first day of last month');
+                return new DateTimeImmutable('first day of last month');
             }
 
             return $month;
         }
 
-        return new DateTime(array_key_last($usageDatas));
+        return new DateTimeImmutable(array_key_last($usageDatas));
     }
 
     /**
@@ -89,7 +89,7 @@ final readonly class TrendPointCalculator
 
         $trendPoints = [];
 
-        /** @var DateTime $date */
+        /** @var DateTimeImmutable $date */
         foreach ($period as $date) {
             $month = $date->format('Y-m-d');
 

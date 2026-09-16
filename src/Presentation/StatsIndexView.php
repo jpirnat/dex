@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use DateTime;
+use DateTimeImmutable;
 use Jp\Dex\Application\Models\StatsIndexModel;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -21,7 +21,7 @@ final readonly class StatsIndexView
     {
         // Get months. Sort by year ascending, month ascending.
         $months = $this->statsIndexModel->months;
-        uasort($months, function (DateTime $a, DateTime $b): int {
+        uasort($months, function (DateTimeImmutable $a, DateTimeImmutable $b): int {
             $comparison = $b->format('Y') <=> $a->format('Y');
             if ($comparison) {
                 return $comparison;

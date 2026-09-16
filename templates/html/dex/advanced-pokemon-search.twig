@@ -73,7 +73,7 @@
             </div>
         </div>
 
-        <div class="advanced-search__section">
+        <div class="advanced-search__section" v-if="versionGroup.hasAbilities">
             <div class="advanced-search__section-title" @click="toggleAbilityFilters">
                 <template v-if="!showAbilityFilters">&#9654;</template>
                 <template v-if="showAbilityFilters">&#9660;</template>
@@ -97,7 +97,7 @@
             </div>
         </div>
 
-        <div class="advanced-search__section">
+        <div class="advanced-search__section" v-if="versionGroup.hasBreeding">
             <div class="advanced-search__section-title" @click="toggleBreedingFilters">
                 <template v-if="!showBreedingFilters">&#9654;</template>
                 <template v-if="showBreedingFilters">&#9660;</template>

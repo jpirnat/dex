@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Import\SmogonStats\Extractors;
 
-use DateTime;
+use DateTimeImmutable;
 use Jp\Dex\Domain\Import\SmogonStats\Extractors\Exceptions\InvalidFilenameException;
 use Spatie\Regex\Exceptions\RegexFailed;
 use Spatie\Regex\Regex;
@@ -15,14 +15,14 @@ final readonly class MonthExtractor
      *
      * @throws InvalidFilenameException if $filename is invalid.
      */
-    public function extractMonth(string $filename): DateTime
+    public function extractMonth(string $filename): DateTimeImmutable
     {
         $pattern = '/stats\/(\d+)-(\d+)/';
 
         try {
             $matchResult = Regex::match($pattern, $filename);
 
-            $month = new DateTime('today');
+            $month = new DateTimeImmutable('today');
             $month->setDate(
                 (int) $matchResult->group(1),
                 (int) $matchResult->group(2),

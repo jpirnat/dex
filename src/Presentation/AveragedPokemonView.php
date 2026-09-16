@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use DateTime;
+use DateTimeImmutable;
 use Jp\Dex\Application\Models\AveragedPokemonModel;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -33,8 +33,8 @@ final readonly class AveragedPokemonView
         );
 
         // Get the start and end months.
-        $startMonth = new DateTime("$start-01");
-        $endMonth   = new DateTime("$end-01");
+        $startMonth = new DateTimeImmutable("$start-01");
+        $endMonth   = new DateTimeImmutable("$end-01");
         $startMonth = $this->monthControlFormatter->format($startMonth, $formatter);
         $endMonth   = $this->monthControlFormatter->format($endMonth,   $formatter);
 

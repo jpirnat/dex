@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Infrastructure;
 
-use DateTime;
+use DateTimeImmutable;
 use Jp\Dex\Domain\BattleData\Usage\UsageQueriesInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use PDO;
@@ -17,7 +17,7 @@ final readonly class DatabaseUsageQueries implements UsageQueriesInterface
     /**
      * Get the months that have usage records.
      *
-     * @return DateTime[]
+     * @return DateTimeImmutable[]
      */
     public function getMonths(): array
     {
@@ -31,7 +31,7 @@ final readonly class DatabaseUsageQueries implements UsageQueriesInterface
         $months = [];
 
         while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $month = new DateTime($result['month']);
+            $month = new DateTimeImmutable($result['month']);
 
             $months[] = $month;
         }
@@ -42,7 +42,7 @@ final readonly class DatabaseUsageQueries implements UsageQueriesInterface
     /**
      * Get the month of the oldest instance of data in this format.
      */
-    public function getOldest(FormatId $formatId): ?DateTime
+    public function getOldest(FormatId $formatId): ?DateTimeImmutable
     {
         $stmt = $this->db->prepare(
             'SELECT
@@ -60,13 +60,13 @@ final readonly class DatabaseUsageQueries implements UsageQueriesInterface
             return null;
         }
 
-        return new DateTime($result['month']);
+        return new DateTimeImmutable($result['month']);
     }
 
     /**
      * Get the month of the newest instance of data in this format.
      */
-    public function getNewest(FormatId $formatId): ?DateTime
+    public function getNewest(FormatId $formatId): ?DateTimeImmutable
     {
         $stmt = $this->db->prepare(
             'SELECT
@@ -84,6 +84,6 @@ final readonly class DatabaseUsageQueries implements UsageQueriesInterface
             return null;
         }
 
-        return new DateTime($result['month']);
+        return new DateTimeImmutable($result['month']);
     }
 }

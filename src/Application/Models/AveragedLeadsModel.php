@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models;
 
-use DateTime;
+use DateTimeImmutable;
 use Jp\Dex\Domain\BattleData\Leads\Averaged\LeadsAveragedPokemonRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Leads\Averaged\LeadsRatedAveragedPokemonRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Usage\Averaged\MonthsCounter;
@@ -55,8 +55,8 @@ final class AveragedLeadsModel
         $this->languageId = $languageId;
 
         // Get the start month and end month.
-        $start = new DateTime("$start-01");
-        $end = new DateTime("$end-01");
+        $start = new DateTimeImmutable("$start-01");
+        $end = new DateTimeImmutable("$end-01");
 
         // Get the format.
         $this->format = $this->formatRepository->getByIdentifier(
