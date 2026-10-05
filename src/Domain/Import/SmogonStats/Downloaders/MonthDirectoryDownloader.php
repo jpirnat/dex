@@ -46,14 +46,14 @@ final readonly class MonthDirectoryDownloader
         $crawler = new Crawler($html, $url);
 
         // Get all the links on the month directory page.
-        $links = $crawler->filterXPath('//a[contains(@href, ".txt.gz")]')->links();
+        $links = $crawler->filterXPath('//a[contains(@href, ".txt")]')->links();
 
         foreach ($links as $link) {
             $url = $link->getUri();
 
             // Remove "https://www.smogon.com/stats/" from the url.
             $filename = str_replace('https://www.smogon.com/stats/', '', $url);
-            $filename = mb_substr($filename, 0, -3); // Remove the ".gz"
+            // $filename = mb_substr($filename, 0, -3); // Remove the ".gz"
 
             try {
                 $response = $this->client->request('GET', $url);
@@ -61,8 +61,8 @@ final readonly class MonthDirectoryDownloader
                 echo "Error: Could not download $url\n";
                 return;
             }
-            $gzData = $response->getBody()->getContents();
-            $contents = gzdecode($gzData);
+            $contents = $response->getBody()->getContents();
+            // $contents = gzdecode($contents);
 
             try {
                 $this->filesystem->write("ignore/stats-mirror/$filename", $contents);

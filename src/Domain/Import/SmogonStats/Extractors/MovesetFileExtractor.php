@@ -154,7 +154,7 @@ final readonly class MovesetFileExtractor
      */
     public function extractNamePercent(string $line): NamePercent
     {
-        $pattern = "/(\w[\w '.%:()-]*?)\s+([+-]?[\d.]+)%/";
+        $pattern = "/(\w[\w '.%:()-]*?)\s+([+-]?[\d.]+|NaN)%/";
 
         try {
             $matchResult = Regex::match($pattern, $line);
@@ -185,7 +185,7 @@ final readonly class MovesetFileExtractor
             . '(\d+)\/'    // SpA
             . '(\d+)\/'    // SpD
             . '(\d+)\s+'   // Spe
-            . '([\d.]+)%/' // Percent
+            . '([\d.]+|NaN)%/' // Percent
         ;
 
         try {
