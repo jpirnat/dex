@@ -13,3 +13,4 @@ id,identifier
 11,opponents-field
 12,users-field
 13,unique
+14,all-allies-except-self

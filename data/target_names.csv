@@ -13,3 +13,4 @@ language_id,target_id,name
 2,11,Opponent's Field
 2,12,User's Field
 2,13,Unique (Depends on the specific move)
+2,14,All Allies (Except Self)
