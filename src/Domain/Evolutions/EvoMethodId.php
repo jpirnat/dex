@@ -102,6 +102,7 @@ final class EvoMethodId extends EntityId
     {
         return in_array($this->value, [
             self::LEVEL_UP_KNOW_MOVE,
+            self::LEVEL_UP_USE_MOVE_SPECIAL,
             self::LEVEL_UP_KNOW_MOVE_EC_ELSE,
             self::LEVEL_UP_KNOW_MOVE_EC_25,
         ]);
