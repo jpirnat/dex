@@ -34,7 +34,6 @@ final readonly class JsonErrorMiddleware implements MiddlewareInterface
         ServerRequestInterface $request,
         RequestHandlerInterface $handler,
     ): ResponseInterface {
-/*
         if ($this->environment !== 'production') {
             // In development environments, we want to see the errors. They can
             // run, but they can't hide!
@@ -44,7 +43,6 @@ final readonly class JsonErrorMiddleware implements MiddlewareInterface
 
             return $handler->handle($request);
         }
-*/
 
         // In production environments, the user should not see PHP errors.
         // Instead, redirect them to our error page.

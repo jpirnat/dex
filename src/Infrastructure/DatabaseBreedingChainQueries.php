@@ -103,12 +103,12 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
         string $excludeEggGroups,
     ): array {
         $stmt = $this->db->query(
-            "SELECT DISTINCT
-                `pokemon_id`
-            FROM `forms`
+            "SELECT
+                `id`
+            FROM `pokemon`
             WHERE `is_battle_only` = 0
-            AND `pokemon_id` <> $pokemonId
-            AND `pokemon_id` IN (
+            AND `id` <> $pokemonId
+            AND `id` IN (
                 # It's in at least one of these egg groups.
                 SELECT
                     `pokemon_id`
@@ -116,7 +116,7 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
                 WHERE `version_group_id` = $versionGroupId
                     AND (`egg_group1_id` IN ($eggGroups) OR `egg_group2_id` IN ($eggGroups))
             )
-            AND `pokemon_id` NOT IN (
+            AND `id` NOT IN (
                 # It's not in any of these egg groups.
                 SELECT
                     `pokemon_id`
@@ -124,7 +124,7 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
                 WHERE `version_group_id` = $versionGroupId
                     AND (`egg_group1_id` IN ($excludeEggGroups) OR `egg_group2_id` IN ($excludeEggGroups))
             )
-            AND `pokemon_id` NOT IN (
+            AND `id` NOT IN (
                 SELECT
                     `id`
                 FROM `pokemon`
@@ -151,11 +151,11 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
         string $excludeEggGroups,
     ): array {
         $stmt = $this->db->query(
-            "SELECT DISTINCT
+            "SELECT
                 `id`
             FROM `pokemon`
             WHERE `is_battle_only` = 0
-            AND `pokemon_id` IN (
+            AND `id` IN (
                 # It's in at least one of these egg groups.
                 SELECT
                     `pokemon_id`
@@ -163,7 +163,7 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
                 WHERE `version_group_id` = $versionGroupId
                     AND (`egg_group1_id` IN ($eggGroups) OR `egg_group2_id` IN ($eggGroups))
             )
-            AND `pokemon_id` IN (
+            AND `id` IN (
                 # It's in at least one other egg group.
                 SELECT
                     `pokemon_id`
@@ -171,7 +171,7 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
                 WHERE `version_group_id` = $versionGroupId
                     AND (`egg_group1_id` NOT IN ($eggGroups) OR `egg_group2_id` NOT IN ($eggGroups))
             )
-            AND `pokemon_id` NOT IN (
+            AND `id` NOT IN (
                 # It's not in any of these egg groups.
                 SELECT
                     `pokemon_id`
@@ -179,7 +179,7 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
                 WHERE `version_group_id` = $versionGroupId
                     AND (`egg_group1_id` IN ($excludeEggGroups) OR `egg_group2_id` IN ($excludeEggGroups))
             )
-            AND `pokemon_id` NOT IN (
+            AND `id` NOT IN (
                 SELECT
                     `id`
                 FROM `pokemon`
