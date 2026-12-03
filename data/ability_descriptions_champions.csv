@@ -14,13 +14,14 @@ version_group_id,language_id,ability_id,name,description
 27,1,13,ノーてんき,あらゆる天気の影響をなくす。
 27,1,14,ふくがん,技の命中率が１．３倍になる。
 27,1,15,ふみん,ねむり　ねむけ状態にならない。
+27,1,16,へんしょく,自分のタイプを　ダメージを受けた\n技のタイプと同じにする。
 27,1,17,めんえき,どく　もうどく状態にならない。
-27,1,18,もらいび,ほのおタイプの技が効かず\n自分はもらいび状態になる。
+27,1,18,もらいび,ほのおタイプの技が効かず\n自分はほのお威力アップ状態になる。
 27,1,19,りんぷん,攻撃の追加効果が効かない。
 27,1,20,マイペース,こんらん状態にならず　いかくも効かない。
 27,1,21,きゅうばん,相手の入れ替えさせる技や道具が効かない。
 27,1,22,いかく,登場した時　相手の攻撃を１段階下げる。
-27,1,23,かげふみ,相手は交代することができなくなる。
+27,1,23,かげふみ,相手は交代することができなくなる。\nゴーストタイプの　ポケモンには効かない。
 27,1,24,さめはだ,接触技を受けると\n相手の最大ＨＰの\n１／８のダメージを与える。
 27,1,26,ふゆう,地面にいないことになり\nじめんタイプの技　まきびし　どくびし\nねばねばネット状態が効かない。
 27,1,27,ほうし,接触技を受けると　３０％の確率で\n相手を　どく　まひ　ねむり状態の\nいずれかにする。\nくさタイプの　ポケモンには効かない。
@@ -36,6 +37,7 @@ version_group_id,language_id,ability_id,name,description
 27,1,38,どくのトゲ,接触技を受けると\n３０％の確率で相手をどく状態にする。
 27,1,39,せいしんりょく,相手の攻撃にひるまず　いかくも効かない。
 27,1,40,マグマのよろい,こおり状態にならない。
+27,1,41,みずのベール,やけど状態にならない。
 27,1,43,ぼうおん,音の技が効かない。
 27,1,44,あめうけざら,あめ状態の時　ターン終わりに\n最大ＨＰの１／１６回復する。
 27,1,45,すなおこし,登場した時から　５ターンの間\nすなあらし状態にする。
@@ -74,10 +76,11 @@ version_group_id,language_id,ability_id,name,description
 27,1,81,ゆきがくれ,ゆき状態の時\n回避率が１．２５倍になる。
 27,1,82,くいしんぼう,ＨＰが１／４以下の時に食べるきのみを\nＨＰが１／２以下の時に食べてしまう。
 27,1,83,いかりのつぼ,相手の攻撃が急所に当たると\n自分の攻撃が６段階目まで上がる。
-27,1,84,かるわざ,持っていた道具がなくなると\n素早さが２倍になる。
+27,1,84,かるわざ,持っていた道具がなくなると\n素早さが２倍になる。\n手持ちに戻ると　２倍になった素早さは\n元に戻る。
 27,1,85,たいねつ,ほのおタイプの技で受けるダメージが\n半減する。やけど状態で受けるダメージも\n半減する。
 27,1,86,たんじゅん,能力変化が通常の２倍になる。
 27,1,87,かんそうはだ,みずタイプの技が効かず　最大ＨＰの１／４回復する\nほのおタイプの技の\n受けるダメージが１．２５倍になる\nあめ状態の時\nターン終わりに最大ＨＰの１／８回復するが\nにほんばれ状態の時\nターン終わりに最大ＨＰの１／８減る。
+27,1,88,ダウンロード,相手の防御と特防の数値を比べて\n防御が高い場合は自分の特攻を\n特防が高い場合は自分の攻撃を１段階上げる。
 27,1,89,てつのこぶし,パンチの技の威力が１．２倍になる。
 27,1,90,ポイズンヒール,どく　もうどく状態になると\nターン終わりにＨＰが減らずに\n最大ＨＰの１／８回復する。
 27,1,91,てきおうりょく,自分と同じタイプの技の威力が\n１．５倍ではなく２倍になる。
@@ -99,12 +102,14 @@ version_group_id,language_id,ability_id,name,description
 27,1,108,よちむ,登場した時　相手の技の中から\n威力の高い技を　１つ読み取る。
 27,1,109,てんねん,相手の能力の変化を無視して攻撃できる。\n相手の能力の変化を無視して攻撃を受ける。\n素早さは無視できない。
 27,1,111,フィルター,効果バツグンの技で\n受けるダメージを３／４にする。
+27,1,112,スロースタート,登場した時から　５ターンの間\n攻撃　素早さが１／２になる。
 27,1,113,きもったま,ノーマルタイプ　かくとうタイプの技を\nゴーストタイプに当てることができる。\nいかくも効かない。
+27,1,114,よびみず,みずタイプの技を自分によせつける。\nその技は効かずに特攻が１段階上がる。
 27,1,115,アイスボディ,ゆき状態の時　ターン終わりに\n最大ＨＰの１／１６回復する。
 27,1,116,ハードロック,効果バツグンの技で\n受けるダメージを３／４にする。
 27,1,117,ゆきふらし,登場した時から　５ターンの間\nゆき状態にする。
 27,1,119,おみとおし,登場した時　相手が持っている道具を\n知ることができる。
-27,1,120,すてみ,自分もダメージを受ける\n技の威力が１．２倍になる。
+27,1,120,すてみ,自分もダメージを受けるか\n外れた時にダメージを受ける\n技の威力が１．２倍になる。
 27,1,124,わるいてぐせ,自分が道具を持っていない時\n接触技を受けると\n相手の道具を盗んでしまう。
 27,1,125,ちからずく,攻撃の追加効果はなくなるが\n１．３倍の威力で技を出すことができる。
 27,1,126,あまのじゃく,能力の変化が逆転し\n上がる時には下がり　下がる時には上がる。
@@ -117,6 +122,7 @@ version_group_id,language_id,ability_id,name,description
 27,1,134,ヘヴィメタル,自分の重さが２倍になる。
 27,1,135,ライトメタル,自分の重さが１／２になる。
 27,1,136,マルチスケイル,ＨＰが満タンの時に\n受けるダメージが半減する。
+27,1,137,どくぼうそう,どく　もうどく状態の時\n物理技の威力が２倍になる。
 27,1,139,しゅうかく,使ったきのみを　ターン終わりに\n５０％の確率で作りだす。にほんばれ\n状態の時　必ず作りだす。
 27,1,140,テレパシー,味方からの攻撃を回避する。
 27,1,141,ムラっけ,ターン終わりに　能力のどれかが２段階上がり\n別のどれかが１段階下がる。
@@ -161,6 +167,7 @@ version_group_id,language_id,ability_id,name,description
 27,1,187,フェアリーオーラ,全員のフェアリータイプの技の\n威力が１．３３倍になる。
 27,1,192,じきゅうりょく,技のダメージを受けると\n防御が１段階上がる。
 27,1,194,ききかいひ,ＨＰが１／２以下になると　手持ちに戻る。
+27,1,195,みずがため,みずタイプの技のダメージを受けると\n防御が２段階上がる。
 27,1,196,ひとでなし,どく　もうどく状態の相手を攻撃すると\n必ず急所に当たる。
 27,1,198,はりこみ,交代で出てきた相手に攻撃する時\n技の威力が２倍になる。
 27,1,199,すいほう,ほのおタイプの技で受けるダメージが\n半減する。みずタイプの技の威力が\n２倍になる。やけど状態にならない。
@@ -170,18 +177,19 @@ version_group_id,language_id,ability_id,name,description
 27,1,204,うるおいボイス,音の技がみずタイプになる。
 27,1,207,サーフテール,エレキフィールド状態の時に\n素早さが２倍になる。
 27,1,209,ばけのかわ,ばけたすがた　の時に技のダメージを受けると\nダメージの代わりに最大ＨＰの１／８を消費し\nばれたすがた　へと変わる。
+27,1,210,きずなへんげ,攻撃で相手を倒すと\n攻撃　特攻　素早さが１段階上がる。\n１回の戦闘で１度しか発動しない。
 27,1,212,ふしょく,はがねタイプ　どくタイプも\nどく　もうどく状態にすることができる。
 27,1,214,じょおうのいげん,自分と味方に対し　相手は先制技を使えない。
 27,1,215,とびだすなかみ,ひんしになる技のダメージを受けると\n相手から受けたそのダメージを返す。
 27,1,218,もふもふ,接触技で受けるダメージが半減する。\nほのおタイプの技で受けるダメージは\n２倍になる。
 27,1,221,カーリーヘアー,接触技を受けると\n相手の素早さを１段階下げる。
-27,1,222,レシーバー,倒された味方の特性と同じ特性になる。
+27,1,222,レシーバー,場にいる味方が倒されると\nその味方と同じ特性になる。
 27,1,226,エレキメイカー,登場した時から\n５ターンの間　全体の場を\nエレキフィールド状態にする。
 27,1,227,サイコメイカー,登場した時から\n５ターンの間　全体の場を\nサイコフィールド状態にする。
 27,1,229,グラスメイカー,登場した時から\n５ターンの間　全体の場を\nグラスフィールド状態にする。
 27,1,236,リベロ,登場するたび　１回だけ\n自分が出す技と同じタイプに変化する。
 27,1,240,ミラーアーマー,自分が受ける能力を下げる効果を受けずに\n相手に跳ね返す。
-27,1,242,すじがねいり,技を引き受ける特性や技の影響を無視する。
+27,1,242,すじがねいり,技を引き受ける特性や技の影響を無視する。\n相手の　みがわりを\n無視して技を使うことができる。
 27,1,244,パンクロック,音の技の威力が１．３倍になり\n音の技で受けるダメージが半減する。
 27,1,245,すなはき,技のダメージを受けた時から　５ターンの間\nすなあらし状態にする。
 27,1,247,じゅくせい,食べるきのみの効果が２倍になる。
@@ -193,17 +201,21 @@ version_group_id,language_id,ability_id,name,description
 27,1,259,クイックドロウ,３０％の確率で\n同じ優先度の技の中で最初に行動する。
 27,1,260,ふかしのこぶし,接触技を使う時\n相手の守りの効果を無視して\n本来の１／４のダメージを与える。\n相手の守りの効果以外は発動される。
 27,1,261,きみょうなくすり,登場した時に　味方の能力変化を元に戻す。
+27,1,262,トランジスタ,でんきタイプの技の威力が１．３倍になる。
+27,1,263,りゅうのあぎと,ドラゴンタイプの技の威力が１．５倍になる。
 27,1,269,こぼれダネ,技のダメージを受けた時から\n５ターンの間　全体の場を\nグラスフィールド状態にする。
 27,1,270,ねつこうかん,ほのおタイプの技のダメージを受けると\n攻撃が１段階上がる。やけど状態にならない。
 27,1,272,きよめのしお,状態異常にならない。\nゴーストタイプの技で\n受けるダメージが半減する。
 27,1,275,ばんけん,いかくが効かず　攻撃が１段階上がる。\n相手の入れ替えさせる技や道具が効かない。
 27,1,278,マイティチェンジ,手持ちに戻ると　マイティフォルムに変化する。
+27,1,279,しれいとう,登場した時　味方がヘイラッシャだと\nその口の中に入り　攻撃　防御　特攻\n特防　素早さを２段階上げる。
 27,1,280,でんきにかえる,技のダメージを受けると\nでんき威力アップ状態になる。
 27,1,283,おうごんのからだ,相手からの変化技が効かない。
 27,1,290,びんじょう,相手の能力が上がった時\n自分も同じように能力が上がる。
 27,1,291,はんすう,きのみを食べた次のターン終わりに\nまた同じきのみを１度だけ食べる。
 27,1,292,きれあじ,切る技の威力が１．５倍になる。
 27,1,293,そうだいしょう,登場した時　その戦闘で倒された手持ちの\nポケモン１匹につき　技の威力が１０％上がる。\n最大で５０％まで上がる。
+27,1,294,きょうえん,登場した時　味方にかかっている能力変化を\n自分にもかける。
 27,1,295,どくげしょう,物理技のダメージを受けると\n相手の場を　どくびし状態にする。
 27,1,296,テイルアーマー,自分と味方に対し　相手は先制技を使えない。
 27,1,297,どしょく,じめんタイプの技が効かず\n最大ＨＰの１／４回復する。
@@ -216,6 +228,7 @@ version_group_id,language_id,ability_id,name,description
 27,1,316,ほのおのたてがみ,ほのおタイプの技の威力が１．５倍になる。
 27,1,318,とびだすハバネロ,技のダメージを受けると\n相手をやけど状態にする。
 27,1,319,はどうのぼうご,接触技で受けるダメージが半減する。
+27,1,320,とくじょう,登場した時　特攻が１段階上がる。
 27,2,1,Stench,"When the Pokémon deals damage with its moves, there is a\n10% chance that targets will flinch."
 27,2,2,Drizzle,Summons rain for 5 turns when the Pokémon enters a battle.
 27,2,3,Speed Boost,Boosts the Pokémon’s Speed stat by 1 stage at the end of\nevery turn. The Speed stat will not be boosted on the turn\nthat the Pokémon switches into battle.
@@ -231,13 +244,14 @@ version_group_id,language_id,ability_id,name,description
 27,2,13,Cloud Nine,Eliminates the effects of weather.
 27,2,14,Compound Eyes,Boosts the accuracy of the Pokémon’s moves by 30%.
 27,2,15,Insomnia,The Pokémon cannot become drowsy or be put to sleep.
+27,2,16,Color Change,The Pokémon becomes the same type as the move that it\ntook damage from.
 27,2,17,Immunity,The Pokémon cannot be poisoned or badly poisoned.
-27,2,18,Flash Fire,"Fire-type moves do not work on the Pokémon. Instead, they\ngive the Pokémon the Flash Fire status."
+27,2,18,Flash Fire,"Fire-type moves do not work on the Pokémon. Instead, they\ngive the Pokémon the Fire Boost status."
 27,2,19,Shield Dust,The Pokémon is immune to additional effects from attacks.
 27,2,20,Own Tempo,The Pokémon cannot become confused and is unaffected by\nIntimidate.
 27,2,21,Suction Cups,The Pokémon is unaffected by the moves and held items of\nother Pokémon that would force it to switch out of battle.
 27,2,22,Intimidate,"When the Pokémon enters a battle, it lowers the Attack stats of\nopponents by 1 stage."
-27,2,23,Shadow Tag,Opponents cannot be switched out of battle.
+27,2,23,Shadow Tag,Opponents cannot be switched out of battle. Ghost-type\nPokémon are unaffected.
 27,2,24,Rough Skin,"When the Pokémon is hit by a contact move, the attacker takes\ndamage equal to 1/8 of its max HP."
 27,2,26,Levitate,"The Pokémon floats off the ground, making it immune to\nGround-type moves, as well as the Spikes, Toxic Spikes,\nand Sticky Web statuses."
 27,2,27,Effect Spore,"When the Pokémon is hit by a contact move, the attacker has a\n30% chance of being poisoned, paralyzed, or put to sleep.\nGrass-type Pokémon are unaffected."
@@ -253,6 +267,7 @@ version_group_id,language_id,ability_id,name,description
 27,2,38,Poison Point,"When the Pokémon is hit by a contact move, the attacker has a\n30% chance of being poisoned."
 27,2,39,Inner Focus,The Pokémon never flinches when attacked and is unaffected\nby Intimidate.
 27,2,40,Magma Armor,The Pokémon cannot be frozen.
+27,2,41,Water Veil,The Pokémon cannot be burned.
 27,2,43,Soundproof,The Pokémon is immune to sound-based moves.
 27,2,44,Rain Dish,The Pokémon has 1/16 of its max HP restored at the end of\nevery turn in rain.
 27,2,45,Sand Stream,Summons a sandstorm for 5 turns when the Pokémon enters\na battle.
@@ -291,10 +306,11 @@ version_group_id,language_id,ability_id,name,description
 27,2,81,Snow Cloak,Boosts the Pokémon’s evasiveness by 25% in snow.
 27,2,82,Gluttony,"If the Pokémon is holding a Berry to be eaten when its HP drops\nto 1/4 or less of its max, it will instead eat the Berry when its HP\ndrops to 1/2 or less of its max."
 27,2,83,Anger Point,Boosts the Pokémon’s Attack stat to its sixth stage when the\nPokémon takes a critical hit.
-27,2,84,Unburden,Doubles the Pokémon’s Speed stat when its held item is\nconsumed or lost.
+27,2,84,Unburden,"Doubles the Pokémon’s Speed stat when its held item is\nconsumed or lost. If the Pokémon switches out of battle, its\ndoubled Speed stat returns to its usual value."
 27,2,85,Heatproof,Halves the damage the Pokémon takes from Fire-type moves\nand from being burned.
 27,2,86,Simple,Doubles the Pokémon’s stat changes.
 27,2,87,Dry Skin,"Water-type moves do not work on the Pokémon. Instead, they\nrestore 1/4 of its max HP. However, the Pokémon takes 25%\nmore damage from Fire-type moves. The Pokémon has 1/8 of\nits max HP restored at the end of every turn in rain, but it loses\n1/8 of its max HP at the end of every turn in harsh sunlight."
+27,2,88,Download,Boosts the Pokémon’s Sp. Atk stat by 1 stage if opponents’\nDefense stats are higher than their Sp. Def stats. Boosts the\nPokémon’s Attack stat by 1 stage if opponents’ Sp. Def stats\nare higher than their Defense stats.
 27,2,89,Iron Fist,Boosts the power of the Pokémon’s punching moves by 20%.
 27,2,90,Poison Heal,"If poisoned or badly poisoned, the Pokémon has 1/8 of its max\nHP restored at the end of every turn instead of losing HP."
 27,2,91,Adaptability,Boosts the power of moves of the same type as the Pokémon by\n100% instead of 50%.
@@ -316,7 +332,9 @@ version_group_id,language_id,ability_id,name,description
 27,2,108,Forewarn,"When the Pokémon enters a battle, it identifies the move with\nthe highest power among all the moves the opponents know."
 27,2,109,Unaware,"The Pokémon ignores the target’s stat changes when attacking,\nand ignores the attacker’s stat changes when being attacked.\nIt cannot ignore changes to the Speed stat, however."
 27,2,111,Filter,Reduces the damage the Pokémon takes from supereffective\nmoves by 25%.
+27,2,112,Slow Start,Halves the Pokémon’s Attack and Speed stats for 5 turns when\nthe Pokémon enters a battle.
 27,2,113,Scrappy,The Pokémon can hit Ghost types with Normal- and\nFighting-type moves. It is also unaffected by Intimidate.
+27,2,114,Storm Drain,"The Pokémon draws in all Water-type moves. These moves do\nnot work on the Pokémon. Instead, they boost its Sp. Atk stat by\n1 stage."
 27,2,115,Ice Body,The Pokémon has 1/16 of its max HP restored at the end of\nevery turn in snow.
 27,2,116,Solid Rock,Reduces the damage the Pokémon takes from supereffective\nmoves by 25%.
 27,2,117,Snow Warning,Summons snow for 5 turns when the Pokémon enters a battle.
@@ -334,6 +352,7 @@ version_group_id,language_id,ability_id,name,description
 27,2,134,Heavy Metal,Doubles the Pokémon’s weight.
 27,2,135,Light Metal,Halves the Pokémon’s weight.
 27,2,136,Multiscale,Halves the damage the Pokémon takes while its HP is full.
+27,2,137,Toxic Boost,Doubles the power of the Pokémon’s physical moves if the\nPokémon is poisoned or badly poisoned.
 27,2,139,Harvest,"If the Pokémon has used a Berry, it has a 50% chance of creating\nanother one at the end of every turn. In harsh sunlight, the\nPokémon will definitely create a Berry."
 27,2,140,Telepathy,The Pokémon dodges attacks from its allies.
 27,2,141,Moody,"At the end of every turn, one of the Pokémon’s stats will be\nboosted by 2 stages, but another will be lowered by 1 stage."
@@ -378,6 +397,7 @@ version_group_id,language_id,ability_id,name,description
 27,2,187,Fairy Aura,Boosts the power of the Fairy-type moves of all Pokémon on the\nfield by 33%.
 27,2,192,Stamina,"When the Pokémon takes damage from a move, its Defense stat\nis boosted by 1 stage."
 27,2,194,Emergency Exit,The Pokémon switches out of battle when its HP drops to 1/2 or\nless of its max.
+27,2,195,Water Compaction,"When the Pokémon takes damage from a Water-type move, its\nDefense stat is boosted by 2 stages."
 27,2,196,Merciless,The Pokémon’s attacks become critical hits if the target is\npoisoned or badly poisoned.
 27,2,198,Stakeout,Doubles the power of the Pokémon’s moves when it attacks\ntargets that have just switched into battle.
 27,2,199,Water Bubble,Halves the damage the Pokémon takes from Fire-type moves\nand doubles the power of its Water-type moves. The Pokémon\ncannot be burned.
@@ -387,18 +407,19 @@ version_group_id,language_id,ability_id,name,description
 27,2,204,Liquid Voice,The Pokémon’s sound-based moves become Water-type moves.
 27,2,207,Surge Surfer,Doubles the Pokémon’s Speed stat on Electric Terrain.
 27,2,209,Disguise,"When the Pokémon is in its Disguised Form and would take\ndamage from a move, it loses 1/8 of its max HP instead of\ntaking the damage, then changes into its Busted Form."
+27,2,210,Battle Bond,"When the Pokémon knocks out a target with an attack, its\nAttack, Sp. Atk, and Speed stats are boosted by 1 stage.\nThis Ability is triggered only once per battle."
 27,2,212,Corrosion,The Pokémon can poison or badly poison targets even if they’re\nSteel or Poison types.
 27,2,214,Queenly Majesty,Opponents are unable to use priority moves against the\nPokémon or its allies.
 27,2,215,Innards Out,"When the Pokémon takes damage from a move that knocks it\nout, it deals the same amount of damage to the attacker."
 27,2,218,Fluffy,"Halves the damage the Pokémon takes from contact moves, but\ndoubles the damage taken from Fire-type moves."
 27,2,221,Tangling Hair,"When the Pokémon is hit by a contact move, the attacker’s\nSpeed stat is lowered by 1 stage."
-27,2,222,Receiver,The Pokémon changes its Ability to match that of a\ndefeated ally.
+27,2,222,Receiver,"When an ally on the field is defeated, the Pokémon changes its\nAbility to match that of its ally."
 27,2,226,Electric Surge,Turns the entire field into Electric Terrain for 5 turns when the\nPokémon enters a battle.
 27,2,227,Psychic Surge,Turns the entire field into Psychic Terrain for 5 turns when the\nPokémon enters a battle.
 27,2,229,Grassy Surge,Turns the entire field into Grassy Terrain for 5 turns when the\nPokémon enters a battle.
 27,2,236,Libero,Changes the Pokémon’s type to the type of the move it’s\nabout to use. This works only once per time the Pokémon\nenters battle.
 27,2,240,Mirror Armor,"Instead of being affected by stat-lowering effects, the Pokémon\nbounces them back at whichever Pokémon caused them."
-27,2,242,Stalwart,The Pokémon ignores the effects of Abilities and moves that\ndraw in moves.
+27,2,242,Stalwart,"The Pokémon ignores the effects of Abilities and moves that\ndraw in moves. When using its moves, the Pokémon ignores the\neffects of targets’ substitutes."
 27,2,244,Punk Rock,Boosts the power of the Pokémon’s sound-based moves\nby 30% and halves the damage the Pokémon takes from\nsound-based moves.
 27,2,245,Sand Spit,Summons a sandstorm for 5 turns when the Pokémon takes\ndamage from moves.
 27,2,247,Ripen,Doubles the effects of Berries eaten by the Pokémon.
@@ -410,17 +431,21 @@ version_group_id,language_id,ability_id,name,description
 27,2,259,Quick Draw,The Pokémon’s moves have a 30% chance of going first among\nmoves of the same priority.
 27,2,260,Unseen Fist,"When the Pokémon uses contact moves, it can hit even targets\nthat are protecting themselves, dealing 1/4 of the damage that\nthe move would otherwise deal. Everything aside from the\ntarget’s protective effects is still triggered."
 27,2,261,Curious Medicine,"When the Pokémon enters a battle, it removes all stat changes\nfrom its allies."
+27,2,262,Transistor,Boosts the power of the Pokémon’s Electric-type moves by 30%.
+27,2,263,Dragon’s Maw,Boosts the power of the Pokémon’s Dragon-type moves by 50%.
 27,2,269,Seed Sower,Turns the entire field into Grassy Terrain for 5 turns when the\nPokémon takes damage from moves.
 27,2,270,Thermal Exchange,"When the Pokémon takes damage from a Fire-type move, its\nAttack stat is boosted by 1 stage. The Pokémon cannot be\nburned."
 27,2,272,Purifying Salt,Halves the damage the Pokémon takes from Ghost-type moves.\nThe Pokémon is immune to status conditions.
 27,2,275,Guard Dog,"Intimidate does not work on the Pokémon. Instead, it boosts\nthe Pokémon’s Attack stat by 1 stage. The Pokémon is also\nunaffected by the moves and held items of other Pokémon\nthat would force it to switch out of battle."
 27,2,278,Zero to Hero,The Pokémon changes into its Hero Form when it switches out\nof battle.
+27,2,279,Commander,"When the Pokémon enters a battle, it goes inside the mouth of\nan ally Dondozo if one is on the field. The Dondozo’s Attack,\nDefense, Sp. Atk, Sp. Def, and Speed stats are boosted by 2\nstages."
 27,2,280,Electromorphosis,"When the Pokémon takes damage from a move, it gains the\nElectric Boost status."
 27,2,283,Good as Gold,The Pokémon is immune to status moves used by other Pokémon.
 27,2,290,Opportunist,"When an opponent’s stats are boosted, the Pokémon boosts its\nown stats in the exact same way."
 27,2,291,Cud Chew,"If the Pokémon eats a Berry, it will eat that same Berry once\nmore at the end of the next turn."
 27,2,292,Sharpness,Boosts the power of the Pokémon’s slicing moves by 50%.
 27,2,293,Supreme Overlord,"When the Pokémon enters a battle, the power of its moves is\nboosted by 10% for each Pokémon in its party that has been\ndefeated in the battle already. The maximum boost is 50%."
+27,2,294,Costar,"When the Pokémon enters a battle, it copies an ally’s stat\nchanges."
 27,2,295,Toxic Debris,"When the Pokémon takes damage from a physical move, it\ngives the opponent’s side the Toxic Spikes status."
 27,2,296,Armor Tail,Opponents are unable to use priority moves against the\nPokémon or its allies.
 27,2,297,Earth Eater,"Ground-type moves do not work on the Pokémon. Instead, they\nrestore 1/4 of its max HP."
@@ -433,6 +458,7 @@ version_group_id,language_id,ability_id,name,description
 27,2,316,Fire Mane,Boosts the power of the Pokémon’s Fire-type moves by 50%.
 27,2,318,Spicy Spray,"When the Pokémon takes damage from a move, it burns\nthe attacker."
 27,2,319,Aura Guard,Halves the damage the Pokémon takes from contact moves.
+27,2,320,Special Order,"When the Pokémon enters a battle, its Sp. Atk stat is boosted\nby 1 stage."
 27,3,1,Puanteur,"Quand le Pokémon inflige des dégâts à l’aide d’une capacité,\nil a 10 % de chances d’apeurer la cible."
 27,3,2,Crachin,"Quand le Pokémon arrive sur le terrain,\nil invoque la pluie pendant 5 tours."
 27,3,3,Turbo,"La Vitesse du Pokémon augmente de 1 cran à la fin de chaque\ntour, sauf à la fin de celui où le Pokémon est arrivé sur le terrain\naprès un échange."
@@ -448,13 +474,14 @@ version_group_id,language_id,ability_id,name,description
 27,3,13,Ciel Gris,Le Pokémon annule tous les effets liés à la météo.
 27,3,14,Œil Composé,"La Précision des capacités du Pokémon est multipliée par 1,3."
 27,3,15,Insomnia,Le Pokémon est immunisé contre le sommeil et\nla somnolence.
+27,3,16,Homochromie,Le Pokémon prend le même type que celui de la capacité\ndont il a subi des dégâts.
 27,3,17,Vaccin,Le Pokémon est immunisé contre le poison et le poison grave.
-27,3,18,Torche,Les capacités de type Feu sont inefficaces sur ce Pokémon\net le font entrer dans l’état « Torche ».
+27,3,18,Torche,Les capacités de type Feu sont inefficaces sur ce Pokémon\net lui font obtenir un boost Feu.
 27,3,19,Écran Poudre,Le Pokémon est immunisé contre les effets additionnels\ndes attaques.
 27,3,20,Tempo Perso,Le Pokémon est immunisé contre la confusion et l’intimidation.
 27,3,21,Ventouse,Le Pokémon est immunisé contre les capacités ou les objets\ndes adversaires qui forcent à changer de Pokémon.
 27,3,22,Intimidation,"Quand le Pokémon arrive sur le terrain, il baisse l’Attaque\ndes adversaires de 1 cran."
-27,3,23,Marque Ombre,Le Pokémon empêche les adversaires de quitter le terrain.
+27,3,23,Marque Ombre,Le Pokémon empêche les adversaires de quitter le terrain.\nN’affecte pas les Pokémon de type Spectre.
 27,3,24,Peau Dure,"Quand le Pokémon subit une capacité à contact, il inflige à\nl’adversaire des dégâts équivalents à 1/8 des PV max\nde celui-ci."
 27,3,26,Lévitation,"Le Pokémon flotte au-dessus du sol, ce qui l’immunise contre\nles capacités de type Sol, ainsi que les effets de Picots,\nPics Toxik et Toile Gluante."
 27,3,27,Pose Spore,"Quand le Pokémon subit une capacité à contact,\nil a 30 % de chances d’empoisonner, paralyser\nou endormir l’adversaire.\nN’affecte pas les Pokémon de type Plante."
@@ -470,6 +497,7 @@ version_group_id,language_id,ability_id,name,description
 27,3,38,Point Poison,"Quand le Pokémon subit une capacité à contact,\nil a 30 % de chances d’empoisonner l’adversaire."
 27,3,39,Attention,"Le Pokémon ne peut pas être apeuré par les attaques\ndes adversaires, et il est immunisé contre l’intimidation."
 27,3,40,Armumagma,Le Pokémon est immunisé contre le gel.
+27,3,41,Ignifu-Voile,Le Pokémon est immunisé contre la brûlure.
 27,3,43,Anti-Bruit,Le Pokémon est immunisé contre les capacités de son.
 27,3,44,Cuvette,"Quand il pleut, le Pokémon récupère 1/16 de ses PV max\nà la fin de chaque tour."
 27,3,45,Sable Volant,"Quand le Pokémon arrive sur le terrain, il invoque\nune tempête de sable pendant 5 tours."
@@ -508,10 +536,11 @@ version_group_id,language_id,ability_id,name,description
 27,3,81,Rideau Neige,"Quand il neige, l’Esquive du Pokémon est multipliée par 1,25."
 27,3,82,Gloutonnerie,"Le Pokémon n’attend pas qu’il lui reste 1/4 de ses PV\nou moins pour manger la Baie qu’il tient, il la mange\nquand ses PV sont réduits de moitié ou moins."
 27,3,83,Colérique,"Quand le Pokémon subit un coup critique, son Attaque\naugmente et atteint le 6 cran."
-27,3,84,Délestage,La Vitesse du Pokémon est multipliée par 2 si l’objet\nqu’il tient disparaît.
+27,3,84,Délestage,"La Vitesse du Pokémon est multipliée par 2 si l’objet\nqu’il tient disparaît.\nQuand le Pokémon revient dans son équipe,\nsa Vitesse revient à la normale."
 27,3,85,Ignifugé,Les dégâts des capacités de type Feu et de brûlure subis par\nle Pokémon sont réduits de moitié.
 27,3,86,Simple,Les changements de stats du Pokémon sont multipliés par 2.
 27,3,87,Peau Sèche,"Les capacités de type Eau sont inefficaces sur le Pokémon\net lui rendent 1/4 de ses PV max, mais les dégâts qu’il subit\nprovenant de capacités de type Feu sont multipliés par 1,25.\nQuand il pleut, le Pokémon récupère 1/8 de ses PV max\nà la fin de chaque tour, mais quand le soleil brille,\nil perd 1/8 de ses PV max à la fin de chaque tour."
+27,3,88,Télécharge,"Le Pokémon compare la valeur de la Défense\ndes adversaires avec celle de leur Défense Spéciale.\nSi la valeur de leur Défense est plus élevée,\nl’Attaque Spéciale du Pokémon augmente de 1 cran.\nSi la valeur de leur Défense Spéciale est plus élevée,\nl’Attaque du Pokémon augmente de 1 cran."
 27,3,89,Poing de Fer,"La puissance des capacités de coups de poing du Pokémon\nest multipliée par 1,2."
 27,3,90,Soin Poison,"Quand le Pokémon est empoisonné ou gravement empoisonné,\nil récupère 1/8 de ses PV max à la fin de chaque tour au lieu\nd’en perdre."
 27,3,91,Adaptabilité,"La puissance des capacités du même type que\nle Pokémon est multipliée par 2 au lieu de 1,5."
@@ -533,12 +562,14 @@ version_group_id,language_id,ability_id,name,description
 27,3,108,Prédiction,"Quand il arrive sur le terrain, le Pokémon détecte la capacité\nla plus puissante des adversaires."
 27,3,109,Inconscient,"Quand le Pokémon attaque ou est attaqué, il ignore\nles changements de stats des adversaires, sauf\nles changements de Vitesse."
 27,3,111,Filtre,Le Pokémon ne subit que 3/4 des dégâts des capacités\nsuper efficaces.
+27,3,112,Début Calme,"Quand le Pokémon arrive sur le terrain, son Attaque\net sa Vitesse sont réduites de moitié pendant 5 tours."
 27,3,113,Querelleur,Le Pokémon peut toucher les Pokémon de type Spectre avec\ndes capacités de type Normal ou Combat. Il est aussi\nimmunisé contre l’intimidation.
+27,3,114,Lavabo,Le Pokémon attire les capacités de type Eau.\nElles sont inefficaces sur lui et augmentent\nson Attaque Spéciale de 1 cran.
 27,3,115,Corps Gel,"Quand il neige, le Pokémon récupère 1/16 de ses PV max\nà la fin de chaque tour."
 27,3,116,Solide Roc,Le Pokémon ne subit que 3/4 des dégâts des capacités\nsuper efficaces.
 27,3,117,Alerte Neige,"Quand le Pokémon arrive sur le terrain,\nil invoque la neige pendant 5 tours."
 27,3,119,Fouille,"Quand le Pokémon arrive sur le terrain, il peut identifier l’objet\nque tient l’adversaire."
-27,3,120,Téméraire,"La puissance des capacités infligeant aussi des dégâts\nau Pokémon est multipliée par 1,2."
+27,3,120,Téméraire,"La puissance des capacités infligeant aussi des dégâts\nau Pokémon et de celles lui infligeant des dégâts quand\nelles ratent leur cible est multipliée par 1,2."
 27,3,124,Pickpocket,"Quand le Pokémon ne tient pas d’objet et qu’il subit\nune capacité à contact, il vole celui de l’adversaire."
 27,3,125,Sans Limite,"Les attaques du Pokémon perdent leurs effets additionnels,\nmais la puissance de ses capacités est multipliée par 1,3."
 27,3,126,Contestation,"Les changements de stats du Pokémon sont inversés :\nles augmentations de stats se transforment en baisses,\net les baisses de stats se transforment en augmentations."
@@ -551,6 +582,7 @@ version_group_id,language_id,ability_id,name,description
 27,3,134,Heavy Metal,Le poids du Pokémon est multiplié par 2.
 27,3,135,Light Metal,Le poids du Pokémon est divisé par 2.
 27,3,136,Multiécaille,"Quand les PV du Pokémon sont au maximum,\nles dégâts qu’il subit sont réduits de moitié."
+27,3,137,Rage Poison,"Quand le Pokémon est empoisonné ou gravement\nempoisonné, la puissance de ses capacités physiques\nest multipliée par 2."
 27,3,139,Récolte,"Si le Pokémon utilise une Baie, il a 50 % de chances\nd’en récolter une identique à la fin de chaque tour.\nQuand le soleil brille, il récolte une Baie à coup sûr."
 27,3,140,Télépathe,Le Pokémon évite les attaques de ses alliés.
 27,3,141,Lunatique,"À la fin de chaque tour, une stat du Pokémon augmente\nde 2 crans et une autre stat baisse de 1 cran."
@@ -595,6 +627,7 @@ version_group_id,language_id,ability_id,name,description
 27,3,187,Aura Féérique,"La puissance des capacités de type Fée de tous les Pokémon\nest multipliée par 1,33."
 27,3,192,Endurance,"Quand le Pokémon subit des dégâts d’une capacité,\nsa Défense augmente de 1 cran."
 27,3,194,Repli Tactique,"Quand les PV du Pokémon tombent à la moitié ou moins,\nil revient dans son équipe."
+27,3,195,Sable Humide,"Quand le Pokémon subit des dégâts d’une capacité\nde type Eau, sa Défense augmente de 2 crans."
 27,3,196,Cruauté,"Quand le Pokémon attaque un adversaire empoisonné\nou gravement empoisonné, il inflige systématiquement\nun coup critique."
 27,3,198,Filature,"Quand le Pokémon attaque une cible qui vient d’arriver sur\nle terrain après un échange, la puissance de la capacité\nutilisée est multipliée par 2."
 27,3,199,Aquabulle,Le Pokémon est immunisé contre la brûlure. Les dégâts\ndes capacités de type Feu qu’il subit sont réduits de moitié.\nLa puissance de ses capacités de type Eau est multipliée par 2.
@@ -604,18 +637,19 @@ version_group_id,language_id,ability_id,name,description
 27,3,204,Hydrata-Son,Les capacités de son utilisées par le Pokémon prennent\nle type Eau.
 27,3,207,Surf Caudal,"Quand un champ électrifié est actif, la Vitesse du Pokémon\nest multipliée par 2."
 27,3,209,Fantômasque,"Si le Pokémon devait subir des dégâts d’une capacité sous\nsa Forme Déguisée, il perd 1/8 de ses PV max à la place,\npuis prend sa Forme Démasquée."
+27,3,210,Synergie,"Quand le Pokémon met un adversaire K.O. avec\nune attaque, son Attaque, son Attaque Spéciale\net sa Vitesse augmentent de 1 cran.\nCe talent ne s’active qu’une seule fois par combat."
 27,3,212,Corrosion,Le Pokémon est capable d’empoisonner ou de gravement\nempoisonner les Pokémon de type Acier ou Poison.
 27,3,214,Prestance Royale,Les adversaires ne peuvent pas utiliser de capacités\nprioritaires sur le Pokémon et ses alliés.
 27,3,215,Expuls’Organes,"Quand le Pokémon subit des dégâts d’une capacité qui\nle met K.O., il renvoie la même quantité de dégâts\nà l’adversaire qui les lui a infligés."
 27,3,218,Boule de Poils,"Les dégâts des capacités à contact subis par le Pokémon\nsont réduits de moitié, mais les dégâts des capacités\nde type Feu subis par le Pokémon sont multipliés par 2."
 27,3,221,Mèche Rebelle,"Quand le Pokémon subit une capacité à contact,\nla Vitesse de l’adversaire baisse de 1 cran."
-27,3,222,Receveur,Le Pokémon obtient le talent d’un allié mis K.O.
+27,3,222,Receveur,"Quand un allié sur le terrain est mis K.O., le Pokémon obtient\nle même talent que lui."
 27,3,226,Créa-Élec,"Quand le Pokémon arrive sur le terrain, il crée un champ\nélectrifié sur tout le terrain pendant 5 tours."
 27,3,227,Créa-Psy,"Quand le Pokémon arrive sur le terrain, il crée un champ\npsychique sur tout le terrain pendant 5 tours."
 27,3,229,Créa-Herbe,"Quand le Pokémon arrive sur le terrain, il crée un champ herbu\nsur tout le terrain pendant 5 tours."
 27,3,236,Libéro,Le Pokémon prend le type de la capacité qu’il utilise.\nCe talent ne s’active qu’une fois par arrivée du Pokémon\nsur le terrain.
 27,3,240,Armure Miroir,"Au lieu d’être affecté par les baisses de stats, le Pokémon\nles renvoie au Pokémon qui a tenté de les lui infliger."
-27,3,242,Nerfs d’Acier,Le Pokémon ignore les effets des capacités ou des talents\nqui attirent les capacités.
+27,3,242,Nerfs d’Acier,Le Pokémon ignore les effets des capacités ou des talents\nqui attirent les capacités.\nIl peut utiliser ses capacités en ignorant les clones de sa cible.
 27,3,244,Punk Rock,"La puissance des capacités de son du Pokémon est multipliée\npar 1,3.\nLes dégâts des capacités de son subis par le Pokémon\nsont réduits de moitié."
 27,3,245,Expul’Sable,"Quand le Pokémon subit des dégâts d’une capacité,\nil invoque une tempête de sable pendant 5 tours."
 27,3,247,Mûrissement,Les effets des Baies mangées par le Pokémon sont multipliés\npar 2.
@@ -627,17 +661,21 @@ version_group_id,language_id,ability_id,name,description
 27,3,259,Tir Vif,"Le Pokémon a 30 % de chances d’agir en premier,\nmême si les autres capacités lancées ont le même\nniveau de priorité que la sienne."
 27,3,260,Poing Invisible,"Quand le Pokémon utilise une capacité à contact, il ignore\nles effets de protection des adversaires et inflige 1/4\ndes dégâts que la capacité aurait normalement infligés.\nLes autres effets des adversaires se déclenchent toujours."
 27,3,261,Breuvage Suspect,"Quand le Pokémon arrive sur le terrain, il annule\nles changements de stats de ses alliés."
+27,3,262,Transistor,"Multiplie par 1,3 la puissance des capacités de type Électrik\ndu Pokémon."
+27,3,263,Dent de Dragon,"Multiplie par 1,5 la puissance des capacités de type Dragon\ndu Pokémon."
 27,3,269,Semencier,"Quand le Pokémon subit des dégâts d’une capacité,\nil crée un champ herbu sur tout le terrain pendant 5 tours."
 27,3,270,Thermodynamique,"Le Pokémon est immunisé contre la brûlure.\nQuand il subit des dégâts d’une capacité de\ntype Feu, son Attaque augmente de 1 cran."
 27,3,272,Sel Purificateur,Le Pokémon est immunisé contre les altérations de statut.\nLes dégâts des capacités de type Spectre qu’il subit sont\nréduits de moitié.
 27,3,275,Chien de Garde,"Le Pokémon est immunisé contre les effets de l’intimidation.\nÀ la place, son Attaque augmente de 1 cran.\nDe plus, le Pokémon est immunisé contre les capacités ou\nles objets des adversaires qui forcent à changer de Pokémon."
 27,3,278,Supermutation,"Quand le Pokémon revient dans son équipe,\nil prend sa Forme Super."
+27,3,279,Commandant,"Quand le Pokémon arrive sur le terrain et qu’un Oyacata allié\ns’y trouve, il entre dans sa gueule. L’Attaque, la Défense,\nl’Attaque Spéciale, la Défense Spéciale et la Vitesse de\nl’Oyacata augmentent de 2 crans."
 27,3,280,Grecharge,"Quand le Pokémon subit des dégâts d’une capacité,\nil obtient un boost Électrik."
 27,3,283,Corps en Or,Le Pokémon est immunisé contre les capacités de statut\ndes autres Pokémon.
 27,3,290,Opportuniste,"Quand les stats de l’adversaire augmentent, les stats du\nPokémon augmentent de la même manière."
 27,3,291,Ruminant,"Quand le Pokémon mange une Baie, à la fin du tour\nsuivant, il mange la même Baie une fois de plus."
 27,3,292,Incisif,"La puissance des capacités du Pokémon qui infligent\ndes entailles est multipliée par 1,5."
 27,3,293,Général Suprême,"Quand le Pokémon arrive sur le terrain, la puissance de\nses capacités augmente de 10 % pour chaque Pokémon\nde son équipe mis K.O. pendant le combat.\nElle peut augmenter de 50 % au maximum."
+27,3,294,Collab,"Quand le Pokémon arrive sur le terrain, il copie les changements\nde stats de son allié."
 27,3,295,Dépôt Toxique,"Quand le Pokémon subit les dégâts d’une capacité physique,\nil répand des pics toxiques sur le côté adverse."
 27,3,296,Armure Caudale,Les adversaires ne peuvent pas utiliser de capacités\nprioritaires sur le Pokémon et ses alliés.
 27,3,297,Absorbe-Terre,Les capacités de type Sol sont inefficaces sur le Pokémon\net lui rendent 1/4 de ses PV max.
@@ -650,6 +688,7 @@ version_group_id,language_id,ability_id,name,description
 27,3,316,Crinière de Feu,"La puissance des capacités de type Feu du Pokémon\nest multipliée par 1,5."
 27,3,318,Habanéruption,"Quand le Pokémon subit des dégâts d’une capacité,\nil brûle l’adversaire."
 27,3,319,Aura Protectrice,Les dégâts des capacités à contact subis par le Pokémon\nsont réduits de moitié.
+27,3,320,Saveur Spéciale,"Quand le Pokémon arrive sur le terrain, son Attaque Spéciale\naugmente de 1 cran."
 27,4,1,Duftnote,"Verursacht das Pokémon mit einer Attacke Schaden,\nschreckt das Ziel mit 10%iger Wahrscheinlichkeit zurück."
 27,4,2,Niesel,"Das Pokémon erzeugt bei Kampfantritt Regen, der 5 Runden\nlang anhält."
 27,4,3,Temposchub,"Die Initiative des Pokémon wird am Ende jeder Runde um\n1 Stufe erhöht.\nDie Initiative wird nicht erhöht, wenn das Pokémon in\ndieser Runde eingewechselt wurde."
@@ -665,13 +704,14 @@ version_group_id,language_id,ability_id,name,description
 27,4,13,Wolke Sieben,Das Pokémon hebt jegliche Wettereffekte auf.
 27,4,14,Facettenauge,Die Genauigkeit der Attacken des Pokémon wird um 30 %\nerhöht.
 27,4,15,Insomnia,Das Pokémon kann nicht in Schlaf versetzt oder schläfrig\ngemacht werden.
+27,4,16,Farbwechsel,"Erleidet das Pokémon Schaden durch eine Attacke,\nnimmt es deren Typ an."
 27,4,17,Immunität,Das Pokémon kann nicht vergiftet oder schwer vergiftet werden.
-27,4,18,Feuerfänger,Feuer-Attacken haben keine Wirkung auf das Pokémon.\nStattdessen versetzen sie es in den Zustand Feuerfänger.
+27,4,18,Feuerfänger,Feuer-Attacken haben keine Wirkung auf das Pokémon.\nStattdessen versetzen sie es in den Zustand Feuer-Boost.
 27,4,19,Puderabwehr,Zusatzeffekte von Angriffen haben keine Wirkung auf\ndas Pokémon.
 27,4,20,Gleichmut,Das Pokémon kann nicht verwirrt werden.\nAuch Bedroher wirkt bei ihm nicht.
 27,4,21,Saugnapf,"Attacken und Items anderer Pokémon, durch die das Pokémon\nausgewechselt werden würde, haben keine Wirkung auf es."
 27,4,22,Bedroher,Das Pokémon senkt bei Kampfantritt den Angriff von Gegnern\num 1 Stufe.
-27,4,23,Wegsperre,Das Pokémon hindert Gegner am Auswechseln.
+27,4,23,Wegsperre,Das Pokémon hindert Gegner am Auswechseln.\nDiese Fähigkeit hat keine Wirkung auf Pokémon\nvom Typ Geist.
 27,4,24,Rauhaut,"Wird das Pokémon von einer Kontaktattacke getroffen,\nfügt es dem Angreifer Schaden in Höhe von 1/8 von\ndessen maximalen KP zu."
 27,4,26,Schwebe,"Das Pokémon gilt als nicht auf dem Boden befindlich und\nBoden-Attacken sowie die Zustände Stachler, Giftspitzen\nund Klebenetz haben keine Wirkung auf es."
 27,4,27,Sporenwirt,"Wird das Pokémon von einer Kontaktattacke getroffen,\nwird der Angreifer mit 30%iger Wahrscheinlichkeit\nvergiftet, paralysiert oder in Schlaf versetzt.\nDiese Fähigkeit hat keine Wirkung auf Pokémon vom\nTyp Pflanze."
@@ -687,6 +727,7 @@ version_group_id,language_id,ability_id,name,description
 27,4,38,Giftdorn,"Wird das Pokémon von einer Kontaktattacke getroffen,\nwird der Angreifer mit 30%iger Wahrscheinlichkeit vergiftet."
 27,4,39,Konzentrator,Das Pokémon schreckt durch Angriffe anderer Pokémon nicht\nzurück. Auch Bedroher wirkt bei ihm nicht.
 27,4,40,Magmapanzer,Das Pokémon kann nicht eingefroren werden.
+27,4,41,Aquahülle,Das Pokémon kann keine Verbrennungen erleiden.
 27,4,43,Lärmschutz,Geräuschattacken haben keine Wirkung auf das Pokémon.
 27,4,44,Regengenuss,Bei Regen regeneriert das Pokémon am Ende jeder Runde\n1/16 seiner maximalen KP.
 27,4,45,Sandsturm,"Das Pokémon erzeugt bei Kampfantritt einen Sandsturm,\nder 5 Runden lang anhält."
@@ -725,10 +766,11 @@ version_group_id,language_id,ability_id,name,description
 27,4,81,Schneemantel,Bei Schnee wird der Ausweichwert des Pokémon um 25 %\nerhöht.
 27,4,82,Völlerei,"Beeren, die das Pokémon normalerweise erst dann isst,\nwenn seine KP auf 1/4 des Maximalwerts oder weniger\nfallen, isst es bereits dann, wenn sie auf die Hälfte oder\nweniger fallen."
 27,4,83,Kurzschluss,"Erleidet das Pokémon einen Volltreffer, wird sein Angriff auf\ndie 6. Stufe erhöht."
-27,4,84,Entlastung,"Wird das von ihm getragene Item verwendet oder geht\nverloren, wird die Initiative des Pokémon verdoppelt."
+27,4,84,Entlastung,"Wird das von ihm getragene Item verwendet oder geht\nverloren, wird die Initiative des Pokémon verdoppelt.\nWird das Pokémon ausgewechselt, wird die verdoppelte\nInitiative zurückgesetzt."
 27,4,85,Hitzeschutz,"Der Schaden, den das Pokémon durch Feuer-Attacken und\nVerbrennungen erleidet, wird halbiert."
 27,4,86,Wankelmut,Statuswertänderungen des Pokémon werden verdoppelt.
 27,4,87,Trockenheit,"Wasser-Attacken haben keine Wirkung auf das Pokémon.\nStattdessen füllen sie seine KP um 1/4 des Maximalwerts auf.\nDer Schaden, den es durch Feuer-Attacken erleidet,\nwird jedoch um 25 % erhöht.\nBei Regen regeneriert das Pokémon am Ende jeder Runde\n1/8 seiner maximalen KP. Bei Sonnenschein hingegen verliert\nes am Ende jeder Runde 1/8 seiner maximalen KP."
+27,4,88,Download,"Das Pokémon vergleicht die Verteidigung und die\nSpezial-Verteidigung von Gegnern miteinander.\nIst die Verteidigung höher, wird der eigene Spezial-Angriff\num 1 Stufe erhöht. Ist die Spezial-Verteidigung höher,\nwird der eigene Angriff um 1 Stufe erhöht."
 27,4,89,Eisenfaust,Die Stärke von Hiebattacken des Pokémon wird um 20 %\nerhöht.
 27,4,90,Giftheilung,"Ist das Pokémon vergiftet oder schwer vergiftet, erleidet es\nkeinen Schaden, sondern regeneriert am Ende jeder Runde\n1/8 seiner maximalen KP."
 27,4,91,Anpassung,"Die Stärke von Attacken des Pokémon, die seinem Typ\nentsprechen, wird nicht um 50 % erhöht, sondern um 100 %."
@@ -750,12 +792,14 @@ version_group_id,language_id,ability_id,name,description
 27,4,108,Vorwarnung,Das Pokémon erkennt bei Kampfantritt eine der gegnerischen\nAttacken mit der höchsten Stärke.
 27,4,109,Unkenntnis,"Das Pokémon ignoriert beim Angriff sämtliche\nStatuswertänderungen von Zielen sowie sämtliche\nStatuswertänderungen von Angreifern, wenn es selbst\nZiel einer Attacke ist.\nÄnderungen an der Initiative können jedoch nicht\nignoriert werden."
 27,4,111,Filter,"Der Schaden, den das Pokémon durch sehr effektive Attacken\nerleidet, wird um 25 % gesenkt."
+27,4,112,Saumselig,Bei Kampfantritt werden der Angriff und die Initiative des\nPokémon 5 Runden lang halbiert.
 27,4,113,Rauflust,Normal- und Kampf-Attacken des Pokémon treffen auch\nPokémon vom Typ Geist. Außerdem wirkt Bedroher bei\nihm nicht.
+27,4,114,Sturmsog,"Das Pokémon zieht Wasser-Attacken an, die aber keine\nWirkung auf es haben. Stattdessen erhöhen sie seinen\nSpezial-Angriff um 1 Stufe."
 27,4,115,Eishaut,Bei Schnee regeneriert das Pokémon am Ende jeder Runde\n1/16 seiner maximalen KP.
 27,4,116,Felskern,"Der Schaden, den das Pokémon durch sehr effektive Attacken\nerleidet, wird um 25 % gesenkt."
 27,4,117,Schneeschauer,"Das Pokémon erzeugt bei Kampfantritt Schnee, der 5 Runden\nlang anhält."
 27,4,119,Schnüffler,Bei Kampfantritt erkennt das Pokémon die getragenen Items\nvon Gegnern.
-27,4,120,Achtlos,"Die Stärke von Attacken des Pokémon, durch die es selbst\nSchaden erleidet, wird um 20 % erhöht."
+27,4,120,Achtlos,"Die Stärke von Attacken des Pokémon, durch die es selbst\ndurch Rückstoß oder bei Fehlschlag Schaden erleidet,\nwird um 20 % erhöht."
 27,4,124,Langfinger,"Trägt das Pokémon kein Item und wird von einer Kontaktattacke\ngetroffen, stiehlt es das Item des Angreifers."
 27,4,125,Rohe Gewalt,"Die Angriffe des Pokémon verlieren ihre Zusatzeffekte,\naber die Stärke dieser Attacken wird um 30 % erhöht."
 27,4,126,Umkehrung,"Statuswertänderungen des Pokémon werden umgekehrt:\nStatuswerte, die eigentlich erhöht werden sollten, sinken und\nStatuswerte, die eigentlich sinken sollten, werden erhöht."
@@ -768,6 +812,7 @@ version_group_id,language_id,ability_id,name,description
 27,4,134,Schwermetall,Das Gewicht des Pokémon wird verdoppelt.
 27,4,135,Leichtmetall,Das Gewicht des Pokémon wird halbiert.
 27,4,136,Multischuppe,Bei vollen KP wird der erlittene Schaden des Pokémon halbiert.
+27,4,137,Giftwahn,"Ist das Pokémon vergiftet oder schwer vergiftet,\nwird die Stärke seiner physischen Attacken verdoppelt."
 27,4,139,Reiche Ernte,"Hat das Pokémon eine Beere gegessen, kann es diese am Ende\njeder Runde mit 50%iger Wahrscheinlichkeit erneut erzeugen.\nBei Sonnenschein gelingt dies garantiert."
 27,4,140,Telepathie,Das Pokémon weicht Angriffen von Mitstreitern aus.
 27,4,141,Gefühlswippe,Am Ende jeder Runde wird ein Statuswert des Pokémon um\n2 Stufen erhöht und ein anderer um 1 Stufe gesenkt.
@@ -812,6 +857,7 @@ version_group_id,language_id,ability_id,name,description
 27,4,187,Feenaura,Die Stärke von Feen-Attacken aller Pokémon wird\num 33 % erhöht.
 27,4,192,Zähigkeit,"Erleidet das Pokémon Schaden durch eine Attacke,\nwird seine Verteidigung um 1 Stufe erhöht."
 27,4,194,Rückzug,"Fallen die KP des Pokémon auf die Hälfte des Maximalwerts\noder weniger, wird es ausgewechselt."
+27,4,195,Verklumpen,"Erleidet das Pokémon Schaden durch eine Wasser-Attacke,\nwird seine Verteidigung um 2 Stufen erhöht."
 27,4,196,Quälerei,Bei Angriffen auf vergiftete oder schwer vergiftete Ziele hat das\nPokémon Volltreffergarantie.
 27,4,198,Beschattung,Beim Angriff auf neu eingewechselte Ziele wird die\nStärke der Attacken des Pokémon verdoppelt.
 27,4,199,Wasserblase,"Der Schaden, den das Pokémon durch Feuer-Attacken erleidet,\nwird halbiert. Außerdem wird die Stärke seiner Wasser-Attacken\nverdoppelt und es kann keine Verbrennungen erleiden."
@@ -821,18 +867,19 @@ version_group_id,language_id,ability_id,name,description
 27,4,204,Plätscherstimme,Geräuschattacken des Pokémon nehmen den Typ Wasser an.
 27,4,207,Surf-Schweif,"Die Initiative des Pokémon wird verdoppelt,\nwenn ein Elektrofeld aktiv ist."
 27,4,209,Kostümspuk,"Befindet sich das Pokémon in der Verkleideten Form und würde\neigentlich durch eine Attacke Schaden erleiden, verbraucht es\nstattdessen 1/8 seiner maximalen KP und wechselt in die\nEntlarvte Form."
+27,4,210,Freundschaftsakt,"Der Angriff, der Spezial-Angriff und die Initiative des Pokémon\nwerden um 1 Stufe erhöht, wenn es ein anderes Pokémon mit\neinem Angriff besiegt.\nDieser Effekt wird pro Kampf nur ein Mal ausgelöst."
 27,4,212,Korrosion,Das Pokémon kann selbst Pokémon vom Typ Gift oder Stahl\nvergiften oder schwer vergiften.
 27,4,214,Majestät,Gegner können keine Prioritätsattacken gegen das Pokémon\nund seine Mitstreiter einsetzen.
 27,4,215,Magenkrempler,"Erleidet das Pokémon Schaden durch eine Attacke und wird\ndadurch kampfunfähig, wird dem Angreifer Schaden in\nderselben Höhe zugefügt."
 27,4,218,Flauschigkeit,"Der Schaden, den das Pokémon durch Kontaktattacken erleidet,\nwird halbiert. Dafür erleidet es doppelten Schaden durch\nFeuer-Attacken."
 27,4,221,Lockenkopf,"Wird das Pokémon von einer Kontaktattacke getroffen,\nwird die Initiative des Angreifers um 1 Stufe gesenkt."
-27,4,222,Receiver,"Das Pokémon erhält die Fähigkeit eines Mitstreiters,\nwenn dieser besiegt wird."
+27,4,222,Receiver,"Das Pokémon nimmt die Fähigkeit eines Mitstreiters an,\nwenn dieser auf dem Kampffeld besiegt wird."
 27,4,226,Elektro-Erzeuger,"Das Pokémon erzeugt bei Kampfantritt auf dem gesamten\nKampffeld ein Elektrofeld, das 5 Runden lang anhält."
 27,4,227,Psycho-Erzeuger,"Das Pokémon erzeugt bei Kampfantritt auf dem gesamten\nKampffeld ein Psychofeld, das 5 Runden lang anhält."
 27,4,229,Gras-Erzeuger,"Das Pokémon erzeugt bei Kampfantritt auf dem gesamten\nKampffeld ein Grasfeld, das 5 Runden lang anhält."
 27,4,236,Libero,Einmal pro Kampfantritt nimmt das Pokémon beim Einsatz einer\nAttacke deren Typ an.
 27,4,240,Spiegelrüstung,"Das Pokémon wirft Effekte, die seine Statuswerte senken\nwürden, auf den Verursacher zurück."
-27,4,242,Stahlrückgrat,"Das Pokémon ignoriert die Effekte von Fähigkeiten und\nAttacken, die Attacken umleiten."
+27,4,242,Stahlrückgrat,"Das Pokémon ignoriert die Effekte von Fähigkeiten und\nAttacken, die Attacken umleiten.\nAußerdem ignoriert es beim Einsatz von Attacken die Effekte\nvon Delegator von Zielen."
 27,4,244,Punk Rock,"Die Stärke der Geräuschattacken des Pokémon wird\num 30 % erhöht.\nDer Schaden, den es selbst durch Geräuschattacken erleidet,\nwird halbiert."
 27,4,245,Sandspeier,"Erleidet das Pokémon Schaden durch eine Attacke,\nerzeugt es einen Sandsturm, der 5 Runden lang anhält."
 27,4,247,Heranreifen,"Der Effekt von Beeren, die das Pokémon isst, wird verdoppelt."
@@ -844,17 +891,21 @@ version_group_id,language_id,ability_id,name,description
 27,4,259,Schnellschuss,Das Pokémon handelt bei Attacken mit gleicher Priorität\nmit 30%iger Wahrscheinlichkeit zuerst.
 27,4,260,Verborgene Faust,"Setzt das Pokémon eine Kontaktattacke ein, trifft sie auch\nZiele, die sich selbst schützen, und fügt ihnen 1/4 des\neigentlichen Schadens zu.\nAlle anderen Effekte werden trotzdem ausgelöst."
 27,4,261,Kuriose Arznei,Das Pokémon hebt bei Kampfantritt alle Statuswertänderungen\nvon Mitstreitern auf.
+27,4,262,Transistor,Die Stärke von Elektro-Attacken des Pokémon wird\num 30 % erhöht.
+27,4,263,Drachenkiefer,Die Stärke von Drachen-Attacken des Pokémon wird\num 50 % erhöht.
 27,4,269,Streusaat,"Erleidet das Pokémon Schaden durch eine Attacke,\nerzeugt es auf dem gesamten Kampffeld ein Grasfeld,\ndas 5 Runden lang anhält."
 27,4,270,Thermowandel,"Erleidet das Pokémon Schaden durch eine Feuer-Attacke,\nwird sein Angriff um 1 Stufe erhöht.\nAußerdem kann es keine Verbrennungen erleiden."
 27,4,272,Läutersalz,"Das Pokémon kann keine Statusprobleme erleiden und der\nSchaden, den es durch Geister-Attacken erleidet, wird halbiert."
 27,4,275,Wachhund,"Bedroher hat keine Wirkung auf das Pokémon.\nStattdessen wird sein Angriff um 1 Stufe erhöht.\nAttacken und Items anderer Pokémon, durch die das Pokémon\nausgewechselt werden würde, haben ebenfalls keine Wirkung\nauf es."
 27,4,278,Superwechsel,"Wird das Pokémon ausgewechselt, nimmt es die Heldenform an."
+27,4,279,Kommandant,"Befindet sich ein Heerashai auf der Mitstreiterseite, springt das\nPokémon bei Kampfantritt in dessen Maul.\nAngriff, Verteidigung, Spezial-Angriff, Spezial-Verteidigung und\nInitiative von Heerashai werden um 2 Stufen erhöht."
 27,4,280,Dynamo,"Erleidet das Pokémon Schaden durch eine Attacke,\nwird es in den Zustand Elektro-Boost versetzt."
 27,4,283,Goldkörper,Status-Attacken anderer Pokémon haben keine Wirkung auf\ndas Pokémon.
 27,4,290,Profiteur,"Wird ein Statuswert eines Gegners erhöht, steigt der gleiche\nStatuswert des Pokémon in gleichem Maße."
 27,4,291,Wiederkäuer,"Isst das Pokémon eine Beere, wird es sie einmalig\nam Ende der nächsten Runde erneut essen."
 27,4,292,Scharfkantig,Die Stärke von Schnittattacken des Pokémon wird\num 50 % erhöht.
 27,4,293,Feldherr,"Bei Kampfantritt wird die Stärke der Attacken des Pokémon\nfür jedes bisher besiegte Team-Mitglied um 10 % erhöht,\nbis zu einem Maximalwert von 50 %."
+27,4,294,Synchronauftritt,Das Pokémon kopiert bei Kampfantritt die\nStatuswertänderungen eines Mitstreiters.
 27,4,295,Giftbelag,"Erleidet das Pokémon Schaden durch eine physische Attacke,\nerzeugt es den Zustand Giftspitzen auf der Gegnerseite."
 27,4,296,Schweifrüstung,Gegner können keine Prioritätsattacken gegen das Pokémon\nund seine Mitstreiter einsetzen.
 27,4,297,Bodenschmaus,Boden-Attacken haben keine Wirkung auf das Pokémon.\nStattdessen füllen sie seine KP um 1/4 des Maximalwerts auf.
@@ -867,6 +918,7 @@ version_group_id,language_id,ability_id,name,description
 27,4,316,Flammenmähne,Die Stärke von Feuer-Attacken des Pokémon wird\num 50 % erhöht.
 27,4,318,Chilispritzer,"Erleidet das Pokémon durch eine Attacke Schaden,\nerleidet der Angreifer Verbrennungen."
 27,4,319,Aura-Abwehr,"Der Schaden, den das Pokémon durch Kontaktattacken\nerleidet, wird halbiert."
+27,4,320,Spezialqualität,Bei Kampfantritt wird der Spezial-Angriff des Pokémon\num 1 Stufe erhöht.
 27,5,1,Tanfo,Conferisce al Pokémon il 10% di probabilità di far tentennare\nil bersaglio quando gli infligge danni con una mossa.
 27,5,2,Piovischio,Causa lo stato Pioggia per 5 turni quando il Pokémon\nentra in campo.
 27,5,3,Acceleratore,Aumenta di 1 grado la Velocità del Pokémon alla fine\ndi ogni turno. Non ha effetto nel turno in cui il Pokémon\nentra in campo con una sostituzione.
@@ -882,13 +934,14 @@ version_group_id,language_id,ability_id,name,description
 27,5,13,Antimeteo,Neutralizza gli effetti di tutte le condizioni atmosferiche.
 27,5,14,Insettocchi,Aumenta del 30% la precisione delle mosse.
 27,5,15,Insonnia,Rende il Pokémon immune agli stati Sonno e Sonnolenza.
+27,5,16,Cambiacolore,Permette al Pokémon di cambiare il proprio tipo in quello\ndella mossa che gli ha inflitto danni.
 27,5,17,Immunità,Rende il Pokémon immune agli stati Avvelenamento\ne Iperavvelenamento.
-27,5,18,Fuocardore,Rende il Pokémon immune alle mosse di tipo Fuoco e fa sì che\nentri nello stato Fuocardore se ne subisce una.
+27,5,18,Fuocardore,Rende il Pokémon immune alle mosse di tipo Fuoco e fa sì che\nentri nello stato Carica infuocata se ne subisce una.
 27,5,19,Polvoscudo,Rende il Pokémon immune agli effetti aggiuntivi degli attacchi.
 27,5,20,Mente Locale,Rende il Pokémon immune allo stato Confusione e all’effetto\ndi Prepotenza.
 27,5,21,Ventose,Rende il Pokémon immune a strumenti e mosse altrui\nche causano la sostituzione.
 27,5,22,Prepotenza,Diminuisce l’Attacco degli avversari di 1 grado quando\nil Pokémon entra in campo.
-27,5,23,Pedinombra,Impedisce la sostituzione agli avversari.
+27,5,23,Pedinombra,Impedisce la sostituzione agli avversari. Non ha effetto\nsui Pokémon di tipo Spettro.
 27,5,24,Cartavetro,Permette al Pokémon di causare a chi lo colpisce con una mossa\nda contatto danni pari a 1/8 dei PS massimi di quest’ultimo.
 27,5,26,Levitazione,"Fa sì che il Pokémon non sia più a contatto con il terreno,\nrendendolo così immune alle mosse di tipo Terra e agli stati\nPunte, Punte velenose e Rete vischiosa."
 27,5,27,Spargispora,"Conferisce al Pokémon il 30% di probabilità di causare lo stato\nAvvelenamento, Paralisi o Sonno a chi lo colpisce con una mossa\nda contatto. Non ha effetto sui Pokémon di tipo Erba."
@@ -904,6 +957,7 @@ version_group_id,language_id,ability_id,name,description
 27,5,38,Velenopunte,Conferisce al Pokémon il 30% di probabilità di causare lo stato\nAvvelenamento a chi lo colpisce con una mossa da contatto.
 27,5,39,Forza Interiore,Rende il Pokémon immune al tentennamento causato da\nun attacco altrui e all’effetto di Prepotenza.
 27,5,40,Magmascudo,Rende il Pokémon immune allo stato Congelamento.
+27,5,41,Idrovelo,Rende il Pokémon immune allo stato Scottatura.
 27,5,43,Antisuono,Rende il Pokémon immune alle mosse della classe Suono.
 27,5,44,Copripioggia,Restituisce 1/16 dei PS massimi alla fine di ogni turno in cui\nlo stato Pioggia è attivo.
 27,5,45,Sabbiafiume,Causa lo stato Tempesta di sabbia per 5 turni quando\nil Pokémon entra in campo.
@@ -942,10 +996,11 @@ version_group_id,language_id,ability_id,name,description
 27,5,81,Mantelneve,Aumenta l’elusione del 25% se lo stato Neve è attivo.
 27,5,82,Voracità,"Permette al Pokémon di mangiare la sua bacca quando i suoi\nPS scendono a metà o meno, senza attendere che siano 1/4\no meno."
 27,5,83,Grancollera,Aumenta l’Attacco fino al 6º grado se il Pokémon subisce\nun brutto colpo.
-27,5,84,Agiltecnica,Raddoppia la Velocità del Pokémon se usa o perde\nuno strumento.
+27,5,84,Agiltecnica,"Raddoppia la Velocità del Pokémon se usa o perde\nuno strumento. Quando il Pokémon lascia il campo,\nl’aumento viene azzerato."
 27,5,85,Antifuoco,Dimezza i danni subiti dalle mosse di tipo Fuoco e\ndallo stato Scottatura.
 27,5,86,Disinvoltura,Raddoppia le modifiche alle statistiche.
 27,5,87,Pellearsa,"Rende il Pokémon immune alle mosse di tipo Acqua e gli\npermette di recuperare 1/4 dei suoi PS massimi se ne subisce\nuna. Tuttavia, fa sì che le mosse di tipo Fuoco gli infliggano\nil 25% dei danni in più.\nPermette anche di recuperare 1/8 dei PS massimi alla fine\ndi ogni turno se lo stato Pioggia è attivo, ma ne fa perdere\n1/8 se lo stato attivo è Sole intenso."
+27,5,88,Download,"Confronta la Difesa e la Difesa Speciale degli avversari.\nSe la loro Difesa è più alta della Difesa Speciale,\naumenta di 1 grado l’Attacco Speciale del Pokémon.\nViceversa, aumenta di 1 grado il suo Attacco."
 27,5,89,Ferropugno,Aumenta del 20% la potenza delle mosse della classe Pugno.
 27,5,90,Velencura,"Permette al Pokémon di recuperare, piuttosto che perdere,\n1/8 dei PS massimi alla fine di ogni turno in cui è affetto\ndallo stato Avvelenamento o Iperavvelenamento."
 27,5,91,Adattabilità,Raddoppia la potenza delle mosse dello stesso tipo\ndel Pokémon anziché aumentarla del 50%.
@@ -967,12 +1022,14 @@ version_group_id,language_id,ability_id,name,description
 27,5,108,Premonizione,Rivela una mossa con potenza alta tra quelle degli avversari\nquando il Pokémon entra in campo.
 27,5,109,Imprudenza,"Permette al Pokémon di attaccare e subire attacchi ignorando\nle modifiche alle statistiche dell’altro Pokémon, tranne quelle\nalla Velocità."
 27,5,111,Filtro,Riduce del 25% i danni subiti dalle mosse superefficaci.
+27,5,112,Lentoinizio,Dimezza l’Attacco e la Velocità del Pokémon per 5 turni\nquando entra in campo.
 27,5,113,Nervisaldi,"Permette di colpire Pokémon di tipo Spettro con mosse\ndi tipo Normale e Lotta. Inoltre, rende il Pokémon immune\nall’effetto di Prepotenza."
+27,5,114,Acquascolo,"Attira verso il Pokémon le mosse di tipo Acqua e le neutralizza,\naumentando invece l’Attacco Speciale di 1 grado."
 27,5,115,Corpogelo,Restituisce 1/16 dei PS massimi alla fine di ogni turno in cui\nlo stato Neve è attivo.
 27,5,116,Solidroccia,Riduce del 25% i danni subiti dalle mosse superefficaci.
 27,5,117,Scendineve,Causa lo stato Neve per 5 turni quando il Pokémon entra\nin campo.
 27,5,119,Indagine,Rivela lo strumento che un avversario ha con sé quando\nil Pokémon entra in campo.
-27,5,120,Temerarietà,Potenzia del 20% le mosse che infliggono danni a chi le usa.
+27,5,120,Temerarietà,"Potenzia del 20% le mosse che, quando vanno a segno o\nquando falliscono, infliggono danni a chi le usa."
 27,5,124,Arraffalesto,"Permette al Pokémon di rubare uno strumento, se non ne ha\ngià uno, a chi lo colpisce con un mossa da contatto."
 27,5,125,Forzabruta,"Potenzia le mosse del 30%, ma annulla gli effetti aggiuntivi\ndegli attacchi."
 27,5,126,Inversione,"Inverte l’effetto delle modifiche alle statistiche, che quindi\naumentano quando dovrebbero diminuire e viceversa."
@@ -985,6 +1042,7 @@ version_group_id,language_id,ability_id,name,description
 27,5,134,Metalpesante,Raddoppia il peso del Pokémon.
 27,5,135,Metalleggero,Dimezza il peso del Pokémon.
 27,5,136,Multisquame,Dimezza i danni subiti dal Pokémon quando ha tutti i PS.
+27,5,137,Velenimpeto,Raddoppia la potenza delle mosse fisiche se il Pokémon\nè affetto dallo stato Avvelenamento o Iperavvelenamento.
 27,5,139,Coglibacche,Conferisce al Pokémon il 50% di probabilità di rigenerare\nla bacca utilizzata alla fine di ogni turno. La percentuale sale\nal 100% se lo stato Sole intenso è attivo.
 27,5,140,Telepatia,Permette al Pokémon di evitare gli attacchi degli alleati.
 27,5,141,Altalena,"Alla fine di ogni turno, aumenta di 2 gradi una statistica\ne riduce di 1 grado un’altra."
@@ -1029,6 +1087,7 @@ version_group_id,language_id,ability_id,name,description
 27,5,187,Aurafolletto,Aumenta del 33% la potenza delle mosse di tipo Folletto\ndi tutti i Pokémon.
 27,5,192,Sopportazione,Aumenta di 1 grado la Difesa del Pokémon quando subisce\ndanni da una mossa.
 27,5,194,Passoindietro,Fa sì che il Pokémon lasci subito il campo quando\ni suoi PS scendono a metà o meno.
+27,5,195,Idrorinforzo,Aumenta di 2 gradi la Difesa del Pokémon quando subisce\ndanni da una mossa di tipo Acqua.
 27,5,196,Spietatezza,Fa sì che gli attacchi sferrati su un bersaglio affetto dallo stato\nAvvelenamento o Iperavvelenamento risultino sempre\nin brutti colpi.
 27,5,198,Sorveglianza,Raddoppia la potenza delle mosse usate dal Pokémon contro\ni bersagli appena entrati in campo con una sostituzione.
 27,5,199,Bolladacqua,"Raddoppia la potenza delle mosse di tipo Acqua del Pokémon\ne dimezza i danni che subisce da quelle di tipo Fuoco. Inoltre,\nlo rende immune allo stato Scottatura."
@@ -1038,18 +1097,19 @@ version_group_id,language_id,ability_id,name,description
 27,5,204,Idrovoce,Rende tutte le mosse di classe Suono del Pokémon\ndi tipo Acqua.
 27,5,207,Codasurf,Raddoppia la Velocità se lo stato Campo elettrico è attivo.
 27,5,209,Fantasmanto,"Fa sì che il Pokémon, anziché subire danni normali quando viene\nattaccato in Forma Mascherata, perda 1/8 dei suoi PS massimi\ne assuma la Forma Smascherata."
+27,5,210,Morfosintonia,"Aumenta di 1 grado l’Attacco, l’Attacco Speciale e la Velocità\nquando il Pokémon causa un KO con un attacco.\nL’effetto si attiva una volta per lotta."
 27,5,212,Corrosione,Permette al Pokémon di causare gli stati Avvelenamento e\nIperavvelenamento anche a bersagli di tipo Acciaio o Veleno.
 27,5,214,Regalità,Impedisce agli avversari di usare mosse che hanno priorità alta\ncontro il Pokémon o i suoi alleati.
 27,5,215,Espellinterno,"Se il Pokémon subisce danni da una mossa che lo manda KO,\ninfligge a chi lo ha colpito gli stessi danni subiti."
 27,5,218,Morbidone,"Dimezza i danni subiti dalle mosse da contatto, ma raddoppia\nquelli subiti dalle mosse di tipo Fuoco."
 27,5,221,Boccolidoro,Riduce di 1 grado la Velocità di chi colpisce il Pokémon\ncon una mossa da contatto.
-27,5,222,Ricezione,Cambia l’abilità del Pokémon in quella di un alleato andato KO.
+27,5,222,Ricezione,Cambia l’abilità del Pokémon in quella di un alleato in campo\nquando quest’ultimo va KO.
 27,5,226,Elettrogenesi,"Quando il Pokémon entra in campo, causa lo stato Campo\nelettrico sull’intero campo di lotta per 5 turni."
 27,5,227,Psicogenesi,"Quando il Pokémon entra in campo, causa lo stato Campo\npsichico sull’intero campo di lotta per 5 turni."
 27,5,229,Erbogenesi,"Quando il Pokémon entra in campo, causa lo stato Campo\nerboso sull’intero campo di lotta per 5 turni."
 27,5,236,Libero,Cambia il tipo del Pokémon in quello della prima mossa che\nusa ogni volta che entra in campo.
 27,5,240,Blindospecchio,"Permette al Pokémon di rimandare al mittente le diminuzioni\nalle statistiche, senza subirne gli effetti."
-27,5,242,Volontà di Ferro,Permette di ignorare gli effetti di mosse e abilità avversarie\nche attirano le mosse.
+27,5,242,Volontà di Ferro,Permette di ignorare gli effetti di mosse e abilità che attirano\nle mosse. Permette inoltre di attaccare ignorando l’effetto\ndi Sostituto.
 27,5,244,Punk Rock,Aumenta del 30% la potenza delle mosse della classe Suono\ne dimezza i danni subiti dalle stesse.
 27,5,245,Sputasabbia,Causa lo stato Tempesta di sabbia per 5 turni quando\nil Pokémon subisce danni da una mossa.
 27,5,247,Maturazione,Raddoppia gli effetti delle bacche mangiate.
@@ -1061,17 +1121,21 @@ version_group_id,language_id,ability_id,name,description
 27,5,259,Colpolesto,Conferisce al Pokémon il 30% di probabilità di sferrare le mosse\nprima di altre con la stessa priorità.
 27,5,260,Pugni Invisibili,Ignora gli effetti protettivi del bersaglio quando il Pokémon\nutilizza una mossa da contatto e infligge 1/4 dei danni originari.\nPermette comunque di attivare eventuali altri effetti applicabili\nal bersaglio.
 27,5,261,Stranofarmaco,Annulla le modifiche alle statistiche degli alleati del Pokémon\nquando entra in campo.
+27,5,262,Transistor,Aumenta del 30% la potenza delle mosse di tipo Elettro.
+27,5,263,Dragomascelle,Aumenta del 50% la potenza delle mosse di tipo Drago.
 27,5,269,Spargisemi,Causa lo stato Campo erboso sull’intero campo di lotta\nper 5 turni quando il Pokémon subisce danni da una mossa.
 27,5,270,Termoscambio,"Rende il Pokémon immune allo stato Scottatura. Se subisce\ndanni da una mossa di tipo Fuoco, aumenta il suo Attacco\ndi 1 grado."
 27,5,272,Sale Purificante,Rende il Pokémon immune ai problemi di stato e dimezza\ni danni subiti dalle mosse di tipo Spettro.
 27,5,275,Cane da Guardia,"Rende il Pokémon immune al normale effetto di Prepotenza,\nfacendo sì che il suo Attacco aumenti invece di 1 grado.\nRende inoltre il Pokémon immune a strumenti e mosse altrui\nche ne causano la sostituzione."
 27,5,278,Supercambio,Permette al Pokémon di assumere la Forma Possente quando\nlascia il campo.
+27,5,279,Torre di Comando,"Permette al Pokémon, quando entra in campo e c’è un Dondozo\nalleato, di infilarglisi in bocca e aumentarne di 2 gradi l’Attacco,\nla Difesa, l’Attacco Speciale, la Difesa Speciale e la Velocità."
 27,5,280,Convertivolt,Fa entrare il Pokémon nello stato Carica elettrica quando\nsubisce danni da una mossa.
 27,5,283,Corpo Aureo,Rende il Pokémon immune alle mosse di stato sferrate da altri.
 27,5,290,Scrocco,"Permette al Pokémon, quando un avversario aumenta\nuna statistica, di aumentare anche la propria."
 27,5,291,Ruminante,"Permette al Pokémon, alla fine del turno successivo a quello\nin cui ha usato una bacca, di usarla una seconda volta."
 27,5,292,Affilama,Potenzia del 50% le mosse della classe Tagliente.
 27,5,293,Generale Supremo,"Aumenta la potenza delle mosse del Pokémon del 10% per\nciascun alleato andato KO durante la lotta, fino a un massimo\ndi 50%. L’effetto si attiva quando il Pokémon entra in campo."
+27,5,294,Coprotagonismo,Copia le modifiche alle statistiche dell’alleato quando\nil Pokémon entra in campo.
 27,5,295,Mantossina,Causa lo stato Punte velenose nel campo avversario quando\nil Pokémon subisce danni da una mossa fisica.
 27,5,296,Codarmatura,Impedisce agli avversari di usare mosse che hanno priorità alta\ncontro il Pokémon o i suoi alleati.
 27,5,297,Mangiaterra,Rende il Pokémon immune alle mosse di tipo Terra e\ngli permette di recuperare 1/4 dei suoi PS massimi se\nne subisce una.
@@ -1084,6 +1148,7 @@ version_group_id,language_id,ability_id,name,description
 27,5,316,Pirocriniera,Aumenta del 50% la potenza delle mosse di tipo Fuoco.
 27,5,318,Spargipiccante,Causa lo stato Scottatura a chi sferra una mossa che infligge\ndanni contro il Pokémon.
 27,5,319,Ondascudo,Dimezza i danni subiti dalle mosse da contatto.
+27,5,320,Primascelta,Aumenta di 1 grado l’Attacco Speciale del Pokémon\nquando entra in campo.
 27,6,1,Hedor,Hace que el Pokémon tenga una probabilidad del 10 % de\namedrentar al objetivo al infligirle daño con un movimiento.
 27,6,2,Llovizna,Hace que llueva durante cinco turnos cuando el Pokémon\nentra en combate.
 27,6,3,Impulso,"Aumenta un nivel la Velocidad del Pokémon al final de cada\nturno, exceptuando el turno en el que entra en combate para\nsustituir a otro."
@@ -1099,13 +1164,14 @@ version_group_id,language_id,ability_id,name,description
 27,6,13,Aclimatación,Anula todos los efectos del tiempo atmosférico.
 27,6,14,Ojo Compuesto,Aumenta un 30 % la precisión de los movimientos del Pokémon.
 27,6,15,Insomnio,Evita que el Pokémon pueda quedarse dormido o somnoliento.
+27,6,16,Cambio Color,Cambia el tipo del Pokémon al tipo del movimiento del que\nrecibe daño.
 27,6,17,Inmunidad,Evita que el Pokémon pueda ser envenenado o gravemente\nenvenenado.
-27,6,18,Absorbe Fuego,Hace al Pokémon inmune a los movimientos de tipo Fuego\ny le provoca el estado Absorbe Fuego si recibe uno.
+27,6,18,Absorbe Fuego,Hace al Pokémon inmune a los movimientos de tipo Fuego\ny le provoca el estado Fuego avivado si recibe uno.
 27,6,19,Polvo Escudo,Hace al Pokémon inmune a los efectos secundarios de\nlos ataques.
 27,6,20,Ritmo Propio,Evita que el Pokémon pueda ser confundido o se sienta\nintimidado.
 27,6,21,Ventosas,Hace al Pokémon inmune a los movimientos y objetos de otros\nPokémon que fuerzan el cambio.
 27,6,22,Intimidación,Reduce un nivel el Ataque del rival cuando el Pokémon entra\nen combate.
-27,6,23,Sombra Trampa,Impide que el rival sea cambiado por otro Pokémon.
+27,6,23,Sombra Trampa,Impide que el rival sea cambiado por otro Pokémon.\nNo afecta a los Pokémon de tipo Fantasma.
 27,6,24,Piel Tosca,Hace que el atacante pierda 1/8 de sus PS máximos\nsi el Pokémon es alcanzado por un movimiento de contacto.
 27,6,26,Levitación,"Hace que el Pokémon flote y deje de estar en contacto con\nel suelo, lo que impide que le afecten los movimientos de tipo\nTierra y los estados Púas, Púas tóxicas y Red Viscosa."
 27,6,27,Efecto Espora,"Tiene una probabilidad del 30 % de envenenar, paralizar\no dormir al atacante si el Pokémon es alcanzado por un\nmovimiento de contacto. No afecta a los Pokémon de tipo\nPlanta."
@@ -1121,6 +1187,7 @@ version_group_id,language_id,ability_id,name,description
 27,6,38,Punto Tóxico,Tiene una probabilidad del 30 % de envenenar al atacante\nsi el Pokémon es alcanzado por un movimiento de contacto.
 27,6,39,Fuerza Mental,Evita que el Pokémon se amedrente ante los ataques de otros\nPokémon y que se sienta intimidado.
 27,6,40,Escudo Magma,Evita que el Pokémon pueda ser congelado.
+27,6,41,Velo Agua,Evita que el Pokémon pueda ser quemado.
 27,6,43,Insonorizar,Hace al Pokémon inmune a los movimientos que usan sonido.
 27,6,44,Cura Lluvia,Restaura 1/16 de los PS máximos del Pokémon al final de cada\nturno cuando llueve.
 27,6,45,Chorro Arena,Provoca una tormenta de arena que dura cinco turnos cuando\nel Pokémon entra en combate.
@@ -1157,12 +1224,13 @@ version_group_id,language_id,ability_id,name,description
 27,6,79,Rivalidad,Aumenta un 25 % la potencia de los movimientos del Pokémon\nsi el objetivo es del mismo sexo o la reduce un 25 % si es del\nsexo opuesto. Se mantiene igual si se desconoce el sexo del\nPokémon o del objetivo.
 27,6,80,Impasible,Aumenta un nivel la Velocidad del Pokémon cuando se\namedrenta.
 27,6,81,Manto Níveo,Aumenta un 25 % la Evasión del Pokémon cuando nieva.
-27,6,82,Gula,Permite que el Pokémon consuma la baya que lleva cuando\nsus PS máximos se ven reducidos a la mitad o menos en vez\nde esperar a que le queden 1/4 o menos.
+27,6,82,Gula,Hace que el Pokémon consuma la baya que lleva cuando\nsus PS máximos se ven reducidos a la mitad o menos en vez\nde esperar a que le queden 1/4 o menos.
 27,6,83,Irascible,Aumenta hasta el sexto nivel el Ataque del Pokémon si recibe\nun golpe crítico.
-27,6,84,Liviano,Duplica la Velocidad del Pokémon si consume o pierde\nel objeto que lleva.
+27,6,84,Liviano,Duplica la Velocidad del Pokémon si consume o pierde\nel objeto que lleva. La Velocidad duplicada vuelve a su valor\noriginal cuando se retira del combate.
 27,6,85,Ignífugo,Reduce a la mitad el daño que el Pokémon recibe de\nmovimientos de tipo Fuego y por quemaduras.
 27,6,86,Simple,Duplica los cambios en las características.
 27,6,87,Piel Seca,"Hace al Pokémon inmune a los movimientos de tipo Agua\ny restaura 1/4 de sus PS máximos si recibe uno, pero aumenta\nun 25 % el daño que recibe de movimientos de tipo Fuego.\nRestaura 1/8 de sus PS máximos al final de cada turno cuando\nllueve, pero resta 1/8 de sus PS máximos al final de cada turno\ncuando hace sol."
+27,6,88,Descarga,"Compara los valores de la Defensa y la Defensa Especial\ndel rival. Si el valor de la Defensa es más alto, aumenta\nun nivel el Ataque Especial del Pokémon. Si es más alto\nel de la Defensa Especial, aumenta un nivel su Ataque."
 27,6,89,Puño Férreo,Aumenta un 20 % la potencia de los movimientos con los puños\ndel Pokémon.
 27,6,90,Antídoto,Restaura 1/8 de los PS máximos del Pokémon al final de cada\nturno en vez de restárselos si resulta envenenado o gravemente\nenvenenado.
 27,6,91,Adaptable,Aumenta un 100 % la potencia de los movimientos cuyo tipo\ncoincida con el del Pokémon en vez de un 50 %.
@@ -1184,12 +1252,14 @@ version_group_id,language_id,ability_id,name,description
 27,6,108,Alerta,Permite identificar el movimiento más potente del rival cuando\nel Pokémon entra en combate.
 27,6,109,Ignorante,"Ignora los cambios en las características del objetivo,\na excepción de la Velocidad, cuando el Pokémon ataca\no recibe daño."
 27,6,111,Filtro,Reduce un 25 % el daño que el Pokémon recibe de movimientos\nsupereficaces.
+27,6,112,Inicio Lento,Reduce a la mitad el Ataque y la Velocidad del Pokémon\ndurante cinco turnos cuando entra en combate.
 27,6,113,Intrépido,"Permite alcanzar a Pokémon de tipo Fantasma con movimientos\nde tipo Normal o Lucha. Además, evita que el Pokémon se\nsienta intimidado."
+27,6,114,Colector,"Atrae hacia el Pokémon los movimientos de tipo Agua y lo hace\ninmune a ellos. Además, aumenta un nivel su Ataque Especial si\nrecibe uno."
 27,6,115,Gélido,Restaura 1/16 de los PS máximos del Pokémon al final de cada\nturno cuando nieva.
 27,6,116,Roca Sólida,Reduce un 25 % el daño que el Pokémon recibe de movimientos\nsupereficaces.
 27,6,117,Nevada,Hace que nieve durante cinco turnos cuando el Pokémon entra\nen combate.
 27,6,119,Cacheo,Permite identificar el objeto que lleva el rival cuando el\nPokémon entra en combate.
-27,6,120,Audaz,Aumenta un 20 % la potencia de los movimientos del Pokémon\nque también hieren al usuario.
+27,6,120,Audaz,"Aumenta un 20 % la potencia de los movimientos del Pokémon\nque hieren al usuario, ya sea al usarlos o al fallar."
 27,6,124,Hurto,"Si el Pokémon no lleva un objeto, roba el del Pokémon que\nlo ataque con un movimiento de contacto."
 27,6,125,Potencia Bruta,"Aumenta un 30 % la potencia de los movimientos del Pokémon,\npero anula sus efectos secundarios."
 27,6,126,Respondón,Invierte los cambios en las características que sufra el Pokémon:\nse reducen en vez de aumentar y aumentan en vez de reducirse.
@@ -1202,6 +1272,7 @@ version_group_id,language_id,ability_id,name,description
 27,6,134,Metal Pesado,Duplica el peso del Pokémon.
 27,6,135,Metal Liviano,Reduce a la mitad el peso del Pokémon.
 27,6,136,Multiescamas,Reduce a la mitad el daño que recibe el Pokémon cuando sus\nPS están al máximo.
+27,6,137,Ímpetu Tóxico,Duplica la potencia de los ataques físicos del Pokémon\ncuando está envenenado o gravemente envenenado.
 27,6,139,Cosecha,"Tras consumir una baya, el Pokémon tiene una probabilidad\ndel 50 % de recolectar otra igual al final de cada turno.\nLa probabilidad es del 100 % cuando hace sol."
 27,6,140,Telepatía,Permite evadir los ataques de los aliados.
 27,6,141,Veleta,Aumenta dos niveles una de las características del Pokémon y\nreduce un nivel otra de ellas al final de cada turno.
@@ -1246,6 +1317,7 @@ version_group_id,language_id,ability_id,name,description
 27,6,187,Aura Feérica,Aumenta un 33 % la potencia de los movimientos de tipo Hada\nde todos los Pokémon.
 27,6,192,Firmeza,Aumenta un nivel la Defensa del Pokémon si recibe daño de\nun movimiento.
 27,6,194,Retirada,Hace que el Pokémon se retire del combate cuando sus PS\nmáximos se ven reducidos a la mitad o menos.
+27,6,195,Hidrorrefuerzo,Aumenta dos niveles la Defensa del Pokémon si recibe daño\nde un movimiento de tipo Agua.
 27,6,196,Ensañamiento,Hace que el Pokémon siempre aseste un golpe crítico al atacar\nsi el objetivo está envenenado o gravemente envenenado.
 27,6,198,Vigilante,Duplica la potencia de los movimientos del Pokémon si\nel objetivo acaba de entrar en combate para sustituir a otro.
 27,6,199,Pompa,"Reduce a la mitad el daño que el Pokémon recibe de\nmovimientos de tipo Fuego y duplica la potencia de sus\nmovimientos de tipo Agua. Además, evita que pueda ser\nquemado."
@@ -1255,18 +1327,19 @@ version_group_id,language_id,ability_id,name,description
 27,6,204,Voz Fluida,Convierte los movimientos que usan sonido del Pokémon\nen movimientos de tipo Agua.
 27,6,207,Cola Surf,Duplica la Velocidad del Pokémon cuando hay un campo\neléctrico activo en el terreno de combate.
 27,6,209,Disfraz,"Si el Pokémon recibe un ataque cuando está en su Forma\nEncubierta, pierde 1/8 de sus PS máximos en vez de recibir\ndaño y cambia a su Forma Descubierta."
+27,6,210,Fuerte Afecto,"Aumenta un nivel el Ataque, el Ataque Especial y la Velocidad\ndel Pokémon cuando debilita a un objetivo con un ataque.\nSolo tiene efecto una vez por combate."
 27,6,212,Corrosión,Permite envenenar o envenenar gravemente incluso a Pokémon\nde tipo Acero o Veneno.
 27,6,214,Regia Presencia,Impide que el rival use movimientos de prioridad alta contra\nel Pokémon y sus aliados.
 27,6,215,Revés,"Si el Pokémon recibe daño de un movimiento y se debilita,\nle devuelve al atacante la misma cantidad de daño."
 27,6,218,Peluche,"Reduce a la mitad el daño que el Pokémon recibe de\nmovimientos de contacto, pero duplica el que le infligen\nlos de tipo Fuego."
 27,6,221,Rizos Rebeldes,Reduce un nivel la Velocidad del atacante si el Pokémon\nes alcanzado por un movimiento de contacto.
-27,6,222,Receptor,Hace que el Pokémon adquiera la habilidad de un aliado\ndebilitado.
+27,6,222,Receptor,Sustituye la habilidad del Pokémon por la de un aliado\npresente en combate cuando este se debilita.
 27,6,226,Electrogénesis,Crea un campo eléctrico en el terreno de combate durante\ncinco turnos cuando el Pokémon entra en combate.
 27,6,227,Psicogénesis,Crea un campo psíquico en el terreno de combate durante\ncinco turnos cuando el Pokémon entra en combate.
 27,6,229,Herbogénesis,Crea un campo de hierba en el terreno de combate durante\ncinco turnos cuando el Pokémon entra en combate.
 27,6,236,Líbero,Cambia el tipo del Pokémon al del primer movimiento que va\na usar tras entrar en combate.
 27,6,240,Coraza Reflejo,Devuelve los efectos de reducción de características dirigidos\nal Pokémon sin que se vea afectado por ellos.
-27,6,242,Acérrimo,Ignora los efectos de las habilidades o los movimientos que\npermiten a un Pokémon centrar la atención sobre sí.
+27,6,242,Acérrimo,"Ignora los efectos de las habilidades o los movimientos que\npermiten a un Pokémon centrar la atención sobre sí. Cuando\nel Pokémon usa un movimiento, ignora el sustituto del objetivo."
 27,6,244,Punk Rock,Aumenta un 30 % la potencia de los movimientos que usan\nsonido del Pokémon y reduce a la mitad el daño que recibe\nde dichos movimientos.
 27,6,245,Expulsarena,Provoca una tormenta de arena que dura cinco turnos cuando\nel Pokémon recibe daño de un movimiento.
 27,6,247,Maduración,Duplica los efectos de las bayas que consume el Pokémon.
@@ -1278,17 +1351,21 @@ version_group_id,language_id,ability_id,name,description
 27,6,259,Mano Rápida,Hace que el Pokémon tenga una probabilidad del 30 % de\nactuar primero cuando su movimiento tiene la misma prioridad\nque otros.
 27,6,260,Puño Invisible,"Cuando el Pokémon ataca con un movimiento de contacto,\nes capaz de alcanzar incluso a objetivos que se hayan\nprotegido y les inflige 1/4 del daño original. El resto de\nlos efectos no se ven afectados por esta habilidad y se\nactivarán de forma habitual."
 27,6,261,Medicina Extraña,Elimina los cambios en las características de los aliados cuando\nel Pokémon entra en combate.
+27,6,262,Transistor,Aumenta un 30 % la potencia de los movimientos de tipo\nEléctrico del Pokémon.
+27,6,263,Mandíbula Dragón,Aumenta un 50 % la potencia de los movimientos de tipo\nDragón del Pokémon.
 27,6,269,Disemillar,Crea un campo de hierba en el terreno de combate durante\ncinco turnos cuando el Pokémon recibe daño de un movimiento.
 27,6,270,Termoconversión,"Aumenta un nivel el Ataque del Pokémon si recibe daño de\nun movimiento de tipo Fuego. Además, evita que pueda ser\nquemado."
 27,6,272,Sal Purificadora,Hace al Pokémon inmune a los problemas de estado y reduce a\nla mitad el daño que recibe de movimientos de tipo Fantasma.
 27,6,275,Perro Guardián,"Aumenta un nivel el Ataque del Pokémon en vez de\nsentirse intimidado. Además, hace al Pokémon inmune\na los movimientos y objetos de otros Pokémon que fuerzan\nel cambio."
 27,6,278,Cambio Heroico,El Pokémon adopta su Forma Heroica cuando se retira del\ncombate.
+27,6,279,Comandar,"Cuando el Pokémon entra en combate y coincide con un\nDondozo aliado, se cuela en el interior de su boca.\nAumenta dos niveles el Ataque, la Defensa, el Ataque Especial,\nla Defensa Especial y la Velocidad del Dondozo."
 27,6,280,Dinamo,El Pokémon adquiere el estado Cargado de electricidad\nsi recibe daño de un movimiento.
 27,6,283,Cuerpo Áureo,Hace al Pokémon inmune a los movimientos de estado.
 27,6,290,Oportunista,"Si el rival aumenta sus características, el Pokémon aumenta\nlas suyas de igual modo."
 27,6,291,Rumia,"Si el Pokémon consume una baya, vuelve a consumirla una vez\nmás al final del siguiente turno."
 27,6,292,Cortante,Aumenta un 50 % la potencia de los movimientos cortantes\ndel Pokémon.
 27,6,293,General Supremo,"Cuando el Pokémon entra en combate, aumenta un 10 %\nla potencia de sus movimientos por cada miembro del equipo\nque se haya debilitado, hasta un máximo del 50 %."
+27,6,294,Unísono,El Pokémon copia los cambios en las características de\nun aliado cuando entra en combate.
 27,6,295,Capa Tóxica,Provoca el estado Púas tóxicas en el lado rival cuando\nel Pokémon recibe daño de un ataque físico.
 27,6,296,Cola Armadura,Impide que el rival use movimientos de prioridad alta contra\nel Pokémon y sus aliados.
 27,6,297,Geofagia,Hace al Pokémon inmune a los movimientos de tipo Tierra\ny restaura 1/4 de sus PS máximos si recibe uno.
@@ -1301,6 +1378,7 @@ version_group_id,language_id,ability_id,name,description
 27,6,316,Crin de Fuego,Aumenta un 50 % la potencia de los movimientos de tipo Fuego\ndel Pokémon.
 27,6,318,Salpicante,"Si el Pokémon recibe daño de un movimiento, quema al\natacante."
 27,6,319,Aura Protectora,Reduce a la mitad el daño que el Pokémon recibe de\nmovimientos de contacto.
+27,6,320,Comanda Especial,Aumenta un nivel el Ataque Especial del Pokémon cuando entra\nen combate.
 27,7,1,악취,기술로 데미지를 주었을 때\n10% 확률로 상대를 풀죽게 한다.
 27,7,2,잔비,등장 시 5턴 동안\n비 상태로 만든다.
 27,7,3,가속,턴 종료 시 스피드가 1단계 올라간다.\n교체로 나온 턴에는 스피드가 오르지 않는다.
@@ -1316,13 +1394,14 @@ version_group_id,language_id,ability_id,name,description
 27,7,13,날씨부정,모든 날씨의 영향을 없앤다.
 27,7,14,복안,기술의 명중률이 1.3배가 된다.
 27,7,15,불면,"잠듦, 졸음 상태가 되지 않는다."
+27,7,16,변색,자신의 타입을 데미지를 입은 기술과\n같은 타입으로 바꾼다.
 27,7,17,면역,"독, 맹독 상태가 되지 않는다."
-27,7,18,타오르는불꽃,불꽃타입 기술의 효과를 받지 않으며\n자신은 타오르는불꽃 상태가 된다.
+27,7,18,타오르는불꽃,불꽃타입 기술의 효과를 받지 않으며\n자신은 불꽃위력업 상태가 된다.
 27,7,19,인분,공격의 추가 효과를 받지 않는다.
 27,7,20,마이페이스,혼란 상태가 되지 않으며\n위협의 효과도 받지 않는다.
 27,7,21,흡반,상대의 교체시키는 기술이나 도구의 효과를 받지 않는다.
 27,7,22,위협,등장 시 상대의 공격을 1단계 떨어뜨린다.
-27,7,23,그림자밟기,상대는 교체할 수 없게 된다.
+27,7,23,그림자밟기,상대는 교체할 수 없게 된다.\n고스트타입 포켓몬에게는 효과가 없다.
 27,7,24,까칠한피부,접촉 기술을 받으면\n상대 최대 HP의 1/8만큼 데미지를 준다.
 27,7,26,부유,"땅 위에 있지 않게 되어\n땅타입 기술, 압정뿌리기, 독압정,\n끈적끈적네트 상태의 효과를 받지 않는다."
 27,7,27,포자,"접촉 기술을 받으면\n30% 확률로 상대를 독, 마비, 잠듦 중\n하나의 상태로 만든다.\n풀타입 포켓몬에게는 효과가 없다."
@@ -1338,6 +1417,7 @@ version_group_id,language_id,ability_id,name,description
 27,7,38,독가시,접촉 기술을 받으면\n30% 확률로 상대를 독 상태로 만든다.
 27,7,39,정신력,상대의 공격에 풀죽지 않으며\n위협의 효과도 받지 않는다.
 27,7,40,마그마의무장,얼음 상태가 되지 않는다.
+27,7,41,수의베일,화상 상태가 되지 않는다.
 27,7,43,방음,소리 기술의 효과를 받지 않는다.
 27,7,44,젖은접시,비 상태일 때 턴 종료 시\n최대 HP의 1/16만큼 회복한다.
 27,7,45,모래날림,등장 시 5턴 동안\n모래바람 상태로 만든다.
@@ -1376,10 +1456,11 @@ version_group_id,language_id,ability_id,name,description
 27,7,81,눈숨기,눈 상태일 때 회피율이 1.25배가 된다.
 27,7,82,먹보,HP가 1/4일 때 먹는 나무열매를\nHP가 1/2일 때 먹어 버린다.
 27,7,83,분노의경혈,상대의 공격이 급소에 맞으면\n자신의 공격이 6단계까지 올라간다.
-27,7,84,곡예,지니고 있는 도구가 없어지면\n스피드가 2배가 된다.
+27,7,84,곡예,지니고 있는 도구가 없어지면\n스피드가 2배가 된다.\n지닌 포켓몬으로 돌아오면\n2배가 된 스피드가 원래대로 돌아온다.
 27,7,85,내열,불꽃타입 기술로 입는 데미지가 반감된다.\n화상 상태의 데미지도 반감된다.
 27,7,86,단순,능력 변화가 평소의 2배가 된다.
 27,7,87,건조피부,물타입 기술의 효과를 받지 않으며\n최대 HP의 1/4만큼 HP를 회복하지만\n불꽃타입 기술로 입는 데미지가 1.25배가 된다.\n비 상태일 때 턴 종료 시\n최대 HP의 1/8만큼 HP를 회복하지만\n쾌청 상태일 때 턴 종료 시\n최대 HP의 1/8만큼 HP가 줄어든다.
+27,7,88,다운로드,상대의 방어와 특수방어의 수치를 비교해서\n방어가 높을 경우 자신의 특수공격을\n특수방어가 높을 경우 자신의 공격을 1단계 올린다.
 27,7,89,철주먹,펀치 기술의 위력이 1.2배가 된다.
 27,7,90,포이즌힐,"독, 맹독 상태가 되면\n턴 종료 시 HP가 줄어드는 대신\n최대 HP의 1/8만큼 회복한다."
 27,7,91,적응력,자신과 타입이 같은 기술의 위력이\n1.5배가 아닌 2배가 된다.
@@ -1401,12 +1482,14 @@ version_group_id,language_id,ability_id,name,description
 27,7,108,예지몽,등장 시 상대의 기술 중에서\n가장 위력이 높은 기술을 1개 간파한다.
 27,7,109,천진,상대의 능력 변화를 무시하고 공격할 수 있다.\n상대의 능력 변화를 무시하고 공격을 받는다.\n스피드는 무시할 수 없다.
 27,7,111,필터,효과가 굉장한 기술로\n입는 데미지가 3/4이 된다.
+27,7,112,슬로스타트,"등장 시 5턴 동안\n공격, 스피드가 1/2이 된다."
 27,7,113,배짱,노말타입과 격투타입 기술을\n고스트타입에게 맞힐 수 있다.\n위협의 효과도 받지 않는다.
+27,7,114,마중물,물타입 기술을 자신에게 끌어모은다.\n그 기술의 효과를 받지 않고\n특수공격이 1단계 올라간다.
 27,7,115,아이스바디,눈 상태일 때 턴 종료 시\n최대 HP의 1/16만큼 회복한다.
 27,7,116,하드록,효과가 굉장한 기술로\n입는 데미지가 3/4이 된다.
 27,7,117,눈퍼뜨리기,등장 시 5턴 동안\n눈 상태로 만든다.
 27,7,119,통찰,등장 시 상대가 지니고 있는 도구를 통찰할 수 있다.
-27,7,120,이판사판,자신까지 데미지를 입는 기술의 위력이\n1.2배가 된다.
+27,7,120,이판사판,자신까지 데미지를 입거나\n빗나갔을 때 데미지를 입는 기술의 위력이\n1.2배가 된다.
 27,7,124,나쁜손버릇,자신이 도구를 지니고 있지 않을 때\n접촉 기술을 받으면\n상대의 도구를 훔친다.
 27,7,125,우격다짐,공격의 추가 효과가 없어지지만\n1.3배의 위력으로 기술을 사용할 수 있다.
 27,7,126,심술꾸러기,능력 변화가 역전해서\n올라갈 때는 떨어지고 떨어질 때는 올라간다.
@@ -1419,6 +1502,7 @@ version_group_id,language_id,ability_id,name,description
 27,7,134,헤비메탈,자신의 무게가 2배가 된다.
 27,7,135,라이트메탈,자신의 무게가 1/2이 된다.
 27,7,136,멀티스케일,HP가 꽉 찼을 때\n입는 데미지가 반감된다.
+27,7,137,독폭주,"독, 맹독 상태일 때\n물리 기술의 위력이 2배가 된다."
 27,7,139,수확,사용한 나무열매를 턴 종료 시\n50% 확률로 만들어 낸다.\n쾌청 상태일 때는 반드시 만들어 낸다.
 27,7,140,텔레파시,같은 편의 공격을 회피한다.
 27,7,141,변덕쟁이,턴 종료 시 능력 중 하나가 2단계 올라가고\n나머지 중 하나가 1단계 떨어진다.
@@ -1463,6 +1547,7 @@ version_group_id,language_id,ability_id,name,description
 27,7,187,페어리오라,전원의 페어리타입 기술의\n위력이 1.33배가 된다.
 27,7,192,지구력,기술로 데미지를 입으면\n방어가 1단계 올라간다.
 27,7,194,위기회피,HP가 1/2 이하가 되면\n지닌 포켓몬으로 돌아간다.
+27,7,195,꾸덕꾸덕굳기,물타입 기술로 데미지를 입으면\n방어가 2단계 올라간다.
 27,7,196,무도한행동,"독, 맹독 상태인 상대를 공격하면\n반드시 급소에 맞는다."
 27,7,198,잠복,교체로 나온 상대를 공격할 때\n기술의 위력이 2배가 된다.
 27,7,199,수포,불꽃타입 기술로 입는 데미지가 반감된다.\n물타입 기술의 위력이 2배가 된다.\n화상 상태가 되지 않는다.
@@ -1472,18 +1557,19 @@ version_group_id,language_id,ability_id,name,description
 27,7,204,촉촉보이스,소리 기술이 물타입이 된다.
 27,7,207,서핑테일,일렉트릭필드 상태일 때 스피드가 2배가 된다.
 27,7,209,탈,둔갑한 모습일 때 기술로 데미지를 입으면\n데미지를 입는 대신 최대 HP의 1/8을 소비하여\n들킨 모습으로 변화한다.
+27,7,210,유대변화,"공격으로 상대를 쓰러뜨리면\n공격, 특수공격, 스피드가 1단계 올라간다.\n배틀 중 한 번만 발동한다."
 27,7,212,부식,"강철타입, 독타입 포켓몬도\n독, 맹독 상태로 만들 수 있다."
 27,7,214,여왕의위엄,자신과 같은 편에게\n상대는 선제 기술을 사용할 수 없다.
 27,7,215,내용물분출,기절할 듯한 기술로 데미지를 입으면\n상대에게 받은 그 데미지를 돌려준다.
 27,7,218,복슬복슬,접촉 기술로 입는 데미지가 반감된다.\n불꽃타입 기술로 입는 데미지는 2배가 된다.
 27,7,221,컬리헤어,접촉 기술을 받으면\n상대의 스피드를 1단계 떨어뜨린다.
-27,7,222,리시버,쓰러진 같은 편의 특성과 같은 특성이 된다.
+27,7,222,리시버,필드에 있는 같은 편이 쓰러지면\n그 같은 편의 특성과 같은 특성이 된다.
 27,7,226,일렉트릭메이커,등장 시 5턴 동안 전체 필드를\n일렉트릭필드 상태로 만든다.
 27,7,227,사이코메이커,등장 시 5턴 동안 전체 필드를\n사이코필드 상태로 만든다.
 27,7,229,그래스메이커,등장 시 5턴 동안 전체 필드를\n그래스필드 상태로 만든다.
 27,7,236,리베로,등장할 때마다 단 한 번\n자신이 사용하는 기술과 같은 타입으로 변화한다.
 27,7,240,미러아머,자신이 받는 능력을 떨어뜨리는 효과를 받지 않으며\n상대에게 되받아친다.
-27,7,242,굳건한신념,기술을 끌어모으는\n특성이나 기술의 영향을 무시한다.
+27,7,242,굳건한신념,기술을 끌어모으는\n상대의 대타출동을\n무시하고 기술을 사용할 수 있다.
 27,7,244,펑크록,소리 기술의 위력이 1.3배가 되며\n소리 기술로 입는 데미지는 반감된다.
 27,7,245,모래뿜기,기술로 데미지를 입으면 5턴 동안\n모래바람 상태로 만든다.
 27,7,247,숙성,먹는 나무열매의 효과가 2배가 된다.
@@ -1495,17 +1581,21 @@ version_group_id,language_id,ability_id,name,description
 27,7,259,퀵드로,30% 확률로\n우선도가 같은 기술 중에서 가장 먼저 행동한다.
 27,7,260,보이지않는주먹,접촉 기술을 사용할 때\n상대의 방어 효과를 무시하고\n본래 데미지의 1/4만큼 데미지를 준다.\n상대의 방어 효과 이외에는 발동된다.
 27,7,261,기묘한약,등장 시 같은 편의 능력 변화를 원래대로 되돌린다.
+27,7,262,트랜지스터,전기타입 기술의 위력이 1.3배가 된다.
+27,7,263,용의턱,드래곤타입 기술의 위력이 1.5배가 된다.
 27,7,269,넘치는씨,기술로 데미지를 입으면\n5턴 동안 전체 필드를\n그래스필드 상태로 만든다.
 27,7,270,열교환,불꽃타입 기술로 데미지를 입으면\n공격이 1단계 올라간다.\n화상 상태가 되지 않는다.
 27,7,272,정화의소금,상태 이상이 되지 않는다.\n고스트타입 기술로 입는 데미지가 반감된다.
 27,7,275,파수견,위협의 효과를 받지 않으며 공격이 1단계 올라간다.\n상대의 교체시키는\n기술이나 도구의 효과를 받지 않는다.
 27,7,278,마이티체인지,지닌 포켓몬으로 돌아오면\n마이티폼으로 변화한다.
+27,7,279,사령탑,"등장 시 같은 편이 어써러셔인 경우\n어써러셔의 입속에 들어가고 공격, 방어,\n특수공격, 특수방어, 스피드를 2단계 올린다."
 27,7,280,전기로바꾸기,기술로 데미지를 입으면\n전기위력업 상태가 된다.
 27,7,283,황금몸,상대가 사용한 변화 기술의 효과를 받지 않는다.
 27,7,290,편승,상대의 능력이 올라가면\n자신도 똑같이 능력이 올라간다.
 27,7,291,되새김질,"나무열매를 먹으면, 다음 턴 종료 시\n같은 나무열매를 한 번 더 먹는다."
 27,7,292,예리함,베는 기술의 위력이 1.5배가 된다.
 27,7,293,총대장,등장 시 배틀 중 쓰러진 지닌 포켓몬 1마리당\n기술의 위력이 10%씩 올라간다.\n최대 50%까지 올라간다.
+27,7,294,협연,등장 시 같은 편의 능력 변화를\n자신도 똑같이 만든다.
 27,7,295,독치장,물리 기술로 데미지를 입으면\n상대 필드를 독압정 상태로 만든다.
 27,7,296,테일아머,자신과 같은 편에게\n상대는 선제 기술을 사용할 수 없다.
 27,7,297,흙먹기,땅타입 기술의 효과를 받지 않으며\n최대 HP의 1/4만큼 회복한다.
@@ -1518,6 +1608,7 @@ version_group_id,language_id,ability_id,name,description
 27,7,316,불꽃의갈기,불꽃타입 기술의 위력이 1.5배가 된다.
 27,7,318,하바네로분출,기술로 데미지를 입으면\n상대를 화상 상태로 만든다.
 27,7,319,파동의방호,접촉 기술로 입는 데미지가 반감된다.
+27,7,320,특상,등장 시 특수공격이 1단계 올라간다.
 27,9,1,恶臭,用招式给予伤害时，\n有10%的机率会让对手畏缩。
 27,9,2,降雨,自出场时起，在5回合内\n会变为下雨状态。
 27,9,3,加速,回合结束时，速度会提高1阶。\n在替换出场的回合，速度不会提高。
@@ -1533,13 +1624,14 @@ version_group_id,language_id,ability_id,name,description
 27,9,13,无关天气,会消除所有天气的影响。
 27,9,14,复眼,招式的命中率会变为1.3倍。
 27,9,15,不眠,不会陷入睡眠、瞌睡状态。
+27,9,16,变色,会让自己的属性变为和\n让自己受到伤害的招式相同的属性。
 27,9,17,免疫,不会陷入中毒、剧毒状态。
-27,9,18,引火,火属性的招式攻击将无效，\n且自己会变为引火状态。
+27,9,18,引火,火属性的招式攻击将无效，\n且自己会变为火属性威力提高状态。
 27,9,19,鳞粉,攻击的追加效果将无效。
 27,9,20,我行我素,不会陷入混乱状态，\n威吓也将无效。
 27,9,21,吸盘,对手的迫使自己进行替换的招式和道具将无效。
 27,9,22,威吓,出场时，会让对手的攻击降低1阶。
-27,9,23,踩影,对手无法进行替换。
+27,9,23,踩影,对手无法进行替换。\n对幽灵属性的宝可梦将无效。
 27,9,24,粗糙皮肤,受到接触类招式影响时，\n会给予对手其最大HP的1/8的伤害。
 27,9,26,飘浮,会变为不在地面上，\n地面属性的招式、撒菱、毒菱、\n黏黏网状态将无效。
 27,9,27,孢子,受到接触类招式影响时，\n有30%的机率会让对手陷入\n中毒、麻痹、睡眠之中的一种状态。\n对草属性的宝可梦将无效。
@@ -1555,6 +1647,7 @@ version_group_id,language_id,ability_id,name,description
 27,9,38,毒刺,受到接触类招式影响时，\n有30%的机率会让对手陷入中毒状态。
 27,9,39,精神力,不会因对手的攻击而畏缩，\n威吓也将无效。
 27,9,40,熔岩铠甲,不会陷入冰冻状态。
+27,9,41,水幕,不会陷入灼伤状态。
 27,9,43,隔音,声音类招式将无效。
 27,9,44,雨盘,下雨状态时，会在回合结束时\n回复最大HP的1/16。
 27,9,45,扬沙,自出场时起，在5回合内\n会变为沙暴状态。
@@ -1593,10 +1686,11 @@ version_group_id,language_id,ability_id,name,description
 27,9,81,雪隐,下雪状态时，\n闪避率会变为1.25倍。
 27,9,82,贪吃鬼,会在HP变为1/2以下时，就吃掉原本\n在HP变为1/4以下时才会吃的树果。
 27,9,83,愤怒穴位,被对手的攻击击中要害时，\n自己的攻击会提高至第6阶。
-27,9,84,轻装,失去携带的道具时，\n速度会变为2倍。
+27,9,84,轻装,失去携带的道具时，\n速度会变为2倍。\n回到同行队伍后，\n变为2倍的速度会复原。
 27,9,85,耐热,因火属性招式而受到的伤害会减半。\n因灼伤状态而受到的伤害也会减半。
 27,9,86,单纯,能力变化会变为通常的2倍。
 27,9,87,干燥皮肤,水属性的招式将无效，且会回复最大HP的1/4，\n受到的火属性招式的伤害会变为1.25倍。\n下雨状态时，会在回合结束时回复最大HP的1/8，\n但大晴天状态时，会在回合结束时减少最大HP的1/8。
+27,9,88,下载,比较对手的防御和特防的数值，\n若防御更高，则会让自己的特攻提高1阶。\n若特防更高，则会让自己的攻击提高1阶。
 27,9,89,铁拳,拳类招式的威力会变为1.2倍。
 27,9,90,毒疗,陷入中毒、剧毒状态时，\n在回合结束时HP不会减少，\n而是会回复最大HP的1/8。
 27,9,91,适应力,与自己同属性的招式威力\n不会是1.5倍，而是会变为2倍。
@@ -1618,12 +1712,14 @@ version_group_id,language_id,ability_id,name,description
 27,9,108,预知梦,出场时，会从对手的招式中\n读取1种威力高的招式。
 27,9,109,纯朴,能无视对手的能力变化进行攻击。\n会无视对手的能力变化受到攻击。\n无法无视速度的变化。
 27,9,111,过滤,因效果绝佳的招式\n而受到的伤害会变为3/4。
+27,9,112,慢启动,自出场时起，在5回合内\n攻击和速度会变为1/2。
 27,9,113,胆量,一般属性、格斗属性的招式\n能击中幽灵属性的宝可梦。\n威吓也将无效。
+27,9,114,引水,将水属性的招式吸引到自己身上。\n该招式将无效，且特攻会提高1阶。
 27,9,115,冰冻之躯,下雪状态时，会在回合结束时\n回复最大HP的1/16。
 27,9,116,坚硬岩石,因效果绝佳的招式\n而受到的伤害会变为3/4。
 27,9,117,降雪,自出场时起，在5回合内\n会变为下雪状态。
 27,9,119,察觉,出场时，能得知对手携带的道具。
-27,9,120,舍身,会让自己也受到伤害的\n招式的威力会变为1.2倍。
+27,9,120,舍身,自己也会受到伤害的招式或是\n落空时会受到伤害的招式的\n威力会变为1.2倍。
 27,9,124,顺手牵羊,在自己没有携带道具时，\n若受到接触类招式影响，\n则会盗取对手的道具。
 27,9,125,强行,攻击的追加效果会消失，\n但能以1.3倍的威力使出招式。
 27,9,126,唱反调,能力的变化会逆转，\n原本提高时会降低，\n原本降低时会提高。
@@ -1636,6 +1732,7 @@ version_group_id,language_id,ability_id,name,description
 27,9,134,重金属,自己的重量会变为2倍。
 27,9,135,轻金属,自己的重量会变为1/2。
 27,9,136,多重鳞片,HP全满时，\n受到的伤害会减半。
+27,9,137,中毒激升,陷入中毒、剧毒状态时，\n物理招式的威力会变为2倍。
 27,9,139,收获,回合结束时，有50%的机率\n会制作出已使用的树果。\n大晴天状态时，必定会制作出树果。
 27,9,140,心灵感应,会闪避来自同伴的攻击。
 27,9,141,心情不定,回合结束时，某种能力会提高2阶，\n而另外某种能力会降低1阶。
@@ -1680,6 +1777,7 @@ version_group_id,language_id,ability_id,name,description
 27,9,187,妖精气场,所有宝可梦的妖精属性招式的\n威力会变为1.33倍。
 27,9,192,持久力,受到招式的伤害时，\n防御会提高1阶。
 27,9,194,危险回避,HP变为1/2以下时，\n会回到同行队伍。
+27,9,195,遇水凝固,受到水属性招式的伤害时，\n防御会提高2阶。
 27,9,196,不仁不义,攻击陷入中毒、剧毒状态的对手时，\n必定会击中要害。
 27,9,198,蹲守,攻击替换出场的对手时，\n招式的威力会变为2倍。
 27,9,199,水泡,因火属性招式而受到的伤害会减半。\n水属性招式的威力会变为2倍。\n不会陷入灼伤状态。
@@ -1689,18 +1787,19 @@ version_group_id,language_id,ability_id,name,description
 27,9,204,湿润之声,声音类招式会变为水属性。
 27,9,207,冲浪之尾,电气场地状态时，速度会变为2倍。
 27,9,209,画皮,若在化形的样子时受到招式的伤害，\n则会消耗最大HP的1/8来代替受到的伤害，\n并变为现形的样子。
+27,9,210,牵绊变身,用攻击打倒对手时，\n攻击、特攻、速度会提高1阶。\n在1场战斗中只会发动1次。
 27,9,212,腐蚀,能让钢属性、毒属性\n也陷入中毒、剧毒状态。
 27,9,214,女王的威严,对手无法对自己和同伴使出先制招式。
 27,9,215,飞出的内在物,受到会导致昏厥的招式的伤害时，\n会将受到的来自对手的伤害反还给对手。
 27,9,218,毛茸茸,因接触类招式而受到的伤害会减半。\n因火属性招式而受到的伤害会变为2倍。
 27,9,221,卷发,受到接触类招式影响时，\n会让对手的速度降低1阶。
-27,9,222,接球手,会变为和被打倒的同伴相同的特性。
+27,9,222,接球手,场上的同伴被打倒时，\n会变为和该同伴相同的特性。
 27,9,226,电气制造者,自出场时起，在5回合内\n会让整个场地变为电气场地状态。
 27,9,227,精神制造者,自出场时起，在5回合内\n会将整个场地变为精神场地状态。
 27,9,229,青草制造者,自出场时起，在5回合内\n会将整个场地变为青草场地状态。
 27,9,236,自由者,每次出场时，\n会变为和自己使出的招式\n相同的属性仅1次。
 27,9,240,镜甲,自己不会受到降低能力的效果影响，\n且会将其反弹给对手。
-27,9,242,坚毅,会无视具有吸引招式效果的\n特性或招式的影响。
+27,9,242,坚毅,会无视具有吸引招式效果的\n特性或招式的影响。\n能无视对手的替身使用招式。
 27,9,244,庞克摇滚,声音类招式的威力会变为1.3倍。\n因声音类招式而受到的伤害会减半。
 27,9,245,吐沙,自受到招式的伤害时起，在5回合内\n会变为沙暴状态。
 27,9,247,熟成,吃掉的树果效果会变为2倍。
@@ -1712,17 +1811,21 @@ version_group_id,language_id,ability_id,name,description
 27,9,259,速击,有30%的机率会在相同优先度的\n招式中第一个行动。
 27,9,260,无形拳,使用接触类招式时，\n会无视对手的防守效果，\n给予原本的1/4的伤害。\n对手的防守效果以外的效果会发动。
 27,9,261,怪药,出场时，会让同伴的能力变化复原。
+27,9,262,电晶体,电属性招式的威力会变为1.3倍。
+27,9,263,龙颚,龙属性招式的威力会变为1.5倍。
 27,9,269,掉出种子,自受到招式的伤害时起，在5回合内\n会将整个场地变为青草场地状态。
 27,9,270,热交换,受到火属性招式的伤害时，\n攻击会提高1阶，且不会陷入灼伤状态。
 27,9,272,洁净之盐,不会陷入异常状态。\n因幽灵属性招式\n而受到的伤害会减半。
 27,9,275,看门犬,威吓将无效，且攻击会提高1阶。\n对手的迫使自己进行替换的招式和道具将无效。
 27,9,278,全能变身,回到同行队伍后，会变为全能形态。
+27,9,279,发号施令,出场时，若同伴为吃吼霸，\n则会进入其口中，让吃吼霸的\n攻击、防御、特攻、特防、速度提高2阶。
 27,9,280,电力转换,受到招式的伤害时，\n会变为电属性威力提升状态。
 27,9,283,黄金之躯,来自对手的变化招式将无效。
 27,9,290,跟风,对手的能力提高时，\n自己也会同样地提高能力。
 27,9,291,反刍,在吃掉树果后的下一回合结束时，\n会再吃掉仅1次相同的树果。
 27,9,292,锋锐,切斩类招式的威力会变为1.5倍。
 27,9,293,大将,出场时，在该场战斗中每有1只同行队伍中的\n宝可梦被打倒，招式的威力就会提高10%。\n最多会提高至50%。
+27,9,294,同台共演,出场时，会让自己获得与同伴相同的能力变化。
 27,9,295,毒满地,受到物理招式的伤害时，\n会让对手的场地变为毒菱状态。
 27,9,296,尾甲,对手无法对自己和同伴使出先制招式。
 27,9,297,食土,地面属性的招式将无效，\n且会回复最大HP的1/4。
@@ -1735,6 +1838,7 @@ version_group_id,language_id,ability_id,name,description
 27,9,316,火焰鬃毛,火属性招式的威力会变为1.5倍。
 27,9,318,辣椒喷发,受到招式的伤害时，\n会让对手陷入灼伤状态。
 27,9,319,波导防护,因接触类招式而受到的伤害会减半。
+27,9,320,特级,出场时，特攻会提高1阶。
 27,10,1,惡臭,用招式給予傷害時，\n有10%的機率會讓對手畏縮。
 27,10,2,降雨,自出場起的5回合內，\n會變為下雨狀態。
 27,10,3,加速,在回合結束時，速度會提高1階。\n在替換出場的回合速度不會提高。
@@ -1750,13 +1854,14 @@ version_group_id,language_id,ability_id,name,description
 27,10,13,無關天氣,會使所有天氣的影響都消失。
 27,10,14,複眼,招式的命中率會變為1.3倍。
 27,10,15,不眠,不會變為睡眠、瞌睡狀態。
+27,10,16,變色,會讓自己的屬性變為和\n讓自己受到傷害的招式相同的屬性。
 27,10,17,免疫,不會變為中毒、劇毒狀態。
-27,10,18,引火,火屬性招式無效，\n反而自己會變為引火狀態。
+27,10,18,引火,火屬性招式無效，\n反而會變為火屬性威力提高狀態。
 27,10,19,鱗粉,攻擊的追加效果無效。
 27,10,20,我行我素,不會變為混亂狀態，\n威嚇也無效。
 27,10,21,吸盤,對手迫使我方替換的招式或道具無效。
 27,10,22,威嚇,出場時，會讓對手的攻擊降低1階。
-27,10,23,踩影,對手會無法替換。
+27,10,23,踩影,對手會無法替換。\n對幽靈屬性的寶可夢無效。
 27,10,24,粗糙皮膚,受到接觸類招式時，\n會給予對手最大HP的1/8的傷害。
 27,10,26,飄浮,會變為不在地面上，\n地面屬性招式、撒菱、毒菱、\n黏黏網狀態無效。
 27,10,27,孢子,受到接觸類招式時，\n有30%的機率會讓對手變為\n中毒、麻痺、睡眠之中的一種狀態。\n對草屬性的寶可夢無效。
@@ -1772,6 +1877,7 @@ version_group_id,language_id,ability_id,name,description
 27,10,38,毒刺,受到接觸類招式時，\n有30%的機率會讓對手變為中毒狀態。
 27,10,39,精神力,不會因對手的攻擊而畏縮，\n威嚇也無效。
 27,10,40,熔岩鎧甲,不會變為冰凍狀態。
+27,10,41,水幕,不會變為灼傷狀態。
 27,10,43,隔音,聲音類招式無效。
 27,10,44,雨盤,下雨狀態時，會在回合結束時\n回復最大HP的1/16。
 27,10,45,揚沙,自出場起的5回合內，\n會變為沙暴狀態。
@@ -1810,10 +1916,11 @@ version_group_id,language_id,ability_id,name,description
 27,10,81,雪隱,下雪狀態時，\n閃避率會變為1.25倍。
 27,10,82,貪吃鬼,會在HP為1/2以下時，就吃掉原本\n在HP為1/4以下時才會吃的樹果。
 27,10,83,憤怒穴位,被對手的攻擊擊中要害時，\n自己的攻擊會提高至第6階。
-27,10,84,輕裝,失去攜帶的道具時，\n速度會變為2倍。
+27,10,84,輕裝,失去攜帶的道具時，\n速度會變為2倍。\n退回同行隊伍後，\n變為2倍的速度就會復原。
 27,10,85,耐熱,因火屬性招式而受到的傷害會減半。\n因灼傷狀態而受到的傷害也會減半。
 27,10,86,單純,能力變化會變為正常的2倍。
 27,10,87,乾燥皮膚,水屬性招式無效，反而會回復最大HP的1/4。\n因火屬性招式而受到的傷害會變為1.25倍。\n下雨狀態時，會在回合結束時回復最大HP的1/8，\n但大晴天狀態時，會在回合結束時減少最大HP的1/8。
+27,10,88,下載,比較對手的防禦數值和特防數值，\n若防禦較高，則自己的特攻會提高1階，\n若特防較高，則自己的攻擊會提高1階。
 27,10,89,鐵拳,拳擊類招式威力會變為1.2倍。
 27,10,90,毒療,變為中毒、劇毒狀態時，\n在回合結束時HP不會減少，\n反而會回復最大HP的1/8。
 27,10,91,適應力,和自己同屬性的招式威力\n不會是1.5倍，而是會變為2倍。
@@ -1835,12 +1942,14 @@ version_group_id,language_id,ability_id,name,description
 27,10,108,預知夢,出場時，會從對手的招式中\n讀取1種威力高的招式。
 27,10,109,純樸,可無視對手能力的變化，進行攻擊。\n可無視對手能力的變化，承受攻擊。\n無法無視速度的變化。
 27,10,111,過濾,因效果絕佳的招式而受到的\n傷害會變為3/4。
+27,10,112,慢啟動,自出場起的5回合內，\n攻擊和速度會變為1/2。
 27,10,113,膽量,能讓一般屬性、格鬥屬性招式\n擊中幽靈屬性的寶可夢。\n威嚇也無效。
+27,10,114,引水,將水屬性招式吸引到自己身上。\n該招式無效，反而會讓特攻提高1階。
 27,10,115,冰凍之軀,下雪狀態時，會在回合結束時\n回復最大HP的1/16。
 27,10,116,堅硬岩石,因效果絕佳的招式而受到的\n傷害會變為3/4。
 27,10,117,降雪,自出場起的5回合內，\n會變為下雪狀態。
 27,10,119,察覺,出場時，\n可得知對手攜帶的道具。
-27,10,120,捨身,會讓自己也受傷害的招式\n威力變為1.2倍。
+27,10,120,捨身,會讓自己也受到傷害的招式\n或是未能擊中對手時會受到傷害的招式，\n威力會變為1.2倍。
 27,10,124,順手牽羊,自己沒有攜帶道具時，\n若受到接觸類招式，\n則會盜取對手的道具。
 27,10,125,強行,攻擊會失去追加效果，\n但可用1.3倍的威力使出招式。
 27,10,126,唱反調,能力的變化會逆轉，\n原本提高時會降低，\n原本降低時會提高。
@@ -1853,6 +1962,7 @@ version_group_id,language_id,ability_id,name,description
 27,10,134,重金屬,自己的重量會變為2倍。
 27,10,135,輕金屬,自己的重量會變為1/2。
 27,10,136,多重鱗片,HP全滿時，\n受到的傷害會減半。
+27,10,137,中毒激升,中毒、劇毒狀態時，\n物理招式威力會變為2倍。
 27,10,139,收穫,在回合結束時，\n有50%的機率會採收使用過的樹果。\n大晴天狀態時，則必定會採收。
 27,10,140,心靈感應,可閃避來自同伴的攻擊。
 27,10,141,心情不定,在回合結束時，某種能力會提高2階，\n另外的某種能力會降低1階。
@@ -1897,6 +2007,7 @@ version_group_id,language_id,ability_id,name,description
 27,10,187,妖精氣場,全體的妖精屬性招式\n威力會變為1.33倍。
 27,10,192,持久力,受到招式傷害時，\n防禦會提高1階。
 27,10,194,危險迴避,HP降到1/2以下時，\n會退回同行隊伍。
+27,10,195,遇水凝固,受到水屬性招式傷害時，\n防禦會提高2階。
 27,10,196,不仁不義,攻擊中毒、劇毒狀態的對手時，\n必定會擊中要害。
 27,10,198,監視,攻擊替換出場的對手時，\n招式威力會變為2倍。
 27,10,199,水泡,因火屬性招式而受到的傷害會減半。\n水屬性招式威力會變為2倍。\n不會變為灼傷狀態。
@@ -1906,18 +2017,19 @@ version_group_id,language_id,ability_id,name,description
 27,10,204,濕潤之聲,聲音類招式會變為水屬性。
 27,10,207,衝浪之尾,電氣場地狀態時，\n速度會變為2倍。
 27,10,209,畫皮,若在化形的樣子時受到招式傷害，\n會消耗最大HP的1/8代替受到的傷害，\n並變為現形的樣子。
+27,10,210,牽絆變身,用攻擊打倒對手時，\n攻擊、特攻、速度會提高1階。\n在1場戰鬥中只會發動1次。
 27,10,212,腐蝕,能讓鋼屬性、毒屬性\n也變為中毒、劇毒狀態。
 27,10,214,女王的威嚴,對手無法對自己和同伴\n使用先制招式。
 27,10,215,飛出的內在物,受到會瀕死的招式傷害時，\n會將從對手受到的傷害還給對手。
 27,10,218,毛茸茸,因接觸類招式而受到的傷害會減半。\n因火屬性招式而受到的傷害會變為2倍。
 27,10,221,捲髮,受到接觸類招式時，\n會讓對手的速度降低1階。
-27,10,222,接球手,會變為和被打倒的同伴相同的特性。
+27,10,222,接球手,在場上的同伴被打倒時，\n會變為和該同伴相同的特性。
 27,10,226,電氣製造者,自出場起的5回合內，\n會讓整個場上變為電氣場地狀態。
 27,10,227,精神製造者,自出場起的5回合內，\n會讓整個場上變為精神場地狀態。
 27,10,229,青草製造者,自出場起的5回合內，\n會讓整個場上變為青草場地狀態。
 27,10,236,自由者,每次出場時，\n變為和自己使出的招式\n相同的屬性1次。
 27,10,240,鏡甲,不會受到降低自己能力的效果影響，\n反而會將其反彈給對手。
-27,10,242,堅毅,會無視具有吸引招式效果的\n特性或招式的影響。
+27,10,242,堅毅,會無視具有吸引招式效果的\n特性或招式的影響。\n可無視對手的替身使用招式。
 27,10,244,龐克搖滾,聲音類招式威力會變為1.3倍。\n因聲音類招式而受到的傷害會減半。
 27,10,245,吐沙,自受到招式傷害起的5回合內，\n會變為沙暴狀態。
 27,10,247,熟成,吃掉的樹果效果會變為2倍。
@@ -1929,17 +2041,21 @@ version_group_id,language_id,ability_id,name,description
 27,10,259,速擊,有30%的機率會在相同優先度的\n招式中第一個行動。
 27,10,260,無形拳,使用接觸類招式時，\n會無視對手的防守效果，\n給予原本的1/4的傷害。\n對手的防守以外的效果會發動。
 27,10,261,怪藥,出場時，會讓同伴的能力變化復原。
+27,10,262,電晶體,電屬性招式威力會變為1.3倍。
+27,10,263,龍顎,龍屬性招式威力會變為1.5倍。
 27,10,269,掉出種子,自受到招式傷害起的5回合內，\n會讓整個場上變為青草場地狀態。
 27,10,270,熱交換,受到火屬性招式傷害時，\n攻擊會提高1階。\n不會變為灼傷狀態。
 27,10,272,潔淨之鹽,不會變為異常狀態。\n因幽靈屬性招式\n而受到的傷害會減半。
 27,10,275,看門犬,威嚇無效，反而會讓攻擊提高1階。\n對手迫使我方替換的招式或道具無效。
 27,10,278,全能變身,退回同行隊伍後，\n會變為全能形態。
+27,10,279,發號施令,出場時，若同伴為吃吼霸，\n便會進入其口中，讓吃吼霸的\n攻擊、防禦、特攻、特防、速度提高2階。
 27,10,280,電力轉換,受到招式傷害時，\n會變為電屬性威力提高狀態。
 27,10,283,黃金之軀,來自對手的變化招式無效。
 27,10,290,跟風,對手的能力提高時，\n自己的能力也一樣會提高。
 27,10,291,反芻,吃掉樹果的下一回合結束時，\n會再次吃掉相同的樹果1次。
 27,10,292,鋒銳,切斬類招式威力會變為1.5倍。
 27,10,293,大將,出場時，該場戰鬥中每有1隻同行隊伍中的\n寶可夢被打倒，招式威力就會提高10%。\n最多會提高至50%。
+27,10,294,同台共演,出場時，會讓自己擁有\n和同伴相同的能力變化。
 27,10,295,毒滿地,受到物理招式傷害時，\n會讓對手場上變為毒菱狀態。
 27,10,296,尾甲,對手無法對自己和同伴\n使用先制招式。
 27,10,297,食土,地面屬性招式無效，\n反而會回復最大HP的1/4。
@@ -1952,6 +2068,7 @@ version_group_id,language_id,ability_id,name,description
 27,10,316,火焰鬃毛,火屬性招式威力會變為1.5倍。
 27,10,318,辣椒噴發,受到招式傷害時，\n會讓對手變為灼傷狀態。
 27,10,319,波導防護,因接觸類招式而受到的傷害會減半。
+27,10,320,特級,出場時，特攻會提高1階。
 27,11,1,Hedor,Hace que el Pokémon tenga una probabilidad del 10 % de\natemorizar al objetivo al causarle daño con un movimiento.
 27,11,2,Llovizna,Hace que llueva durante cinco turnos cuando el Pokémon\nentra en combate.
 27,11,3,Impulso,"Aumenta un nivel la Velocidad del Pokémon al final de cada\nturno, exceptuando el turno en el que entra en combate para\nsustituir a otro."
@@ -1967,13 +2084,14 @@ version_group_id,language_id,ability_id,name,description
 27,11,13,Aclimatación,Anula todos los efectos del tiempo atmosférico.
 27,11,14,Ojo Compuesto,Aumenta un 30 % la precisión de los movimientos del Pokémon.
 27,11,15,Insomnio,Evita que el Pokémon pueda quedarse dormido o somnoliento.
+27,11,16,Cambio de Color,Cambia el tipo del Pokémon al tipo del movimiento del que\nrecibe daño.
 27,11,17,Inmunidad,Evita que el Pokémon pueda ser envenenado o gravemente\nenvenenado.
-27,11,18,Absorbefuego,Hace al Pokémon inmune a los movimientos de tipo Fuego\ny le provoca el estado Absorbefuego si recibe uno.
+27,11,18,Absorbefuego,Hace al Pokémon inmune a los movimientos de tipo Fuego\ny le provoca el estado Fuego avivado si recibe uno.
 27,11,19,Polvo Escudo,Hace al Pokémon inmune a los efectos secundarios de\nlos ataques.
 27,11,20,Ritmo Propio,Evita que el Pokémon pueda ser confundido o se \nsienta intimidado.
 27,11,21,Ventosas,Hace al Pokémon inmune a los movimientos y objetos de otros\nPokémon que lo obligan a ser cambiado por otro.
 27,11,22,Intimidación,Reduce un nivel el Ataque del rival cuando el Pokémon entra\nen combate.
-27,11,23,Sombra Trampa,Impide que el rival sea cambiado por otro Pokémon.
+27,11,23,Sombra Trampa,Impide que el rival sea cambiado por otro Pokémon.\nNo afecta a los Pokémon de tipo Fantasma.
 27,11,24,Piel Tosca,Hace que el atacante pierda 12.5 % de sus PS máximos\nsi el Pokémon es alcanzado por un movimiento de contacto.
 27,11,26,Levitación,"Hace que el Pokémon flote y deje de estar en contacto con\nel suelo, lo que impide que le afecten los movimientos de tipo\nTierra y los estados Púas, Púas tóxicas y Red Pegajosa."
 27,11,27,Efecto Espora,"Tiene una probabilidad del 30 % de envenenar, paralizar\no dormir al atacante si el Pokémon es alcanzado por un\nmovimiento de contacto. No afecta a los Pokémon de\ntipo Planta."
@@ -1989,6 +2107,7 @@ version_group_id,language_id,ability_id,name,description
 27,11,38,Punto Tóxico,Tiene una probabilidad del 30 % de envenenar al atacante\nsi el Pokémon es alcanzado por un movimiento de contacto.
 27,11,39,Fuerza Mental,Evita que el Pokémon se atemorice ante los ataques de otros\nPokémon y que se sienta intimidado.
 27,11,40,Escudo de Magma,Evita que el Pokémon pueda ser congelado.
+27,11,41,Velo de Agua,Evita que el Pokémon pueda ser quemado.
 27,11,43,Insonorización,Hace al Pokémon inmune a los movimientos que usan sonido.
 27,11,44,Curación Pluvial,Restaura un 6.25 % de los PS máximos del Pokémon al final\nde cada turno cuando llueve.
 27,11,45,Chorro de Arena,Provoca una tormenta de arena que dura cinco turnos cuando\nel Pokémon entra en combate.
@@ -2025,12 +2144,13 @@ version_group_id,language_id,ability_id,name,description
 27,11,79,Rivalidad,Aumenta un 25 % la potencia de los movimientos del Pokémon\nsi el objetivo es del mismo sexo o la reduce un 25 % si es del\nsexo opuesto. Se mantiene igual si se desconoce el sexo del\nPokémon o del objetivo.
 27,11,80,Impasible,Aumenta un nivel la Velocidad del Pokémon cuando \nse atemoriza.
 27,11,81,Manto Níveo,Aumenta un 25 % la Evasión del Pokémon cuando nieva.
-27,11,82,Gula,Permite que el Pokémon consuma la baya que lleva cuando\nsus PS máximos son reducidos en un 50 % o menos en vez\nde esperar a que le queden un 25 % o menos.
+27,11,82,Gula,Hace que el Pokémon consuma la baya que lleva cuando\nsus PS máximos son reducidos en un 50 % o menos en vez\nde esperar a que le quede un 25 % o menos.
 27,11,83,Irascible,Aumenta hasta el sexto nivel el Ataque del Pokémon si recibe\nun golpe crítico.
-27,11,84,Liviano,Duplica la Velocidad del Pokémon si consume o pierde\nel objeto que lleva.
+27,11,84,Liviano,Duplica la Velocidad del Pokémon si consume o pierde\nel objeto que lleva. La Velocidad duplicada vuelve a su valor\noriginal cuando se retira del combate.
 27,11,85,Ignífugo,Reduce un 50 % el daño que el Pokémon recibe de\nmovimientos de tipo Fuego y por quemaduras.
 27,11,86,Simple,Duplica los cambios en las características.
 27,11,87,Piel Seca,"Hace al Pokémon inmune a los movimientos de tipo Agua\ny restaura un 25 % de sus PS máximos si recibe uno, pero\naumenta un 25 % el daño que recibe de movimientos de tipo\nFuego. Restaura un 12.5 % de sus PS máximos al final de\ncada turno cuando llueve, pero resta un 12.5 % de sus PS\nmáximos al final de cada turno cuando hace sol."
+27,11,88,Descarga,"Compara los valores de la Defensa y la Defensa Especial\ndel rival. Si el valor de la Defensa es más alto, aumenta\nun nivel el Ataque Especial del Pokémon. Si es más alto\nel de la Defensa Especial, aumenta un nivel su Ataque."
 27,11,89,Puño Férreo,Aumenta un 20 % la potencia de los movimientos con los puños\ndel Pokémon.
 27,11,90,Antídoto,Restaura 12.5 % de los PS máximos del Pokémon al final\nde cada turno en vez de restárselos si es envenenado\no gravemente envenenado.
 27,11,91,Adaptable,"Aumenta un 100 %, en vez de un 50 %, la potencia de\nlos movimientos cuyo tipo coincida con el del Pokémon."
@@ -2052,12 +2172,14 @@ version_group_id,language_id,ability_id,name,description
 27,11,108,Alerta,Permite identificar el movimiento más potente del rival cuando\nel Pokémon entra en combate.
 27,11,109,Ignorancia,"Ignora los cambios en las características del objetivo,\na excepción de la Velocidad, cuando el Pokémon ataca\no recibe daño."
 27,11,111,Filtro,Reduce un 25 % el daño que el Pokémon recibe de movimientos\nsupereficaces.
+27,11,112,Inicio Lento,Reduce un 50 % el Ataque y la Velocidad del Pokémon\ndurante cinco turnos cuando entra en combate.
 27,11,113,Intrépido,"Permite alcanzar a Pokémon de tipo Fantasma con movimientos\nde tipo Normal o Pelea. Además, evita que el Pokémon se\nsienta intimidado."
+27,11,114,Colector,"Atrae hacia el Pokémon los movimientos de tipo Agua y lo hace\ninmune a ellos. Además, aumenta un nivel su Ataque Especial si\nrecibe uno."
 27,11,115,Cuerpo de Hielo,Recupera un 6.25 % de sus PS máximos al final de cada\nturno cuando nieva.
 27,11,116,Roca Sólida,Reduce un 25 % el daño que el Pokémon recibe de movimientos\nsupereficaces.
 27,11,117,Nevada,Hace que nieve durante cinco turnos cuando el Pokémon entra\nen combate.
 27,11,119,Inspección,Permite identificar el objeto que lleva el rival cuando el\nPokémon entra en combate.
-27,11,120,Audaz,Aumenta un 20 % la potencia de los movimientos del Pokémon\nque también hieren al usuario.
+27,11,120,Audaz,"Aumenta un 20 % la potencia de los movimientos del Pokémon\nque hieren al usuario, ya sea al usarlos o al fallar."
 27,11,124,Hurto,"Si el Pokémon no lleva un objeto, roba el del Pokémon que\nlo ataque con un movimiento de contacto."
 27,11,125,Potencia Bruta,"Aumenta un 30 % la potencia de los movimientos del Pokémon,\npero anula sus efectos secundarios."
 27,11,126,Respondón,Invierte los cambios en las características que sufra el Pokémon:\nse reducen en vez de aumentar y aumentan en vez de reducirse.
@@ -2070,6 +2192,7 @@ version_group_id,language_id,ability_id,name,description
 27,11,134,Metal Pesado,Duplica el peso del Pokémon.
 27,11,135,Metal Liviano,Reduce un 50 % el peso del Pokémon.
 27,11,136,Multiescamas,Reduce un 50 % el daño que recibe el Pokémon cuando sus\nPS están al máximo.
+27,11,137,Ímpetu Tóxico,Duplica la potencia de los ataques físicos del Pokémon\ncuando está envenenado o gravemente envenenado.
 27,11,139,Cosecha,"Luego de consumir una baya, el Pokémon tiene una\nprobabilidad del 50 % de recolectar otra al final de cada\nturno. La probabilidad es del 100 % cuando hace sol."
 27,11,140,Telepatía,Permite evadir los ataques de los aliados.
 27,11,141,Temperamental,Aumenta dos niveles una de las características del Pokémon y\nreduce un nivel de otra al final de cada turno.
@@ -2114,6 +2237,7 @@ version_group_id,language_id,ability_id,name,description
 27,11,187,Aura Feérica,Aumenta un 33 % la potencia de los movimientos de tipo Hada\nde todos los Pokémon.
 27,11,192,Firmeza,Aumenta un nivel la Defensa del Pokémon si recibe daño de\nun movimiento.
 27,11,194,Retirada,Hace que el Pokémon se retire del combate cuando sus PS\nmáximos se ven reducidos a 50 % o menos.
+27,11,195,Hidrorrefuerzo,Aumenta dos niveles la Defensa del Pokémon si recibe daño\nde un movimiento de tipo Agua.
 27,11,196,Ensañamiento,Hace que el Pokémon siempre lance un golpe crítico al atacar\nsi el objetivo está envenenado o gravemente envenenado.
 27,11,198,Vigilante,Duplica la potencia de los movimientos del Pokémon si\nel objetivo acaba de entrar en combate para sustituir a otro.
 27,11,199,Acuaburbuja,"Reduce un 50 % el daño que el Pokémon recibe de\nmovimientos de tipo Fuego y duplica la potencia de sus\nmovimientos de tipo Agua. Además, evita que pueda \nser quemado."
@@ -2123,18 +2247,19 @@ version_group_id,language_id,ability_id,name,description
 27,11,204,Voz Fluida,Convierte los movimientos del Pokémon que usan sonido\nen movimientos de tipo Agua.
 27,11,207,Cola Surf,Duplica la Velocidad del Pokémon cuando hay un campo\neléctrico activo en el terreno de combate.
 27,11,209,Disfraz,"Si el Pokémon recibe un ataque cuando está en su Forma\nEncubierta, pierde 12.5 % de sus PS máximos en vez de recibir\ndaño y cambia a su Forma Descubierta."
+27,11,210,Fuerte Afecto,"Aumenta un nivel el Ataque, el Ataque Especial y la Velocidad\ndel Pokémon cuando debilita a un objetivo con un ataque.\nSolo tiene efecto una vez por combate."
 27,11,212,Corrosión,Permite envenenar o envenenar gravemente incluso a Pokémon\nde tipo Acero o Veneno.
 27,11,214,Regia Presencia,Impide que el rival use movimientos de prioridad alta contra\nel Pokémon y sus aliados.
 27,11,215,Revés,"Si el Pokémon recibe daño de un movimiento y se debilita,\nle devuelve al atacante la misma cantidad de daño."
 27,11,218,Mullido,"Reduce un 50 % el daño que el Pokémon recibe de\nmovimientos de contacto, pero duplica el que le causan\nlos de tipo Fuego."
 27,11,221,Rizos Rebeldes,Reduce un nivel la Velocidad del atacante si el Pokémon\nes alcanzado por un movimiento de contacto.
-27,11,222,Receptor,Hace que el Pokémon adquiera la habilidad de un\naliado debilitado.
+27,11,222,Receptor,Sustituye la habilidad del Pokémon por la de un aliado\npresente en combate cuando este se debilita.
 27,11,226,Electrogénesis,Crea un campo eléctrico en el terreno de combate durante\ncinco turnos cuando el Pokémon entra en combate.
 27,11,227,Psicogénesis,Crea un campo psíquico en el terreno de combate durante\ncinco turnos cuando el Pokémon entra en combate.
 27,11,229,Herbogénesis,Crea un campo de césped en el terreno de combate durante\ncinco turnos cuando el Pokémon entra en combate.
 27,11,236,Líbero,Cambia el tipo del Pokémon al del primer movimiento que va\na usar luego de entrar en combate.
 27,11,240,Coraza Reflejo,Devuelve los efectos de reducción de características dirigidos\nal Pokémon sin que sea afectado por ellos.
-27,11,242,Acérrimo,Ignora los efectos de las habilidades o los movimientos que\nle permiten a un Pokémon centrar la atención sobre sí mismo.
+27,11,242,Acérrimo,"Ignora los efectos de las habilidades o los movimientos que\nle permiten a un Pokémon centrar la atención sobre sí mismo.\nCuando el Pokémon usa un movimiento, ignora el sustituto\ndel objetivo."
 27,11,244,Punk Rock,Aumenta un 30 % la potencia de los movimientos que usan\nsonido del Pokémon y reduce un 50 % el daño que recibe\nde dichos movimientos.
 27,11,245,Expulsarena,"Cuando el Pokémon recibe daño de un movimiento, provoca \nuna tormenta de arena que dura cinco turnos."
 27,11,247,Maduración,Duplica los efectos de las bayas que consume el Pokémon.
@@ -2146,17 +2271,21 @@ version_group_id,language_id,ability_id,name,description
 27,11,259,Mano Rápida,Hace que el Pokémon tenga una probabilidad del 30 % de\nactuar primero cuando su movimiento tiene la misma prioridad\nque otros.
 27,11,260,Puño Invisible,"Cuando el Pokémon ataca con un movimiento de contacto,\nes capaz de alcanzar incluso a objetivos que están protegidos\ny les causa un 25 % del daño original. El resto de efectos no son\nafectados por esta habilidad y se activarán de forma habitual."
 27,11,261,Medicina Extraña,Elimina los cambios en las características de los aliados cuando\nel Pokémon entra en combate.
+27,11,262,Transistor,Aumenta un 30 % la potencia de los movimientos de tipo\nEléctrico del Pokémon.
+27,11,263,Mandíbula Dragón,Aumenta un 50 % la potencia de los movimientos de tipo\nDragón del Pokémon.
 27,11,269,Disemillar,Crea un campo de césped en el terreno de combate durante\ncinco turnos cuando el Pokémon recibe daño de un movimiento.
 27,11,270,Termoconversión,"Aumenta un nivel el Ataque del Pokémon si recibe daño de\nun movimiento de tipo Fuego. Además, evita que pueda\nser quemado."
 27,11,272,Sal Purificadora,Hace al Pokémon inmune a los problemas de estado y reduce\nun 50 % el daño que recibe de movimientos de tipo Fantasma.
 27,11,275,Perro Guardián,"Aumenta un nivel el Ataque del Pokémon en vez de\nsentirse intimidado. Además, hace al Pokémon inmune\na los movimientos y objetos de otros Pokémon que fuerzan\nel cambio."
 27,11,278,Cambio Heroico,El Pokémon adopta su Forma Heroica cuando se retira \ndel combate.
+27,11,279,Comandante,"Cuando el Pokémon entra en combate y coincide con un\nDondozo aliado, se mete en el interior de su boca.\nAumenta dos niveles el Ataque, la Defensa, el Ataque Especial,\nla Defensa Especial y la Velocidad del Dondozo."
 27,11,280,Dínamo,El Pokémon adquiere el estado Cargado de electricidad\nsi recibe daño de un movimiento.
 27,11,283,Cuerpo Áureo,Hace al Pokémon inmune a los movimientos de estado.
 27,11,290,Oportunista,"Si el rival aumenta sus características, el Pokémon aumenta\nlas suyas de igual manera."
 27,11,291,Rumia,"Si el Pokémon consume una baya, vuelve a consumirla una vez\nmás al final del siguiente turno."
 27,11,292,Cortante,Aumenta un 50 % la potencia de los movimientos cortantes\ndel Pokémon.
 27,11,293,General Supremo,"Cuando el Pokémon entra en combate, aumenta un 10 %\nla potencia de sus movimientos por cada miembro del equipo\nque se haya debilitado, hasta un máximo del 50 %."
+27,11,294,Unísono,El Pokémon copia los cambios en las características de\nun aliado cuando entra en combate.
 27,11,295,Capa Tóxica,Provoca el estado Púas tóxicas en el lado rival cuando\nel Pokémon recibe daño de un ataque físico.
 27,11,296,Cola Armadura,Impide que el rival use movimientos de prioridad alta contra\nel Pokémon y sus aliados.
 27,11,297,Geofagia,Hace al Pokémon inmune a los movimientos de tipo Tierra\ny restaura 25 % de sus PS máximos si recibe uno.
@@ -2169,3 +2298,4 @@ version_group_id,language_id,ability_id,name,description
 27,11,316,Melena de Fuego,Aumenta un 50 % la potencia de los movimientos de tipo Fuego\ndel Pokémon.
 27,11,318,Salpicante,"Si el Pokémon recibe daño de un movimiento, quema al\natacante."
 27,11,319,Aura Protectora,Reduce un 50 % el daño que el Pokémon recibe de\nmovimientos de contacto.
+27,11,320,Menú Especial,Aumenta un nivel el Ataque Especial del Pokémon cuando entra\nen combate.

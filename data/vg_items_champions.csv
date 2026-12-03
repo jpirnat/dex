@@ -30,6 +30,7 @@ version_group_id,item_id,game_index,icon,item_fling_power,item_fling_effect_id,i
 27,214,214,champions/white-herb.png,0,\N,1
 27,217,217,champions/quick-claw.png,0,\N,1
 27,219,219,champions/mental-herb.png,0,\N,1
+27,220,220,champions/choice-band.png,0,\N,1
 27,221,221,champions/kings-rock.png,0,\N,1
 27,222,222,champions/silver-powder.png,0,\N,1
 27,230,230,champions/focus-band.png,0,\N,1
@@ -60,6 +61,8 @@ version_group_id,item_id,game_index,icon,item_fling_power,item_fling_effect_id,i
 27,268,268,champions/expert-belt.png,0,\N,1
 27,269,269,champions/light-clay.png,0,\N,1
 27,270,270,champions/life-orb.png,0,\N,1
+27,272,272,champions/toxic-orb.png,0,\N,1
+27,273,273,champions/flame-orb.png,0,\N,1
 27,275,275,champions/focus-sash.png,0,\N,1
 27,276,276,champions/zoom-lens.png,0,\N,1
 27,277,277,champions/metronome.png,0,\N,1
@@ -71,12 +74,15 @@ version_group_id,item_id,game_index,icon,item_fling_power,item_fling_effect_id,i
 27,287,287,champions/choice-scarf.png,0,\N,1
 27,295,295,champions/shed-shell.png,0,\N,1
 27,296,296,champions/big-root.png,0,\N,1
+27,297,297,champions/choice-specs.png,0,\N,1
 27,540,540,champions/rocky-helmet.png,0,\N,1
 27,541,541,champions/air-balloon.png,0,\N,1
 27,542,542,champions/red-card.png,0,\N,1
 27,544,544,champions/binding-band.png,0,\N,1
 27,547,547,champions/eject-button.png,0,\N,1
 27,564,564,champions/normal-gem.png,0,\N,1
+27,639,639,champions/weakness-policy.png,0,\N,1
+27,640,640,champions/assault-vest.png,0,\N,1
 27,656,656,champions/gengarite.png,0,\N,1
 27,657,657,champions/gardevoirite.png,0,\N,1
 27,658,658,champions/ampharosite.png,0,\N,1
@@ -103,6 +109,8 @@ version_group_id,item_id,game_index,icon,item_fling_power,item_fling_effect_id,i
 27,681,681,champions/mawilite.png,0,\N,1
 27,682,682,champions/manectite.png,0,\N,1
 27,683,683,champions/garchompite.png,0,\N,1
+27,684,684,champions/latiasite.png,0,\N,1
+27,685,685,champions/latiosite.png,0,\N,1
 27,686,686,champions/roseli-berry.png,0,\N,1
 27,752,752,champions/swampertite.png,0,\N,1
 27,753,753,champions/sceptilite.png,0,\N,1
@@ -120,11 +128,13 @@ version_group_id,item_id,game_index,icon,item_fling_power,item_fling_effect_id,i
 27,768,768,champions/lopunnite.png,0,\N,1
 27,769,769,champions/salamencite.png,0,\N,1
 27,770,770,champions/beedrillite.png,0,\N,1
+27,846,846,champions/adrenaline-orb.png,0,\N,1
 27,879,879,champions/terrain-extender.png,0,\N,1
 27,881,881,champions/electric-seed.png,0,\N,1
 27,882,882,champions/psychic-seed.png,0,\N,1
 27,883,883,champions/misty-seed.png,0,\N,1
 27,884,884,champions/grassy-seed.png,0,\N,1
+27,1883,1883,champions/mirror-herb.png,0,\N,1
 27,2401,2401,champions/fairy-feather.png,0,\N,1
 27,2559,2559,champions/clefablite.png,0,\N,1
 27,2560,2560,champions/victreebelite.png,0,\N,1
@@ -134,6 +144,7 @@ version_group_id,item_id,game_index,icon,item_fling_power,item_fling_effect_id,i
 27,2564,2564,champions/feraligite.png,0,\N,1
 27,2565,2565,champions/skarmorite.png,0,\N,1
 27,2566,2566,champions/froslassite.png,0,\N,1
+27,2567,2567,champions/heatranite.png,0,\N,1
 27,2569,2569,champions/emboarite.png,0,\N,1
 27,2570,2570,champions/excadrite.png,0,\N,1
 27,2571,2571,champions/scolipite.png,0,\N,1
@@ -164,4 +175,5 @@ version_group_id,item_id,game_index,icon,item_fling_power,item_fling_effect_id,i
 27,2645,2645,champions/golisopite.png,0,\N,1
 27,2647,2647,champions/scovillainite.png,0,\N,1
 27,2648,2648,champions/baxcalibrite.png,0,\N,1
+27,2649,2649,champions/tatsugirinite.png,0,\N,1
 27,2650,2650,champions/glimmoranite.png,0,\N,1

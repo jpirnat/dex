@@ -145,7 +145,6 @@ version_group_id,language_id,move_id,name,description
 27,1,144,へんしん,相手と同じポケモンに変身する。\nＨＰ以外のステータスも同じになる。
 27,1,145,あわ,
 27,1,146,ピヨピヨパンチ,
-27,1,147,キノコのほうし,相手をねむり状態にする。\nくさタイプの　ポケモンには効かない。
 27,1,148,フラッシュ,
 27,1,149,サイコウェーブ,
 27,1,150,はねる,
@@ -155,10 +154,10 @@ version_group_id,language_id,move_id,name,description
 27,1,154,みだれひっかき,
 27,1,155,ホネブーメラン,
 27,1,156,ねむる,自分のＨＰを全回復し状態異常も回復する。\n２ターンの間　ねむり状態になる。\nＨＰが満タンだと失敗する。
-27,1,157,いわなだれ,３０％の確率で相手をひるませる。
+27,1,157,いわなだれ,２０％の確率で相手をひるませる。
 27,1,158,ひっさつまえば,
 27,1,159,かくばる,
-27,1,160,テクスチャー,
+27,1,160,テクスチャー,自分のタイプを　覚えている技で最も上の\n技のタイプと同じにする。
 27,1,161,トライアタック,２０％の確率で相手を　まひ　やけど\nこおり状態のいずれかにする。
 27,1,162,いかりのまえば,相手の残りＨＰの\n１／２のダメージを与える。\n残り１の場合は１ダメージを与える。
 27,1,163,きりさく,きゅうしょアップ＋１　で攻撃する。
@@ -174,7 +173,7 @@ version_group_id,language_id,move_id,name,description
 27,1,173,いびき,自分がねむり状態の場合　使うことができる。\n３０％の確率で相手をひるませる。
 27,1,174,のろい,自分の素早さを１段階下げて\n攻撃　防御を１段階上げる。
 27,1,175,じたばた,自分の残りＨＰが少ないほど威力が上がる。\n威力２０ー２００。
-27,1,176,テクスチャー２,
+27,1,176,テクスチャー２,自分のタイプを　相手が直前に使った\n技のタイプに対して　効果はいまひとつ\n効果がない　タイプにする。
 27,1,177,エアロブラスト,
 27,1,178,わたほうし,相手の素早さを２段階下げる。\nくさタイプの　ポケモンには効かない。
 27,1,179,きしかいせい,自分の残りＨＰが少ないほど威力が上がる。\n威力２０ー２００。
@@ -293,8 +292,8 @@ version_group_id,language_id,move_id,name,description
 27,1,292,つっぱり,
 27,1,293,ほごしょく,
 27,1,294,ほたるび,
-27,1,295,ラスターパージ,
-27,1,296,ミストボール,
+27,1,295,ラスターパージ,５０％の確率で　相手の特防を１段階下げる。
+27,1,296,ミストボール,５０％の確率で　相手の特攻を１段階下げる。
 27,1,297,フェザーダンス,相手の攻撃を２段階下げる。
 27,1,298,フラフラダンス,自分以外の場の全員を\nこんらん状態にする。
 27,1,299,ブレイズキック,１０％の確率で相手をやけど状態にする。\nきゅうしょアップ＋１　で攻撃する。
@@ -460,8 +459,8 @@ version_group_id,language_id,move_id,name,description
 27,1,459,ときのほうこう,
 27,1,460,あくうせつだん,
 27,1,461,みかづきのまい,
-27,1,462,にぎりつぶす,
-27,1,463,マグマストーム,
+27,1,462,にぎりつぶす,相手の残りＨＰが多いほど威力が高くなる。\n威力１ー１２０。
+27,1,463,マグマストーム,相手をバインド状態にする。
 27,1,464,ダークホール,
 27,1,465,シードフレア,
 27,1,466,あやしいかぜ,
@@ -732,8 +731,8 @@ version_group_id,language_id,move_id,name,description
 27,1,816,ジャングルヒール,
 27,1,817,あんこくきょうだ,
 27,1,818,すいりゅうれんだ,
-27,1,819,サンダープリズン,
-27,1,820,ドラゴンエナジー,
+27,1,819,サンダープリズン,相手をバインド状態にする。
+27,1,820,ドラゴンエナジー,自分の残りＨＰが少ないほど威力が下がる。\n威力１ー１５０。
 27,1,821,いてつくしせん,
 27,1,822,もえあがるいかり,
 27,1,823,らいめいげり,
@@ -769,7 +768,7 @@ version_group_id,language_id,move_id,name,description
 27,1,853,かかとおとし,３０％の確率で相手をこんらん状態にする。\n外れるか失敗すると自分の最大ＨＰの\n１／２のダメージを受ける。
 27,1,854,おはかまいり,手持ちのポケモンが１匹ひんしになるたび\n威力が５０上がる。
 27,1,855,ルミナコリジョン,相手の特防を２段階下げる。
-27,1,856,いっちょうあがり,
+27,1,856,いっちょうあがり,自分の攻撃　防御　素早さのいずれかを\n１段階上げる。上がる能力は飲み込んだ\nシャリタツのフォルムによって変わる。
 27,1,857,ジェットパンチ,
 27,1,858,ハバネロエキス,相手の防御を２段階下げて\n攻撃を２段階上げる。
 27,1,859,ホイールスピン,
@@ -780,7 +779,7 @@ version_group_id,language_id,move_id,name,description
 27,1,864,しおづけ,相手をしおづけ状態にする。
 27,1,865,トリプルダイブ,
 27,1,866,キラースピン,自分にかかっているバインド　やどりぎのタネ状態と\n味方の場にかかっているまきびし　どくびし\nねばねばネット　ステルスロック状態を解除する。\n相手をどく状態にする。
-27,1,867,うつしえ,
+27,1,867,うつしえ,自分と味方の特性を\n相手の特性と同じにする。
 27,1,868,みをけずる,
 27,1,869,ドゲザン,相手に必ず命中する。
 27,1,870,トリックフラワー,相手に必ず命中する。\n必ず急所に当たる。
@@ -831,7 +830,7 @@ version_group_id,language_id,move_id,name,description
 27,1,915,やけっぱち,前のターン　自分が動けなかったり\n技を外したり失敗していた場合\n威力が２倍になる。
 27,1,916,サンダーダイブ,外れるか失敗すると自分の最大ＨＰの\n１／２のダメージを受ける。\nちいさくなる状態の相手には\n威力が２倍になり必ず命中する。
 27,1,917,サイコノイズ,２ターンの間\n相手をかいふくふうじ状態にする。
-27,1,918,はやてがえし,相手が　先制できる攻撃を使っていない場合\n失敗する。相手をひるませる。
+27,1,918,はやてがえし,相手をひるませる。\n相手が先制できる攻撃を選んでおり　かつ\nこの技を使ったターン中　まだ攻撃を\nしていない時でないと失敗する。
 27,1,919,じゃどくのくさり,
 27,1,920,むにきすひかり,
 27,2,1,Pound,
@@ -980,7 +979,6 @@ version_group_id,language_id,move_id,name,description
 27,2,144,Transform,The user transforms into a copy of the target. It also copies all\nof the target’s stats apart from its HP.
 27,2,145,Bubble,
 27,2,146,Dizzy Punch,
-27,2,147,Spore,Puts the target to sleep. Grass-type Pokémon are unaffected.
 27,2,148,Flash,
 27,2,149,Psywave,
 27,2,150,Splash,
@@ -990,10 +988,10 @@ version_group_id,language_id,move_id,name,description
 27,2,154,Fury Swipes,
 27,2,155,Bonemerang,
 27,2,156,Rest,Fully restores the user’s HP and cures any status conditions.\nThe user falls asleep for 2 turns. This move fails if the user’s\nHP is full.
-27,2,157,Rock Slide,Has a 30% chance of making targets flinch.
+27,2,157,Rock Slide,Has a 20% chance of making targets flinch.
 27,2,158,Hyper Fang,
 27,2,159,Sharpen,
-27,2,160,Conversion,
+27,2,160,Conversion,The user becomes the same type as the move at the top of the\nlist of moves it knows.
 27,2,161,Tri Attack,"Has a 20% chance of leaving the target burned, frozen,\nor paralyzed."
 27,2,162,Super Fang,Deals damage to the target equal to 1/2 of its remaining HP.\nDeals 1 HP of damage to a target that has only 1 HP left.
 27,2,163,Slash,This move has a 1-stage Critical-Hit Ratio Boost.
@@ -1009,7 +1007,7 @@ version_group_id,language_id,move_id,name,description
 27,2,173,Snore,Can be used only if the user is asleep. Has a 30% chance of\nmaking the target flinch.
 27,2,174,Curse,Lowers the user’s Speed stat by 1 stage and boosts its Attack\nand Defense stats by 1 stage.
 27,2,175,Flail,"The less HP the user has left, the greater this move’s power\n(ranging between 20 and 200)."
-27,2,176,Conversion 2,
+27,2,176,Conversion 2,Changes the user’s type so that the type of move last used by\nthe target will either be not very effective or have no effect\non the user.
 27,2,177,Aeroblast,
 27,2,178,Cotton Spore,Lowers targets’ Speed stats by 2 stages. Grass-type Pokémon\nare unaffected.
 27,2,179,Reversal,"The less HP the user has left, the greater this move’s power\n(ranging between 20 and 200)."
@@ -1128,8 +1126,8 @@ version_group_id,language_id,move_id,name,description
 27,2,292,Arm Thrust,
 27,2,293,Camouflage,
 27,2,294,Tail Glow,
-27,2,295,Luster Purge,
-27,2,296,Mist Ball,
+27,2,295,Luster Purge,Has a 50% chance of lowering the target’s Sp. Def stat by\n1 stage.
+27,2,296,Mist Ball,Has a 50% chance of lowering the target’s Sp. Atk stat by\n1 stage.
 27,2,297,Feather Dance,Lowers the target’s Attack stat by 2 stages.
 27,2,298,Teeter Dance,Confuses all other Pokémon on the field.
 27,2,299,Blaze Kick,Has a 10% chance of burning the target. This move has a\n1-stage Critical-Hit Ratio Boost.
@@ -1295,8 +1293,8 @@ version_group_id,language_id,move_id,name,description
 27,2,459,Roar of Time,
 27,2,460,Spacial Rend,
 27,2,461,Lunar Dance,
-27,2,462,Crush Grip,
-27,2,463,Magma Storm,
+27,2,462,Crush Grip,"The more HP the target has left, the greater this move’s power\n(ranging between 1 and 120)."
+27,2,463,Magma Storm,Gives the target the Bound status.
 27,2,464,Dark Void,
 27,2,465,Seed Flare,
 27,2,466,Ominous Wind,
@@ -1567,8 +1565,8 @@ version_group_id,language_id,move_id,name,description
 27,2,816,Jungle Healing,
 27,2,817,Wicked Blow,
 27,2,818,Surging Strikes,
-27,2,819,Thunder Cage,
-27,2,820,Dragon Energy,
+27,2,819,Thunder Cage,Gives the target the Bound status.
+27,2,820,Dragon Energy,"The less HP the user has left, the lower this move’s power\n(ranging between 1 and 150)."
 27,2,821,Freezing Glare,
 27,2,822,Fiery Wrath,
 27,2,823,Thunderous Kick,
@@ -1604,7 +1602,7 @@ version_group_id,language_id,move_id,name,description
 27,2,853,Axe Kick,"Has a 30% chance of confusing the target. If this move misses\nor fails, the user takes damage equal to 1/2 of its max HP."
 27,2,854,Last Respects,This move’s power is increased by 50 for each time that a\nPokémon in the user’s party has fainted.
 27,2,855,Lumina Crash,Lowers the target’s Sp. Def stat by 2 stages.
-27,2,856,Order Up,
+27,2,856,Order Up,"Boosts the user’s Attack, Defense, or Speed stat by 1 stage.\nWhich stat is boosted depends on the form of the Tatsugiri\nin the user’s mouth."
 27,2,857,Jet Punch,
 27,2,858,Spicy Extract,Lowers the target’s Defense stat by 2 stages and boosts its\nAttack stat by 2 stages.
 27,2,859,Spin Out,
@@ -1615,7 +1613,7 @@ version_group_id,language_id,move_id,name,description
 27,2,864,Salt Cure,Gives the target the Salt Cured status.
 27,2,865,Triple Dive,
 27,2,866,Mortal Spin,"Removes the Bound and Leech Seeded statuses from the user\nand removes the Sticky Web, Stealth Rock, Spikes, and Toxic\nSpikes statuses from the user’s side. Poisons targets."
-27,2,867,Doodle,
+27,2,867,Doodle,The Abilities of the user and its ally become the same as\nthe target’s.
 27,2,868,Fillet Away,
 27,2,869,Kowtow Cleave,This move never misses.
 27,2,870,Flower Trick,This move never misses and is always a critical hit.
@@ -1666,7 +1664,7 @@ version_group_id,language_id,move_id,name,description
 27,2,915,Temper Flare,This move’s power is doubled if the user couldn’t act or its move\nmissed or failed on the previous turn.
 27,2,916,Supercell Slam,"If this move misses or fails, the user takes damage equal to 1/2\nof its max HP. If the target has the Minimized status, this move’s\npower is doubled and it will be sure to hit."
 27,2,917,Psychic Noise,Gives the target the Healing Prevented status for 2 turns.
-27,2,918,Upper Hand,Makes the target flinch. This move fails if the target isn’t about\nto use a priority attack.
+27,2,918,Upper Hand,Makes the target flinch. This move fails unless the target has\nchosen a priority attack and has not yet attacked during the turn\nthis move is used.
 27,2,919,Malignant Chain,
 27,2,920,Nihil Light,
 27,3,1,Écras’Face,
@@ -1815,7 +1813,6 @@ version_group_id,language_id,move_id,name,description
 27,3,144,Morphing,"Le lanceur prend l’apparence de l’adversaire.\nToutes les caractéristiques de ce dernier,\nà l’exception de ses PV, sont également dupliquées."
 27,3,145,Écume,
 27,3,146,Uppercut,
-27,3,147,Spore,Endort l’adversaire.\nN’affecte pas les Pokémon de type Plante.
 27,3,148,Flash,
 27,3,149,Vague Psy,
 27,3,150,Trempette,
@@ -1825,10 +1822,10 @@ version_group_id,language_id,move_id,name,description
 27,3,154,Combo-Griffe,
 27,3,155,Osmerang,
 27,3,156,Repos,"Le lanceur récupère tous ses PV, ses altérations de statut sont\nsoignées, et il s’endort pendant 2 tours.\nÉchoue si ses PV sont déjà au maximum."
-27,3,157,Éboulement,A 30 % de chances d’apeurer les adversaires.
+27,3,157,Éboulement,A 20 % de chances d’apeurer les adversaires.
 27,3,158,Croc de Mort,
 27,3,159,Affûtage,
-27,3,160,Conversion,
+27,3,160,Conversion,Le lanceur prend le type de la première capacité de la liste\ndes capacités qu’il connaît.
 27,3,161,Triplattaque,"A 20 % de chances de paralyser, de brûler ou de geler\nl’adversaire."
 27,3,162,Croc Fatal,Inflige des dégâts équivalents à la moitié des PV restants de\nl’adversaire. Inflige 1 point de dégâts s’il ne reste que 1 PV\nà l’adversaire.
 27,3,163,Tranche,Cette capacité a un taux de critiques augmenté de 1 cran.
@@ -1844,7 +1841,7 @@ version_group_id,language_id,move_id,name,description
 27,3,173,Ronflement,Ne peut être utilisée que si le lanceur est endormi.\nA 30 % de chances d’apeurer l’adversaire.
 27,3,174,Malédiction,Baisse la Vitesse du lanceur de 1 cran et\naugmente son Attaque et sa Défense de 1 cran.
 27,3,175,Gigotage,"Plus les PV restants du lanceur sont bas,\nplus cette capacité est puissante.\nLa puissance peut varier entre 20 et 200."
-27,3,176,Conversion 2,
+27,3,176,Conversion 2,"Le lanceur prend un type résistant à celui de la capacité que\nla cible vient d’utiliser, de manière à ce que cette capacité\nne soit pas très efficace ou n’ait aucun effet sur lui."
 27,3,177,Aéroblast,
 27,3,178,Spore Coton,Baisse la Vitesse des adversaires de 2 crans.\nN’affecte pas les Pokémon de type Plante.
 27,3,179,Contre,"Plus les PV restants du lanceur sont bas,\nplus cette capacité est puissante.\nLa puissance peut varier entre 20 et 200."
@@ -1963,8 +1960,8 @@ version_group_id,language_id,move_id,name,description
 27,3,292,Cogne,
 27,3,293,Camouflage,
 27,3,294,Lumi-Queue,
-27,3,295,Lumi-Éclat,
-27,3,296,Ball’Brume,
+27,3,295,Lumi-Éclat,A 50 % de chances de baisser la Défense Spéciale\nde l’adversaire de 1 cran.
+27,3,296,Ball’Brume,A 50 % de chances de baisser l’Attaque Spéciale\nde l’adversaire de 1 cran.
 27,3,297,Danse Plumes,Baisse l’Attaque de l’adversaire de 2 crans.
 27,3,298,Danse Folle,"Rend confus tous les Pokémon présents sur le terrain,\nà part le lanceur."
 27,3,299,Pied Brûleur,A 10 % de chances de brûler l’adversaire.\nCette capacité a un taux de critiques augmenté de 1 cran.
@@ -2130,8 +2127,8 @@ version_group_id,language_id,move_id,name,description
 27,3,459,Hurle-Temps,
 27,3,460,Spatio-Rift,
 27,3,461,Danse Lune,
-27,3,462,Presse,
-27,3,463,Vortex Magma,
+27,3,462,Presse,"Plus les PV restants de l’adversaire sont élevés,\nplus cette capacité est puissante.\nLa puissance peut varier entre 1 et 120."
+27,3,463,Vortex Magma,Piège l’adversaire.
 27,3,464,Trou Noir,
 27,3,465,Fulmigraine,
 27,3,466,Vent Mauvais,
@@ -2402,8 +2399,8 @@ version_group_id,language_id,move_id,name,description
 27,3,816,Selve Salvatrice,
 27,3,817,Poing Obscur,
 27,3,818,Torrent de Coups,
-27,3,819,Voltageôle,
-27,3,820,Draco-Énergie,
+27,3,819,Voltageôle,Piège l’adversaire.
+27,3,820,Draco-Énergie,"Plus les PV restants du lanceur sont bas,\nmoins cette capacité est puissante.\nLa puissance peut varier entre 1 et 150."
 27,3,821,Regard Glaçant,
 27,3,822,Fureur Ardente,
 27,3,823,Coup Fulgurant,
@@ -2439,7 +2436,7 @@ version_group_id,language_id,move_id,name,description
 27,3,853,Talon-Marteau,"A 30 % de chances de rendre l’adversaire confus.\nSi cette capacité rate sa cible ou échoue, le lanceur subit\ndes dégâts équivalents à la moitié de ses PV max."
 27,3,854,Hommage Posthume,La puissance de cette capacité augmente de 50 à chaque fois\nqu’un Pokémon de l’équipe est mis K.O.
 27,3,855,Lumino-Impact,Baisse la Défense Spéciale de l’adversaire de 2 crans.
-27,3,856,Plat du Jour,
+27,3,856,Plat du Jour,"Augmente l’Attaque, la Défense ou la Vitesse du lanceur\nde 1 cran en fonction de la forme du Nigirigon qu’il a\ndans la gueule."
 27,3,857,Poing Sonique,
 27,3,858,Habanerage,Baisse la Défense de l’adversaire de 2 crans\net augmente son Attaque de 2 crans.
 27,3,859,Dérapage,
@@ -2450,7 +2447,7 @@ version_group_id,language_id,move_id,name,description
 27,3,864,Salaison,Inflige l’état « Salaison » à l’adversaire.
 27,3,865,Triple Plongeon,
 27,3,866,Toupie Éclat,"Annule l’état « Vampigraine » et les pièges qui affectent\nle lanceur, ainsi que les effets de Picots, Pics Toxik,\nToile Gluante et Piège de Roc sur le côté allié.\nEmpoisonne les adversaires."
-27,3,867,Décalquage,
+27,3,867,Décalquage,Le lanceur et son allié prennent le talent de l’adversaire.
 27,3,868,Décharnement,
 27,3,869,Génusection,N’échoue jamais.
 27,3,870,Magie Florale,N’échoue jamais.\nInflige toujours un coup critique.
@@ -2501,7 +2498,7 @@ version_group_id,language_id,move_id,name,description
 27,3,915,Indignition,"La puissance de cette capacité est multipliée par 2 si le lanceur\nn’a pas pu agir, ou si sa capacité a raté sa cible ou échoué\nau tour précédent."
 27,3,916,Volt Assaut,"Si cette capacité rate sa cible ou échoue, le lanceur subit\ndes dégâts équivalents à la moitié de ses PV max.\nSi l’adversaire est lilliputien, la capacité n’échoue jamais\net sa puissance est multipliée par 2."
 27,3,917,Dissonance Psy,Empêche l’adversaire de se soigner pendant 2 tours.
-27,3,918,Prio-Parade,Apeure l’adversaire.\nÉchoue si l’adversaire n’est pas en train de préparer\nune attaque prioritaire.
+27,3,918,Prio-Parade,"Apeure l’adversaire.\nPour que cette capacité fonctionne, l’adversaire doit avoir\nsélectionné une attaque prioritaire, mais ne pas avoir encore\nattaqué lors du tour d’utilisation de cette capacité."
 27,3,919,Chaîne Malsaine,
 27,3,920,Lux Nihilum,
 27,4,1,Klaps,
@@ -2650,7 +2647,6 @@ version_group_id,language_id,move_id,name,description
 27,4,144,Wandler,"Der Anwender verwandelt sich in eine Kopie des Ziels.\nDabei übernimmt er auch dessen Statuswerte, mit Ausnahme\nder KP."
 27,4,145,Blubber,
 27,4,146,Irrschlag,
-27,4,147,Pilzspore,Das Ziel wird in Schlaf versetzt.\nDiese Attacke hat keine Wirkung auf Pokémon vom\nTyp Pflanze.
 27,4,148,Blitz,
 27,4,149,Psywelle,
 27,4,150,Platscher,
@@ -2660,10 +2656,10 @@ version_group_id,language_id,move_id,name,description
 27,4,154,Kratzfurie,
 27,4,155,Knochmerang,
 27,4,156,Erholung,Der Anwender wird für 2 Runden in Schlaf versetzt.\nDafür werden seine KP vollständig aufgefüllt und alle\nseine Statusprobleme geheilt.\nBei vollen KP schlägt die Attacke fehl.
-27,4,157,Steinhagel,Ziele schrecken mit 30%iger Wahrscheinlichkeit zurück.
+27,4,157,Steinhagel,Ziele schrecken mit 20%iger Wahrscheinlichkeit zurück.
 27,4,158,Hyperzahn,
 27,4,159,Schärfer,
-27,4,160,Umwandlung,
+27,4,160,Umwandlung,"Der Typ des Anwenders wird durch den Typ der Attacke ersetzt,\ndie sich an erster Stelle in seiner Attackenauswahl befindet."
 27,4,161,Triplette,"Das Ziel wird mit 20%iger Wahrscheinlichkeit paralysiert,\neingefroren oder erleidet Verbrennungen."
 27,4,162,Superzahn,"Die verbleibenden KP des Ziels werden halbiert.\nSollte es über genau 1 KP verfügen, erleidet es Schaden\nin Höhe von 1 KP."
 27,4,163,Schlitzer,Der Angriff erfolgt mit um 1 Stufe erhöhter Volltrefferquote.
@@ -2679,7 +2675,7 @@ version_group_id,language_id,move_id,name,description
 27,4,173,Schnarcher,"Der Einsatz dieser Attacke ist nur möglich, wenn der Anwender\nschläft. Das Ziel schreckt mit 30%iger Wahrscheinlichkeit zurück."
 27,4,174,Fluch,Die Initiative des Anwenders wird um 1 Stufe gesenkt und\nsein Angriff und seine Verteidigung werden um 1 Stufe erhöht.
 27,4,175,Dreschflegel,"Je geringer die verbleibenden KP des Anwenders,\ndesto höher die Stärke dieser Attacke.\nDie Stärke kann zwischen 20 und 200 liegen."
-27,4,176,Umwandlung 2,
+27,4,176,Umwandlung 2,"Der Typ des Anwenders wird durch einen Typ ersetzt,\ngegen den die vom Ziel zuletzt eingesetzte Attacke\nnicht sehr effektiv oder wirkungslos ist."
 27,4,177,Luftstoß,
 27,4,178,Baumwollsaat,Die Initiative der Ziele wird um 2 Stufen gesenkt.\nDiese Attacke hat keine Wirkung auf Pokémon vom\nTyp Pflanze.
 27,4,179,Gegenschlag,"Je geringer die verbleibenden KP des Anwenders,\ndesto höher die Stärke dieser Attacke.\nDie Stärke kann zwischen 20 und 200 liegen."
@@ -2798,8 +2794,8 @@ version_group_id,language_id,move_id,name,description
 27,4,292,Armstoß,
 27,4,293,Tarnung,
 27,4,294,Schweifglanz,
-27,4,295,Scheinwerfer,
-27,4,296,Nebelball,
+27,4,295,Scheinwerfer,Die Spezial-Verteidigung des Ziels wird mit 50%iger\nWahrscheinlichkeit um 1 Stufe gesenkt.
+27,4,296,Nebelball,Der Spezial-Angriff des Ziels wird mit 50%iger\nWahrscheinlichkeit um 1 Stufe gesenkt.
 27,4,297,Daunenreigen,Der Angriff des Ziels wird um 2 Stufen gesenkt.
 27,4,298,Taumeltanz,Alle am Kampf beteiligten Pokémon außer dem Anwender\nwerden verwirrt.
 27,4,299,Feuerfeger,Das Ziel erleidet mit 10%iger Wahrscheinlichkeit\nVerbrennungen.\nDer Angriff erfolgt mit um 1 Stufe erhöhter Volltrefferquote.
@@ -2965,8 +2961,8 @@ version_group_id,language_id,move_id,name,description
 27,4,459,Zeitenlärm,
 27,4,460,Raumschlag,
 27,4,461,Lunartanz,
-27,4,462,Quetschgriff,
-27,4,463,Lavasturm,
+27,4,462,Quetschgriff,"Je höher die verbleibenden KP des Ziels, desto höher die\nStärke dieser Attacke.\nDie Stärke kann zwischen 1 und 120 liegen."
+27,4,463,Lavasturm,Das Ziel wird in den Zustand Umschlingung versetzt.
 27,4,464,Schlummerort,
 27,4,465,Schocksamen,
 27,4,466,Unheilböen,
@@ -3237,8 +3233,8 @@ version_group_id,language_id,move_id,name,description
 27,4,816,Dschungelheilung,
 27,4,817,Finstertreffer,
 27,4,818,Trefferschwall,
-27,4,819,Blitzgefängnis,
-27,4,820,Drachenkräfte,
+27,4,819,Blitzgefängnis,Das Ziel wird in den Zustand Umschlingung versetzt.
+27,4,820,Drachenkräfte,"Je geringer die verbleibenden KP des Anwenders,\ndesto niedriger die Stärke dieser Attacke.\nDie Stärke kann zwischen 1 und 150 liegen."
 27,4,821,Eisiger Blick,
 27,4,822,Brennender Zorn,
 27,4,823,Donnernder Tritt,
@@ -3274,7 +3270,7 @@ version_group_id,language_id,move_id,name,description
 27,4,853,Fersenkick,"Das Ziel wird mit 30%iger Wahrscheinlichkeit verwirrt.\nSchlägt die Attacke fehl oder trifft nicht, erleidet der Anwender\nSchaden in Höhe der Hälfte seiner maximalen KP."
 27,4,854,Letzte Ehre,"Die Stärke dieser Attacke wird für jedes Mal, wenn ein Pokémon\nim Team des Anwenders kampfunfähig wird, um 50 erhöht."
 27,4,855,Lichteinschlag,Die Spezial-Verteidigung des Ziels wird um 2 Stufen gesenkt.
-27,4,856,Auftischen,
+27,4,856,Auftischen,"Der Angriff, die Verteidigung oder die Initiative des Anwenders\nwird um 1 Stufe erhöht.\nWelcher der Statuswerte erhöht wird, hängt von der Form des\nNigiragi ab, das der Anwender im Maul trägt."
 27,4,857,Düsenhieb,
 27,4,858,Chili-Essenz,Die Verteidigung des Ziels wird um 2 Stufen gesenkt und sein\nAngriff um 2 Stufen erhöht.
 27,4,859,Reifendrehung,
@@ -3285,7 +3281,7 @@ version_group_id,language_id,move_id,name,description
 27,4,864,Pökelsalz,Das Ziel wird in den Zustand Pökelsalz versetzt.
 27,4,865,Tauchtriade,
 27,4,866,Letalwirbler,"Der Anwender wird von den Zuständen Umschlingung und\nEgelsamen, und die Mitstreiterseite von Stachler, Giftspitzen,\nKlebenetz und Tarnsteine befreit. Das Ziel wird vergiftet."
-27,4,867,Abpausen,
+27,4,867,Abpausen,Die Fähigkeit des Anwenders und seines Mitstreiters wird\nmit der des Ziels ersetzt.
 27,4,868,Abspaltung,
 27,4,869,Kniefallspalter,Diese Attacke trifft garantiert.
 27,4,870,Blumentrick,Diese Attacke trifft garantiert und hat Volltreffergarantie.
@@ -3336,7 +3332,7 @@ version_group_id,language_id,move_id,name,description
 27,4,915,Frustflamme,"Hat der Anwender in der vorherigen Runde nicht gehandelt,\nist seine Attacke fehlgeschlagen oder hat nicht getroffen,\nwird die Stärke dieser Attacke verdoppelt."
 27,4,916,Donnerstoß,"Schlägt die Attacke fehl oder trifft nicht, erleidet der Anwender\nSchaden in Höhe der Hälfte seiner maximalen KP.\nBei Zielen im Zustand Komprimator wird die Stärke der Attacke\nverdoppelt und sie trifft garantiert."
 27,4,917,Psycholärm,Das Ziel wird 2 Runden lang in den Zustand Heilblockade\nversetzt.
-27,4,918,Schnellkonter,"Das Ziel schreckt zurück.\nSetzt das Ziel keinen Prioritätsangriff ein, schlägt die\nAttacke fehl."
+27,4,918,Schnellkonter,"Das Ziel schreckt zurück.\nDiese Attacke gelingt nur, wenn das Ziel in der Runde des\nEinsatzes einen Prioritätsangriff ausgewählt, diesen aber noch\nnicht ausgeführt hat."
 27,4,919,Giftkettung,
 27,4,920,Tilgungslicht,
 27,5,1,Botta,
@@ -3485,7 +3481,6 @@ version_group_id,language_id,move_id,name,description
 27,5,144,Trasformazione,"Il Pokémon si trasforma nel bersaglio, copiandone le statistiche\nma non i PS."
 27,5,145,Bolla,
 27,5,146,Stordipugno,
-27,5,147,Spora,Il Pokémon causa lo stato Sonno al bersaglio.\nNon ha effetto sui Pokémon di tipo Erba.
 27,5,148,Flash,
 27,5,149,Psiconda,
 27,5,150,Splash,
@@ -3495,10 +3490,10 @@ version_group_id,language_id,move_id,name,description
 27,5,154,Sfuriate,
 27,5,155,Ossomerang,
 27,5,156,Riposo,"Il Pokémon recupera tutti i PS e guarisce dai problemi di stato,\nma entra nello stato Sonno per 2 turni. Se il Pokémon ha tutti\ni PS, la mossa fallisce."
-27,5,157,Frana,Il Pokémon ha il 30% di probabilità di far tentennare\nil bersaglio.
+27,5,157,Frana,Il Pokémon ha il 20% di probabilità di far tentennare\nil bersaglio.
 27,5,158,Iperzanna,
 27,5,159,Affilatore,
-27,5,160,Conversione,
+27,5,160,Conversione,Il Pokémon cambia il proprio tipo in quello della prima mossa\nche ha nella sua lista.
 27,5,161,Tripletta,"Il Pokémon ha il 20% di probabilità di causare lo stato Paralisi,\nScottatura o Congelamento al bersaglio."
 27,5,162,Superzanna,Il Pokémon dimezza i PS residui del bersaglio. Infligge danni\npari a 1 PS se è quanto resta al bersaglio.
 27,5,163,Lacerazione,Il Pokémon attacca con lo stato Brutto colpo+1.
@@ -3514,7 +3509,7 @@ version_group_id,language_id,move_id,name,description
 27,5,173,Russare,Il Pokémon ha il 30% di probabilità di far tentennare\nil bersaglio. Questa mossa può essere usata solo se è affetto\ndallo stato Sonno.
 27,5,174,Maledizione,"Il Pokémon riduce di 1 grado la sua Velocità, ma aumenta\ndi 1 grado il suo Attacco e la sua Difesa."
 27,5,175,Flagello,"Più bassi sono i PS residui del Pokémon, maggiore è la potenza\ndella mossa, da un minimo di 20 a un massimo di 200."
-27,5,176,Conversione2,
+27,5,176,Conversione2,Il Pokémon cambia il proprio tipo in uno che lo rende\nresistente o immune all’ultima mossa usata dall’avversario.
 27,5,177,Aerocolpo,
 27,5,178,Cotonspora,Il Pokémon riduce di 2 gradi la Velocità del bersaglio.\nNon ha effetto sui Pokémon di tipo Erba.
 27,5,179,Contropiede,"Più bassi sono i PS residui del Pokémon, maggiore è la potenza\ndella mossa, da un minimo di 20 a un massimo di 200."
@@ -3633,8 +3628,8 @@ version_group_id,language_id,move_id,name,description
 27,5,292,Sberletese,
 27,5,293,Camuffamento,
 27,5,294,Codadiluce,
-27,5,295,Abbagliante,
-27,5,296,Foschisfera,
+27,5,295,Abbagliante,Il Pokémon ha il 50% di probabilità di ridurre di 1 grado\nla Difesa Speciale del bersaglio.
+27,5,296,Foschisfera,Il Pokémon ha il 50% di probabilità di ridurre di 1 grado\nl’Attacco Speciale del bersaglio.
 27,5,297,Danzadipiume,Il Pokémon riduce di 2 gradi l’Attacco del bersaglio.
 27,5,298,Strampadanza,Il Pokémon causa lo stato Confusione a tutti gli altri Pokémon.
 27,5,299,Calciardente,"Il Pokémon attacca con lo stato Brutto colpo+1, e ha il 10%\ndi probabilità di causare lo stato Scottatura al bersaglio."
@@ -3800,8 +3795,8 @@ version_group_id,language_id,move_id,name,description
 27,5,459,Fragortempo,
 27,5,460,Fendispazio,
 27,5,461,Lunardanza,
-27,5,462,Sbriciolmano,
-27,5,463,Magmaclisma,
+27,5,462,Sbriciolmano,"Più alti sono i PS residui del bersaglio, maggiore è la potenza\ndella mossa, da un minimo di 1 a un massimo di 120."
+27,5,463,Magmaclisma,Il Pokémon causa lo stato Imprigionamento al bersaglio.
 27,5,464,Vuototetro,
 27,5,465,Infuriaseme,
 27,5,466,Funestovento,
@@ -4072,8 +4067,8 @@ version_group_id,language_id,move_id,name,description
 27,5,816,Giunglacura,
 27,5,817,Pugnotenebra,
 27,5,818,Idroraffica,
-27,5,819,Elettrogabbia,
-27,5,820,Dragoenergia,
+27,5,819,Elettrogabbia,Il Pokémon causa lo stato Imprigionamento al bersaglio.
+27,5,820,Dragoenergia,"Più bassi sono i PS residui del Pokémon, minore è la potenza\ndella mossa, da un minimo di 1 a un massimo di 150."
 27,5,821,Sguardo Gelido,
 27,5,822,Furia Ardente,
 27,5,823,Calcio Tonante,
@@ -4109,7 +4104,7 @@ version_group_id,language_id,move_id,name,description
 27,5,853,Calcio ad Ascia,"Il Pokémon ha il 30% di probabilità di causare lo stato\nConfusione al bersaglio. Se questa mossa non va a segno\no fallisce, il Pokémon subisce danni pari alla metà\ndei suoi PS massimi."
 27,5,854,Omaggio ai KO,"Ogni volta che un compagno di squadra va KO, la potenza\ndi questa mossa aumenta di 50."
 27,5,855,Fotocollisione,Il Pokémon riduce di 2 gradi la Difesa Speciale del bersaglio.
-27,5,856,Alta Cucina,
+27,5,856,Alta Cucina,"Il Pokémon aumenta di 1 grado l’Attacco, la Difesa o la Velocità\na seconda della forma del Tatsugiri che ha in bocca."
 27,5,857,Pugnojet,
 27,5,858,Essenza Piccante,Il Pokémon riduce di 2 gradi la Difesa del bersaglio\nma ne aumenta l’Attacco di 2 gradi.
 27,5,859,Slittaruote,
@@ -4120,7 +4115,7 @@ version_group_id,language_id,move_id,name,description
 27,5,864,Sotto Sale,Il Pokémon causa lo stato Sotto sale al bersaglio.
 27,5,865,Triplo Tuffo,
 27,5,866,Glitturbine,"Il Pokémon si libera dagli stati Imprigionamento e\nSeme parassita, e rimuove gli stati Punte, Punte velenose,\nRete vischiosa e Rocce levitanti dal suo campo di lotta.\nCausa inoltre lo stato Avvelenamento al bersaglio."
-27,5,867,Ricalco,
+27,5,867,Ricalco,Il Pokémon cambia la propria abilità e quella dell’alleato\nin quella del bersaglio.
 27,5,868,Alleggerimento,
 27,5,869,Genufendente,Questa mossa va sempre a segno.
 27,5,870,Prestigiafiore,Questa mossa va sempre a segno e risulta sempre in\nun brutto colpo.
@@ -4171,7 +4166,7 @@ version_group_id,language_id,move_id,name,description
 27,5,915,Rabbia Bruciante,"La potenza della mossa raddoppia se nel turno precedente\nil Pokémon non ha potuto agire, se la sua mossa ha fallito\no se non è andata a segno."
 27,5,916,Elettrotuffo,"Se questa mossa non va a segno o fallisce, il Pokémon subisce\ndanni pari alla metà dei suoi PS massimi. Se il bersaglio è\naffetto dallo stato Minimizzato, la mossa va sempre a segno\ne la sua potenza raddoppia."
 27,5,917,Psicorumore,Il Pokémon causa lo stato Cura disabilitata al bersaglio\nper 2 turni.
-27,5,918,Colpo di Mano,Il Pokémon fa tentennare il bersaglio. Questa mossa fallisce\nse il bersaglio non ha scelto di usare un attacco ad alta priorità.
+27,5,918,Colpo di Mano,Il Pokémon fa tentennare il bersaglio. Questa mossa va a segno\nsolo se nel turno in corso il bersaglio ha scelto di usare\nun attacco con priorità alta e non l’ha ancora sferrato.
 27,5,919,Intossicatena,
 27,5,920,Tabula Laser,
 27,6,1,Destructor,
@@ -4320,7 +4315,6 @@ version_group_id,language_id,move_id,name,description
 27,6,144,Transformación,Transforma al usuario en el mismo Pokémon que el objetivo.\nCopia todos los valores de las características del objetivo a\nexcepción de los PS.
 27,6,145,Burbuja,
 27,6,146,Puño Mareo,
-27,6,147,Espora,Duerme al objetivo. No afecta a los Pokémon de tipo Planta.
 27,6,148,Destello,
 27,6,149,Psicoonda,
 27,6,150,Salpicadura,
@@ -4330,10 +4324,10 @@ version_group_id,language_id,move_id,name,description
 27,6,154,Golpes Furia,
 27,6,155,Huesomerang,
 27,6,156,Descanso,"Restaura todos los PS y elimina todos los problemas de\nestado del usuario, pero lo duerme durante dos turnos.\nFalla si el usuario tiene los PS al máximo."
-27,6,157,Avalancha,Tiene una probabilidad del 30 % de amedrentar al objetivo.
+27,6,157,Avalancha,Tiene una probabilidad del 20 % de amedrentar al objetivo.
 27,6,158,Hipercolmillo,
 27,6,159,Afilar,
-27,6,160,Conversión,
+27,6,160,Conversión,Cambia el tipo del usuario al tipo del primer movimiento\nen su lista.
 27,6,161,Triataque,"Tiene una probabilidad del 20 % de paralizar, quemar\no congelar al objetivo."
 27,6,162,Superdiente,"El objetivo pierde la mitad de sus PS restantes.\nSi solo le queda 1 PS, pierde 1 PS."
 27,6,163,Cuchillada,Aumenta un nivel la probabilidad de asestar golpes críticos\ndel usuario durante este ataque.
@@ -4348,11 +4342,11 @@ version_group_id,language_id,move_id,name,description
 27,6,172,Rueda Fuego,
 27,6,173,Ronquido,Solo puede usarse si el usuario está dormido.\nTiene una probabilidad del 30 % de amedrentar al objetivo.
 27,6,174,Maldición,Reduce un nivel la Velocidad del usuario y aumenta un nivel\nsu Ataque y su Defensa.
-27,6,175,Azote,"Tiene mayor potencia cuantos menos PS tenga el usuario,\ncon un rango entre 20 y 200."
-27,6,176,Conversión 2,
+27,6,175,Azote,"Tiene mayor potencia cuantos menos PS le queden al usuario,\ncon un rango entre 20 y 200."
+27,6,176,Conversión 2,Cambia el tipo del usuario para que el tipo del último\nmovimiento usado por el objetivo resulte poco eficaz\no no tenga efecto.
 27,6,177,Aerochorro,
 27,6,178,Esporagodón,Reduce dos niveles la Velocidad del objetivo. No afecta a\nlos Pokémon de tipo Planta.
-27,6,179,Inversión,"Tiene mayor potencia cuantos menos PS tenga el usuario,\ncon un rango entre 20 y 200."
+27,6,179,Inversión,"Tiene mayor potencia cuantos menos PS le queden al usuario,\ncon un rango entre 20 y 200."
 27,6,180,Rencor,Reduce 4 PP del último movimiento usado por el objetivo.
 27,6,181,Nieve Polvo,
 27,6,182,Protección,"Protege al usuario de los movimientos de los demás Pokémon\ndurante ese turno. Con cada uso consecutivo, la probabilidad\nde éxito del movimiento se reduce a 1/3 con respecto a la\nprobabilidad anterior."
@@ -4457,7 +4451,7 @@ version_group_id,language_id,move_id,name,description
 27,6,281,Bostezo,Provoca somnolencia al objetivo. Nunca falla.
 27,6,282,Desarme,Aumenta un 50 % su potencia si el objetivo lleva un objeto.\nHace que el objetivo pierda el objeto que lleva.
 27,6,283,Esfuerzo,Inflige una cantidad de daño equivalente a la diferencia entre\nlos PS restantes del objetivo y los del usuario.\nFalla si el objetivo tiene los mismos PS que el usuario o menos.
-27,6,284,Estallido,"Tiene menor potencia cuantos menos PS tenga el usuario,\ncon un rango entre 1 y 150."
+27,6,284,Estallido,"Tiene menor potencia cuantos menos PS le queden al usuario,\ncon un rango entre 1 y 150."
 27,6,285,Intercambio,Intercambia las habilidades del usuario y el objetivo.
 27,6,286,Sellar,Provoca el estado Sellar en el usuario.
 27,6,287,Alivio,
@@ -4468,8 +4462,8 @@ version_group_id,language_id,move_id,name,description
 27,6,292,Empujón,
 27,6,293,Camuflaje,
 27,6,294,Luminicola,
-27,6,295,Resplandor,
-27,6,296,Bola Neblina,
+27,6,295,Resplandor,Tiene una probabilidad del 50 % de reducir un nivel\nla Defensa Especial del objetivo.
+27,6,296,Bola Neblina,Tiene una probabilidad del 50 % de reducir un nivel\nel Ataque Especial del objetivo.
 27,6,297,Danza Pluma,Reduce dos niveles el Ataque del objetivo.
 27,6,298,Danza Caos,Confunde a todos los Pokémon en combate salvo al usuario.
 27,6,299,Patada Ígnea,Tiene una probabilidad del 10 % de quemar al objetivo.\nAumenta un nivel la probabilidad de asestar golpes críticos\ndel usuario durante este ataque.
@@ -4496,7 +4490,7 @@ version_group_id,language_id,move_id,name,description
 27,6,320,Silbato,
 27,6,321,Cosquillas,Reduce un nivel el Ataque y la Defensa del objetivo.
 27,6,322,Masa Cósmica,Aumenta un nivel la Defensa y la Defensa Especial del usuario.
-27,6,323,Salpicar,"Tiene menor potencia cuantos menos PS tenga el usuario,\ncon un rango entre 1 y 150."
+27,6,323,Salpicar,"Tiene menor potencia cuantos menos PS le queden al usuario,\ncon un rango entre 1 y 150."
 27,6,324,Rayo Señal,
 27,6,325,Puño Sombra,Nunca falla.
 27,6,326,Paranormal,Tiene una probabilidad del 10 % de amedrentar al objetivo.
@@ -4635,8 +4629,8 @@ version_group_id,language_id,move_id,name,description
 27,6,459,Distorsión,
 27,6,460,Corte Vacío,
 27,6,461,Danza Lunar,
-27,6,462,Agarrón,
-27,6,463,Lluvia Ígnea,
+27,6,462,Agarrón,"Tiene mayor potencia cuantos más PS le queden al objetivo,\ncon un rango entre 1 y 120."
+27,6,463,Lluvia Ígnea,Provoca el estado Apresado en el objetivo.
 27,6,464,Brecha Negra,
 27,6,465,Fulgor Semilla,
 27,6,466,Viento Aciago,
@@ -4907,8 +4901,8 @@ version_group_id,language_id,move_id,name,description
 27,6,816,Cura Selvática,
 27,6,817,Golpe Oscuro,
 27,6,818,Azote Torrencial,
-27,6,819,Electrojaula,
-27,6,820,Dracoenergía,
+27,6,819,Electrojaula,Provoca el estado Apresado en el objetivo.
+27,6,820,Dracoenergía,"Tiene menor potencia cuantos menos PS le queden al usuario,\ncon un rango entre 1 y 150."
 27,6,821,Mirada Heladora,
 27,6,822,Furia Candente,
 27,6,823,Patada Relámpago,
@@ -4944,7 +4938,7 @@ version_group_id,language_id,move_id,name,description
 27,6,853,Patada Hacha,Tiene una probabilidad del 30 % de confundir al objetivo.\nEl usuario recibe daño equivalente a la mitad de sus PS máximos\nsi falla.
 27,6,854,Homenaje Póstumo,Aumenta en 50 su potencia cada vez que se debilita\nun Pokémon del equipo del usuario.
 27,6,855,Fotocolisión,Reduce dos niveles la Defensa Especial del objetivo.
-27,6,856,Oído Cocina,
+27,6,856,Oído Cocina,"Aumenta un nivel el Ataque, la Defensa o la Velocidad del\nusuario. La característica que aumenta viene determinada por\nla forma del Tatsugiri que el usuario lleve en la boca."
 27,6,857,Puño Jet,
 27,6,858,Extracto Picante,Reduce dos niveles la Defensa y aumenta dos niveles el Ataque\ndel objetivo.
 27,6,859,Quemarrueda,
@@ -4955,7 +4949,7 @@ version_group_id,language_id,move_id,name,description
 27,6,864,Salazón,Provoca el estado Salazón en el objetivo.
 27,6,865,Triple Inmersión,
 27,6,866,Giro Mortífero,"Elimina los estados Apresado y Drenadoras del usuario, así\ncomo los estados Púas, Púas tóxicas, Red Viscosa y Trampa\nRocas en el lado del usuario. Envenena al objetivo."
-27,6,867,Decalcomanía,
+27,6,867,Decalcomanía,Sustituye las habilidades del usuario y sus aliados por\nla del objetivo.
 27,6,868,Deslome,
 27,6,869,Genufendiente,Nunca falla.
 27,6,870,Truco Floral,Nunca falla y siempre asesta un golpe crítico.
@@ -5000,13 +4994,13 @@ version_group_id,language_id,move_id,name,description
 27,6,909,Relámpago Súbito,
 27,6,910,Filo Potente,
 27,6,911,Tajo Taquión,
-27,6,912,Prensa Metálica,"Tiene mayor potencia cuantos más PS tenga el objetivo,\ncon un rango entre 1 y 100."
+27,6,912,Prensa Metálica,"Tiene mayor potencia cuantos más PS le queden al objetivo,\ncon un rango entre 1 y 100."
 27,6,913,Bramido Dragón,"Provoca el estado Más Críticos +1 en los aliados. Si son\nde tipo Dragón, les provoca el estado Más Críticos +2."
 27,6,914,Canto Encantador,Confunde al objetivo si sus características han aumentado en\nese turno.
 27,6,915,Cólera Ardiente,Su potencia se duplica si el usuario no pudo actuar o falló\nsu movimiento en el turno anterior.
 27,6,916,Plancha Voltaica,El usuario recibe daño equivalente a la mitad de sus PS máximos\nsi falla. Su potencia se duplica y nunca falla contra objetivos con\nel estado Reducido.
 27,6,917,Psicorruido,Provoca el estado Cura anulada en el objetivo durante\ndos turnos.
-27,6,918,Palma Rauda,Amedrenta al objetivo. Falla si el objetivo no va a usar\nun ataque de prioridad alta.
+27,6,918,Palma Rauda,Amedrenta al objetivo. Falla si el objetivo no ha seleccionado\nun ataque de prioridad alta o si ya ha atacado en ese turno.
 27,6,919,Cadena Virulenta,
 27,6,920,Luz Devastadora,
 27,7,1,막치기,
@@ -5155,7 +5149,6 @@ version_group_id,language_id,move_id,name,description
 27,7,144,변신,상대와 같은 포켓몬으로 변신한다.\nHP 이외의 스테이터스도 똑같아진다.
 27,7,145,거품,
 27,7,146,잼잼펀치,
-27,7,147,버섯포자,상대를 잠듦 상태로 만든다.\n풀타입 포켓몬에게는 효과가 없다.
 27,7,148,플래시,
 27,7,149,사이코웨이브,
 27,7,150,튀어오르기,
@@ -5165,10 +5158,10 @@ version_group_id,language_id,move_id,name,description
 27,7,154,마구할퀴기,
 27,7,155,뼈다귀부메랑,
 27,7,156,잠자기,자신의 HP와 상태 이상을 모두 회복한다.\n2턴 동안 잠듦 상태가 된다.\nHP가 꽉 찬 상태면 실패한다.
-27,7,157,스톤샤워,30% 확률로 상대를 풀죽게 한다.
+27,7,157,스톤샤워,20% 확률로 상대를 풀죽게 한다.
 27,7,158,필살앞니,
 27,7,159,각지기,
-27,7,160,텍스처,
+27,7,160,텍스처,자신의 타입을 배운 기술 중\n가장 위에 있는 기술과\n같은 타입으로 바꾼다.
 27,7,161,트라이어택,"20% 확률로 상대를 마비, 화상, 얼음 중\n하나의 상태로 만든다."
 27,7,162,분노의앞니,상대의 남은 HP의 절반만큼 데미지를 준다.\n1만 남은 경우 1데미지를 준다.
 27,7,163,베어가르기,급소업+1로 공격한다.
@@ -5184,7 +5177,7 @@ version_group_id,language_id,move_id,name,description
 27,7,173,코골기,자신이 잠듦 상태인 경우 사용할 수 있다.\n30% 확률로 상대를 풀죽게 한다.
 27,7,174,저주,"자신의 스피드를 1단계 떨어뜨리고\n공격, 방어를 1단계 올린다."
 27,7,175,바둥바둥,자신의 남은 HP가 적을수록 위력이 올라간다.\n(위력은 20~200)
-27,7,176,텍스처2,
+27,7,176,텍스처2,자신의 타입을\n상대가 직전에 사용한 기술의 타입에\n효과가 별로거나 효과가 없는 타입으로 바꾼다.
 27,7,177,에어로블라스트,
 27,7,178,목화포자,상대의 스피드를 2단계 떨어뜨린다.\n풀타입 포켓몬에게는 효과가 없다.
 27,7,179,기사회생,자신의 남은 HP가 적을수록 위력이 올라간다.\n(위력은 20~200)
@@ -5303,8 +5296,8 @@ version_group_id,language_id,move_id,name,description
 27,7,292,손바닥치기,
 27,7,293,보호색,
 27,7,294,반딧불,
-27,7,295,러스터퍼지,
-27,7,296,미스트볼,
+27,7,295,러스터퍼지,50% 확률로 상대의 특수방어를 1단계 떨어뜨린다.
+27,7,296,미스트볼,50% 확률로 상대의 특수공격을 1단계 떨어뜨린다.
 27,7,297,깃털댄스,상대의 공격을 2단계 떨어뜨린다.
 27,7,298,흔들흔들댄스,자신을 제외한 필드의 전원을\n혼란 상태로 만든다.
 27,7,299,블레이즈킥,10% 확률로 상대를 화상 상태로 만든다.\n급소업+1로 공격한다.
@@ -5470,8 +5463,8 @@ version_group_id,language_id,move_id,name,description
 27,7,459,시간의포효,
 27,7,460,공간절단,
 27,7,461,초승달춤,
-27,7,462,묵사발,
-27,7,463,마그마스톰,
+27,7,462,묵사발,상대의 남은 HP가 많을수록 위력이 올라간다.\n(위력은 1~120)
+27,7,463,마그마스톰,상대를 바인드 상태로 만든다.
 27,7,464,다크홀,
 27,7,465,시드플레어,
 27,7,466,괴상한바람,
@@ -5742,8 +5735,8 @@ version_group_id,language_id,move_id,name,description
 27,7,816,정글힐,
 27,7,817,암흑강타,
 27,7,818,수류연타,
-27,7,819,썬더프리즌,
-27,7,820,드래곤에너지,
+27,7,819,썬더프리즌,상대를 바인드 상태로 만든다.
+27,7,820,드래곤에너지,자신의 남은 HP가 적을수록 위력이 떨어진다.\n(위력은 1~150)
 27,7,821,얼어붙는시선,
 27,7,822,타오르는분노,
 27,7,823,천둥차기,
@@ -5779,7 +5772,7 @@ version_group_id,language_id,move_id,name,description
 27,7,853,발꿈치찍기,30% 확률로 상대를 혼란 상태로 만든다.\n빗나가거나 실패하면 자신의 최대 HP의\n1/2만큼 데미지를 입는다.
 27,7,854,성묘,지닌 포켓몬이 1마리 기절할 때마다\n위력이 50 올라간다.
 27,7,855,루미나콜리전,상대의 특수방어를 2단계 떨어뜨린다.
-27,7,856,한판내기,
+27,7,856,한판내기,"자신의 공격, 방어, 스피드 중 하나를 1단계 올린다.\n입속에 들어간 싸리용의 폼에 따라\n올라가는 능력이 바뀐다."
 27,7,857,제트펀치,
 27,7,858,하바네로엑기스,상대의 방어를 2단계 떨어뜨리고\n공격을 2단계 올린다.
 27,7,859,휠스핀,
@@ -5790,7 +5783,7 @@ version_group_id,language_id,move_id,name,description
 27,7,864,소금절이,상대를 소금절이 상태로 만든다.
 27,7,865,트리플다이브,
 27,7,866,킬러스핀,"자신의 바인드, 씨뿌리기 상태와\n같은 편 필드의 압정뿌리기, 독압정,\n끈적끈적네트, 스텔스록 상태를 해제한다.\n상대를 독 상태로 만든다."
-27,7,867,베껴그리기,
+27,7,867,베껴그리기,자신과 같은 편의 특성을\n상대의 특성과 같은 특성으로 만든다.
 27,7,868,제살깎기,
 27,7,869,도각참,상대에게 반드시 명중한다.
 27,7,870,트릭플라워,상대에게 반드시 명중한다.\n반드시 급소에 맞는다.
@@ -5841,7 +5834,7 @@ version_group_id,language_id,move_id,name,description
 27,7,915,열불내기,직전 턴에 자신이 행동하지 못했거나\n기술이 빗나가거나 실패한 경우\n위력이 2배가 된다.
 27,7,916,썬더다이브,빗나가거나 실패하면 자신의 최대 HP의\n1/2만큼 데미지를 입는다.\n작아지기 상태인 상대에게는\n위력이 2배가 되며 반드시 명중한다.
 27,7,917,사이코노이즈,2턴 동안\n상대를 회복봉인 상태로 만든다.
-27,7,918,기선제압,상대가 선제 공격 기술을 사용하지 않은 경우 실패한다.\n상대를 풀죽게 한다.
+27,7,918,기선제압,상대를 풀죽게 한다.\n상대가 선제 공격 기술을 선택하였고\n이 기술을 사용한 턴 동안\n이미 공격하였다면 실패한다.
 27,7,919,악독사슬,
 27,7,920,니힐레이저,
 27,9,1,拍击,
@@ -5902,7 +5895,7 @@ version_group_id,language_id,move_id,name,description
 27,9,56,水炮,
 27,9,57,冲浪,对水中状态的对手的\n威力会变为2倍。
 27,9,58,冰冻光束,有10%的机率会让对手陷入冰冻状态。
-27,9,59,暴风雪,有10%的机率会让对手陷入冰冻状态。\n下雪状态时，必定会命中对手。
+27,9,59,暴风雪,有10%的机率会让对手陷入冰冻状态。\n若为下雪状态，则必定会命中对手。
 27,9,60,幻象光线,
 27,9,61,泡沫光线,
 27,9,62,极光束,
@@ -5990,7 +5983,6 @@ version_group_id,language_id,move_id,name,description
 27,9,144,变身,会变身为和对手相同的宝可梦。\nHP以外的能力也会变为相同。
 27,9,145,泡沫,
 27,9,146,迷昏拳,
-27,9,147,蘑菇孢子,会让对手陷入睡眠状态。\n对草属性的宝可梦将无效。
 27,9,148,闪光,
 27,9,149,精神波,
 27,9,150,跃起,
@@ -6000,10 +5992,10 @@ version_group_id,language_id,move_id,name,description
 27,9,154,乱抓,
 27,9,155,骨头回力镖,
 27,9,156,睡觉,会让自己的HP完全回复，且会治愈异常状态。\n在2回合内会陷入睡眠状态。\nHP全满时会失败。
-27,9,157,岩崩,有30%的机率会让对手畏缩。
+27,9,157,岩崩,有20%的机率会让对手畏缩。
 27,9,158,终结门牙,
 27,9,159,棱角化,
-27,9,160,纹理,
+27,9,160,纹理,会让自己的属性变为和\n已学会的招式中最上方的招式相同的属性。
 27,9,161,三重攻击,有20%的机率会让对手陷入\n麻痹、灼伤、冰冻之中的一种状态。
 27,9,162,愤怒门牙,会给予对手的剩余HP的1/2的伤害。\n若剩余HP为1，则会给予1伤害。
 27,9,163,劈开,会以易中要害+1来进行攻击。
@@ -6019,7 +6011,7 @@ version_group_id,language_id,move_id,name,description
 27,9,173,打鼾,若自己是睡眠状态，则能使用。\n有30%的机率会让对手畏缩。
 27,9,174,咒术,会让自己的速度降低1阶，\n攻击、防御提高1阶。
 27,9,175,抓狂,自己的剩余HP越少，威力就会越大。\n威力为20～200。
-27,9,176,纹理２,
+27,9,176,纹理２,会让自己的属性变为\n对于对手最近一次使用的招式\n效果不好或没有效果的属性。
 27,9,177,气旋攻击,
 27,9,178,棉孢子,会让对手的速度降低2阶。\n对草属性的宝可梦将无效。
 27,9,179,绝处逢生,自己的剩余HP越少，威力就会越大。\n威力为20～200。
@@ -6115,7 +6107,7 @@ version_group_id,language_id,move_id,name,description
 27,9,269,挑衅,会让对手陷入挑衅状态。
 27,9,270,帮助,在使用的回合内，\n会让同伴的招式威力变为1.5倍。
 27,9,271,戏法,会将对手和自己携带的道具互换。
-27,9,272,扮演,会让自己的特性变为和对手相同。
+27,9,272,扮演,会让自己的特性变为和对手相同的特性。
 27,9,273,祈愿,会让自己所在的位置\n变为祈愿状态。
 27,9,274,借助,
 27,9,275,扎根,自己会变为扎根状态。
@@ -6138,8 +6130,8 @@ version_group_id,language_id,move_id,name,description
 27,9,292,猛推,
 27,9,293,保护色,
 27,9,294,萤火,
-27,9,295,洁净光芒,
-27,9,296,薄雾球,
+27,9,295,洁净光芒,有50%的机率会让对手的特防降低1阶。
+27,9,296,薄雾球,有50%的机率会让对手的特攻降低1阶。
 27,9,297,羽毛舞,会让对手的攻击降低2阶。
 27,9,298,摇晃舞,会让自己以外的场上的所有宝可梦\n陷入混乱状态。
 27,9,299,火焰踢,有10%的机率会让对手陷入灼伤状态。\n能以易中要害+1进行攻击。
@@ -6305,8 +6297,8 @@ version_group_id,language_id,move_id,name,description
 27,9,459,时光咆哮,
 27,9,460,亚空裂斩,
 27,9,461,新月舞,
-27,9,462,捏碎,
-27,9,463,熔岩风暴,
+27,9,462,捏碎,对手的剩余HP越多，威力就会越大。\n威力为1～120。
+27,9,463,熔岩风暴,会让对手陷入束缚状态。
 27,9,464,暗黑洞,
 27,9,465,种子闪光,
 27,9,466,奇异之风,
@@ -6337,7 +6329,7 @@ version_group_id,language_id,move_id,name,description
 27,9,491,酸液炸弹,会让对手的特防降低2阶。
 27,9,492,移花接木,会以对手的攻击的数值\n而不是自己的攻击的数值来决定伤害。
 27,9,493,单纯光束,会让对手的特性变为单纯。
-27,9,494,找伙伴,会让对手的特性变为和自己一样的特性。
+27,9,494,找伙伴,会让对手的特性变为和自己相同的特性。
 27,9,495,您先请,会让对手的行动紧接在\n自己的行动之后。
 27,9,496,轮唱,在同一回合有复数的宝可梦使用此招式时，\n在第1只使出后，第2只及以后会紧接着使出。\n第2只及以后的威力会变为2倍。
 27,9,497,回声,
@@ -6577,8 +6569,8 @@ version_group_id,language_id,move_id,name,description
 27,9,816,丛林治疗,
 27,9,817,暗冥强击,
 27,9,818,水流连打,
-27,9,819,雷电囚笼,
-27,9,820,巨龙威能,
+27,9,819,雷电囚笼,会让对手陷入束缚状态。
+27,9,820,巨龙威能,自己的剩余HP越少，威力就会越小。\n威力为1～150。
 27,9,821,冰冷视线,
 27,9,822,怒火中烧,
 27,9,823,雷鸣蹴击,
@@ -6614,7 +6606,7 @@ version_group_id,language_id,move_id,name,description
 27,9,853,下压踢,有30%的机率会让对手陷入混乱状态。\n落空或失败时，会受到自己\n最大HP的1/2的伤害。
 27,9,854,扫墓,每有1只同行队伍中的宝可梦陷入昏厥，\n威力就会提高50。
 27,9,855,琉光冲激,会让对手的特防降低2阶。
-27,9,856,上菜,
+27,9,856,上菜,会让自己的攻击、防御、速度之中的\n一种能力提高1阶。提高的能力会\n根据吞下的米立龙的形态而改变。
 27,9,857,喷射拳,
 27,9,858,辣椒精华,会让对手的防御降低2阶，\n攻击提高2阶。
 27,9,859,疾速转轮,
@@ -6625,7 +6617,7 @@ version_group_id,language_id,move_id,name,description
 27,9,864,盐腌,会让对手陷入盐腌状态。
 27,9,865,三连钻,
 27,9,866,晶光转转,会解除自己的束缚、寄生种子状态，\n以及我方场地的撒菱、毒菱、\n黏黏网、隐形岩状态。\n会让对手陷入中毒状态。
-27,9,867,描绘,
+27,9,867,描绘,会让自己和同伴的特性\n变为和对手相同的特性。
 27,9,868,甩肉,
 27,9,869,仆刀,必定会命中对手。
 27,9,870,千变万花,必定会命中对手。\n必定会击中要害。
@@ -6676,7 +6668,7 @@ version_group_id,language_id,move_id,name,description
 27,9,915,豁出去,若上一回合自己无法行动、\n招式落空或失败，\n则威力会变为2倍。
 27,9,916,闪电强袭,落空或失败时，会受到自己\n最大HP的1/2的伤害。\n对变小状态的对手的\n威力会变为2倍，且必定会命中。
 27,9,917,精神噪音,在2回合内，\n会让对手陷入回复封锁状态。
-27,9,918,快手还击,若对手没有使用可抢先攻击的招式，\n则会失败。会让对手畏缩。
+27,9,918,快手还击,会让对手畏缩。\n此招式必须在对手已经选择了可抢先攻击的招式，\n且对手在使用此招式的回合内还没有\n进行攻击时使出，否则会失败。
 27,9,919,邪毒锁链,
 27,9,920,归无之光,
 27,10,1,拍擊,
@@ -6825,7 +6817,6 @@ version_group_id,language_id,move_id,name,description
 27,10,144,變身,變身為和對手相同的寶可夢。\nHP以外的能力也會變為一樣。
 27,10,145,泡沫,
 27,10,146,迷昏拳,
-27,10,147,蘑菇孢子,會讓對手變為睡眠狀態。\n對草屬性的寶可夢無效。
 27,10,148,閃光,
 27,10,149,精神波,
 27,10,150,躍起,
@@ -6835,10 +6826,10 @@ version_group_id,language_id,move_id,name,description
 27,10,154,亂抓,
 27,10,155,骨頭回力鏢,
 27,10,156,睡覺,會完全回復自己的HP和異常狀態。\n在2回合內，會變為睡眠狀態。\nHP全滿時招式會失敗。
-27,10,157,岩崩,有30%的機率會讓對手畏縮。
+27,10,157,岩崩,有20%的機率會讓對手畏縮。
 27,10,158,必殺門牙,
 27,10,159,稜角化,
-27,10,160,紋理,
+27,10,160,紋理,會讓自己的屬性變為和\n已學會的招式中最上方的招式相同的屬性。
 27,10,161,三重攻擊,有20%的機率會讓對手變為\n麻痺、灼傷、冰凍之中的一種狀態。
 27,10,162,憤怒門牙,會給予對手剩餘HP的1/2的傷害。\n對手HP為1時，會給予1傷害。
 27,10,163,劈開,攻擊的易中要害+1。
@@ -6854,7 +6845,7 @@ version_group_id,language_id,move_id,name,description
 27,10,173,打鼾,自己是睡眠狀態時才能使用。\n有30%的機率會讓對手畏縮。
 27,10,174,詛咒,會讓自己的速度降低1階，\n攻擊、防禦提高1階。
 27,10,175,抓狂,自己的剩餘HP越少，威力越大。\n威力會是20～200。
-27,10,176,紋理２,
+27,10,176,紋理２,會讓自己的屬性變為\n對於對手最近一次使出的招式\n效果不好或沒有效果的屬性。
 27,10,177,氣旋攻擊,
 27,10,178,棉孢子,會讓對手的速度降低2階。\n對草屬性的寶可夢無效。
 27,10,179,起死回生,自己的剩餘HP越少，威力越大。\n威力會是20～200。
@@ -6973,8 +6964,8 @@ version_group_id,language_id,move_id,name,description
 27,10,292,猛推,
 27,10,293,保護色,
 27,10,294,螢火,
-27,10,295,潔淨光芒,
-27,10,296,薄霧球,
+27,10,295,潔淨光芒,有50%的機率會讓對手的特防降低1階。
+27,10,296,薄霧球,有50%的機率會讓對手的特攻降低1階。
 27,10,297,羽毛舞,會讓對手的攻擊降低2階。
 27,10,298,搖晃舞,會讓場上自己以外的\n所有寶可夢變為混亂狀態。
 27,10,299,火焰踢,有10%的機率會讓對手變為灼傷狀態。\n攻擊的易中要害+1。
@@ -7140,8 +7131,8 @@ version_group_id,language_id,move_id,name,description
 27,10,459,時光咆哮,
 27,10,460,亞空裂斬,
 27,10,461,新月舞,
-27,10,462,捏碎,
-27,10,463,熔岩風暴,
+27,10,462,捏碎,對手的剩餘HP越多，威力越大。\n威力會是1～120。
+27,10,463,熔岩風暴,會讓對手變為束縛狀態。
 27,10,464,暗黑洞,
 27,10,465,種子閃光,
 27,10,466,奇異之風,
@@ -7412,8 +7403,8 @@ version_group_id,language_id,move_id,name,description
 27,10,816,叢林治療,
 27,10,817,暗冥強擊,
 27,10,818,水流連打,
-27,10,819,雷電囚籠,
-27,10,820,巨龍威能,
+27,10,819,雷電囚籠,會讓對手變為束縛狀態。
+27,10,820,巨龍威能,自己的剩餘HP越少，威力越小。\n威力會是1～150。
 27,10,821,冰冷視線,
 27,10,822,怒火中燒,
 27,10,823,雷鳴蹴擊,
@@ -7449,7 +7440,7 @@ version_group_id,language_id,move_id,name,description
 27,10,853,下壓踢,有30%的機率會讓對手變為混亂狀態。\n未能擊中或失敗時會受到自己\n最大HP的1/2的傷害。
 27,10,854,掃墓,每當有1隻同行隊伍中的寶可夢瀕死時，\n威力會提高50。
 27,10,855,琉光衝激,會讓對手的特防降低2階。
-27,10,856,上菜,
+27,10,856,上菜,會讓自己的攻擊、防禦、速度之中的\n一種能力提高1階。提高的能力\n會依吞下的米立龍的形態而改變。
 27,10,857,噴射拳,
 27,10,858,辣椒精華,會讓對手的防禦降低2階，\n攻擊提高2階。
 27,10,859,疾速轉輪,
@@ -7460,7 +7451,7 @@ version_group_id,language_id,move_id,name,description
 27,10,864,鹽醃,會讓對手變為鹽醃狀態。
 27,10,865,三連鑽,
 27,10,866,晶光轉轉,會解除自己的束縛、寄生種子狀態，\n以及我方場上的撒菱、毒菱、\n黏黏網、隱形岩狀態。\n會讓對手變為中毒狀態。
-27,10,867,描繪,
+27,10,867,描繪,會讓自己和同伴的特性\n變為和對手相同的特性。
 27,10,868,甩肉,
 27,10,869,仆斬,必定會命中對手。
 27,10,870,千變萬花,必定會命中對手。\n必定會擊中要害。
@@ -7511,7 +7502,7 @@ version_group_id,language_id,move_id,name,description
 27,10,915,豁出去,上一回合自己無法行動、\n招式未能擊中或招式失敗時，\n威力會變為2倍。
 27,10,916,閃電強襲,未能擊中或失敗時會受到自己\n最大HP的1/2的傷害。\n對變小狀態的對手，\n威力會變為2倍且必定會命中。
 27,10,917,精神噪音,在2回合內，\n會讓對手變為回復封鎖狀態。
-27,10,918,快手還擊,對手沒有使出能夠搶先攻擊的招式時會失敗。\n會讓對手畏縮。
+27,10,918,快手還擊,會讓對手畏縮。\n必須是對手已選擇了可先制的攻擊，\n且在使用了此招式的回合內\n還沒進行攻擊時，否則此招式會失敗。
 27,10,919,邪毒鎖鏈,
 27,10,920,歸無之光,
 27,11,1,Destructor,
@@ -7660,7 +7651,6 @@ version_group_id,language_id,move_id,name,description
 27,11,144,Transformación,Transforma al usuario en el mismo Pokémon que el objetivo.\nCopia todos los valores de las características del objetivo a\nexcepción de los PS.
 27,11,145,Burbuja,
 27,11,146,Puño Mareador,
-27,11,147,Esporas,Duerme al objetivo. No afecta a los Pokémon de tipo Planta.
 27,11,148,Destello,
 27,11,149,Psicoonda,
 27,11,150,Salpicadura,
@@ -7670,10 +7660,10 @@ version_group_id,language_id,move_id,name,description
 27,11,154,Garras Furiosas,
 27,11,155,Huesomerang,
 27,11,156,Descanso,"Restaura todos los PS y elimina todos los problemas de\nestado del usuario, pero lo duerme durante dos turnos.\nFalla si el usuario tiene los PS al máximo."
-27,11,157,Avalancha,Tiene una probabilidad del 30 % de atemorizar al objetivo.
+27,11,157,Avalancha,Tiene una probabilidad del 20 % de atemorizar al objetivo.
 27,11,158,Hipercolmillo,
 27,11,159,Afilar,
-27,11,160,Conversión,
+27,11,160,Conversión,Cambia el tipo del usuario al tipo del primer movimiento\nen su lista.
 27,11,161,Triataque,"Tiene una probabilidad del 20 % de paralizar, quemar\no congelar al objetivo."
 27,11,162,Supercolmillo,"El objetivo pierde un 50 % de sus PS restantes.\nSi solo le queda 1 PS, pierde 1 PS."
 27,11,163,Cuchillada,Aumenta un nivel la probabilidad de lanzar golpes críticos\ndel usuario durante este ataque.
@@ -7688,11 +7678,11 @@ version_group_id,language_id,move_id,name,description
 27,11,172,Rueda Ígnea,
 27,11,173,Ronquido,Solo se puede usar si el usuario está dormido. Tiene una\nprobabilidad del 30 % de atemorizar al objetivo.
 27,11,174,Maldición,Reduce un nivel la Velocidad del usuario y aumenta un nivel\nsu Ataque y su Defensa.
-27,11,175,Azote,"Tiene mayor potencia entre menos PS tenga el usuario,\ncon un rango entre 20 y 200."
-27,11,176,Conversión 2,
+27,11,175,Azote,"Tiene mayor potencia entre menos PS le queden al usuario,\ncon un rango entre 20 y 200."
+27,11,176,Conversión 2,Cambia el tipo del usuario para que el tipo del último\nmovimiento usado por el objetivo resulte poco eficaz\no no tenga efecto.
 27,11,177,Aerochorro,
 27,11,178,Esporagodón,Reduce dos niveles la Velocidad del objetivo. No afecta a\nlos Pokémon de tipo Planta.
-27,11,179,Inversión,"Tiene mayor potencia entre menos PS tenga el usuario,\ncon un rango entre 20 y 200."
+27,11,179,Inversión,"Tiene mayor potencia entre menos PS le queden al usuario,\ncon un rango entre 20 y 200."
 27,11,180,Rencor,Reduce 4 PP del último movimiento que usó el objetivo.
 27,11,181,Polvo de Nieve,
 27,11,182,Protección,"Protege al usuario de los movimientos de los demás\nPokémon durante ese turno. Si se usa de forma consecutiva,\nsu probabilidad de éxito se reduce a 33.3 % con respecto a la\nprobabilidad anterior."
@@ -7797,7 +7787,7 @@ version_group_id,language_id,move_id,name,description
 27,11,281,Bostezo,Provoca somnolencia en el objetivo. Nunca falla.
 27,11,282,Desarme,Aumenta un 50 % su potencia si el objetivo lleva un objeto.\nHace que el objetivo pierda el objeto que lleva.
 27,11,283,Esfuerzo,Causa una cantidad de daño equivalente a la diferencia entre\nlos PS restantes del objetivo y los del usuario. Falla si el \nobjetivo tiene los mismos PS que el usuario o menos.
-27,11,284,Estallido,"Tiene menor potencia entre menos PS tenga el usuario,\ncon un rango entre 1 y 150."
+27,11,284,Estallido,"Tiene menor potencia entre menos PS le queden al usuario,\ncon un rango entre 1 y 150."
 27,11,285,Intercambio,Intercambia las habilidades del usuario y el objetivo.
 27,11,286,Sellar,Provoca el estado Sellar en el usuario.
 27,11,287,Alivio,
@@ -7808,8 +7798,8 @@ version_group_id,language_id,move_id,name,description
 27,11,292,Empujón,
 27,11,293,Camuflaje,
 27,11,294,Luminicola,
-27,11,295,Resplandor,
-27,11,296,Bola Neblina,
+27,11,295,Resplandor,Tiene una probabilidad del 50 % de reducir un nivel\nla Defensa Especial del objetivo.
+27,11,296,Bola Neblina,Tiene una probabilidad del 50 % de reducir un nivel\nel Ataque Especial del objetivo.
 27,11,297,Danza de Plumas,Reduce dos niveles el Ataque del objetivo.
 27,11,298,Danza del Caos,Confunde a todos los Pokémon en combate menos al usuario.
 27,11,299,Patada Ígnea,Tiene una probabilidad del 10 % de quemar al objetivo.\nAumenta un nivel la probabilidad de lanzar golpes críticos\ndel usuario durante este ataque.
@@ -7836,7 +7826,7 @@ version_group_id,language_id,move_id,name,description
 27,11,320,Silbato de Hoja,
 27,11,321,Cosquillas,Reduce un nivel el Ataque y la Defensa del objetivo.
 27,11,322,Masa Cósmica,Aumenta un nivel la Defensa y la Defensa Especial del usuario.
-27,11,323,Columna de Agua,"Tiene menor potencia entre menos PS tenga el usuario,\ncon un rango entre 1 y 150."
+27,11,323,Columna de Agua,"Tiene menor potencia entre menos PS le queden al usuario,\ncon un rango entre 1 y 150."
 27,11,324,Rayo Señal,
 27,11,325,Puño Sombra,Nunca falla.
 27,11,326,Extrasensorial,Tiene una probabilidad del 10 % de atemorizar al objetivo.
@@ -7975,8 +7965,8 @@ version_group_id,language_id,move_id,name,description
 27,11,459,Rugido Temporal,
 27,11,460,Corte Espacial,
 27,11,461,Danza de la Luna,
-27,11,462,Garra Aplastante,
-27,11,463,Lluvia Ígnea,
+27,11,462,Garra Aplastante,"Tiene mayor potencia entre más PS le queden al objetivo,\ncon un rango entre 1 y 120."
+27,11,463,Lluvia Ígnea,Provoca el estado Apresado en el objetivo.
 27,11,464,Abismo Negro,
 27,11,465,Fulgor Semilla,
 27,11,466,Viento Ominoso,
@@ -8247,8 +8237,8 @@ version_group_id,language_id,move_id,name,description
 27,11,816,Selva Sanadora,
 27,11,817,Golpe Oscuro,
 27,11,818,Golpe Torrencial,
-27,11,819,Electrojaula,
-27,11,820,Dracoenergía,
+27,11,819,Electrojaula,Provoca el estado Apresado en el objetivo.
+27,11,820,Dracoenergía,"Tiene menor potencia entre menos PS le queden al usuario,\ncon un rango entre 1 y 150."
 27,11,821,Mirada Glacial,
 27,11,822,Furia Candente,
 27,11,823,Patada Relámpago,
@@ -8284,18 +8274,18 @@ version_group_id,language_id,move_id,name,description
 27,11,853,Patada Hacha,Tiene una probabilidad del 30 % de confundir al objetivo.\nEl usuario recibe daño equivalente al 50 % de sus PS máximos\nsi falla.
 27,11,854,Homenaje Póstumo,Aumenta en 50 su potencia cada vez que se debilita\nun Pokémon del equipo del usuario.
 27,11,855,Fotocolisión,Reduce dos niveles la Defensa Especial del objetivo.
-27,11,856,Emplatar,
+27,11,856,Emplatar,"Aumenta un nivel el Ataque, la Defensa o la Velocidad del\nusuario. La característica que aumenta viene determinada por\nla forma del Tatsugiri que el usuario lleve en la boca."
 27,11,857,Puño Jet,
 27,11,858,Extracto Picante,Reduce dos niveles la Defensa y aumenta dos niveles el Ataque\ndel objetivo.
 27,11,859,Quemarrueda,
 27,11,860,Proliferación,Ataca de una a diez veces seguidas. Se detiene si falla.
 27,11,861,Pirueta Helada,Elimina el campo activo en el terreno de combate.
-27,11,862,Asalto Espadón,El usuario adquiere el estado Vulnerable hasta que vuelve a\nactuar.
+27,11,862,Asalto Espadón,El usuario adquiere el estado Vulnerable hasta que vuelve\na actuar.\n
 27,11,863,Plegaria Vital,Revive a un Pokémon del equipo del usuario que se haya\ndebilitado y le restaura el 50 % de sus PS máximos.
 27,11,864,Salación,Provoca el estado Salación en el objetivo.
 27,11,865,Triple Inmersión,
 27,11,866,Giro Mortífero,"Elimina los estados Apresado y Drenadoras del usuario, así\ncomo los estados Púas, Púas tóxicas, Red Pegajosa y Trampa\nde Rocas en el lado del usuario. Envenena al objetivo."
-27,11,867,Plagio,
+27,11,867,Plagio,Sustituye las habilidades del usuario y sus aliados por\nla del objetivo.
 27,11,868,Fileteo,
 27,11,869,Genufendiente,Nunca falla.
 27,11,870,Truco Floral,Nunca falla y siempre lanza un golpe crítico.
@@ -8340,12 +8330,12 @@ version_group_id,language_id,move_id,name,description
 27,11,909,Relámpago Súbito,
 27,11,910,Corte Potente,
 27,11,911,Corte Taquión,
-27,11,912,Prensa Metálica,"Tiene mayor potencia entre más PS tenga el objetivo,\ncon un rango entre 1 y 100."
+27,11,912,Prensa Metálica,"Tiene mayor potencia entre menos PS le queden al objetivo,\ncon un rango entre 1 y 100."
 27,11,913,Bramido Dragón,"Provoca el estado Más Críticos +1 en los aliados. Si son\nde tipo Dragón, les provoca el estado Más Críticos +2."
 27,11,914,Canto Encantador,Confunde al objetivo si sus características aumentaron en\nese turno.
 27,11,915,Furia Ardiente,Su potencia se duplica si el usuario no pudo actuar o falló\nsu movimiento en el turno anterior.
 27,11,916,Golpe Voltaico,El usuario recibe daño equivalente al 50 % de sus PS máximos\nsi falla. Su potencia se duplica y nunca falla contra objetivos con\nel estado Reducido.
 27,11,917,Psicorruido,Provoca el estado Curación anulada en el objetivo durante\ndos turnos.
-27,11,918,Palma Rauda,Atemoriza al objetivo. Falla si el objetivo no va a usar\nun ataque de prioridad alta.
+27,11,918,Palma Rauda,Atemoriza al objetivo. Falla si el objetivo no seleccionó\nun ataque de prioridad alta o si ya atacó en ese turno.
 27,11,919,Cadena Virulenta,
 27,11,920,Luz Devastadora,
