@@ -61,7 +61,17 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
             LIMIT 1"
         );
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-        return array_filter($result, fn($e) => $e !== null);
+
+        $eggGroupIds = [];
+
+        if ($result['egg_group1_id']) {
+            $eggGroupIds[] = $result['egg_group1_id'];
+        }
+        if ($result['egg_group2_id']) {
+            $eggGroupIds[] = $result['egg_group2_id'];
+        }
+
+        return $eggGroupIds;
     }
 
     /**
