@@ -3,19 +3,20 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\TextLinks;
 
-final readonly class TextLinkPokemon
+final class TextLinkPokemon
 {
     public function __construct(
-        private string $vgIdentifier,
-        private string $pokemonIdentifier,
-        private string $pokemonName,
+        private(set) readonly string $vgIdentifier,
+        private(set) readonly string $pokemonIdentifier,
+        private(set) readonly string $pokemonName,
     ) {}
 
-    public function getLinkHtml(): string
-    {
-        $vgIdentifier = $this->vgIdentifier;
-        $pokemonIdentifier = $this->pokemonIdentifier;
-        $pokemonName = $this->pokemonName;
-        return "<a class=\"dex-link\" href=\"/dex/$vgIdentifier/pokemon/$pokemonIdentifier\">$pokemonName</a>";
+    public string $linkHtml {
+        get {
+            $vgIdentifier = $this->vgIdentifier;
+            $pokemonIdentifier = $this->pokemonIdentifier;
+            $pokemonName = $this->pokemonName;
+            return "<a class=\"dex-link\" href=\"/dex/$vgIdentifier/pokemon/$pokemonIdentifier\">$pokemonName</a>";
+        }
     }
 }

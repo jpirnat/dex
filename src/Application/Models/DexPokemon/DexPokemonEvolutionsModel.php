@@ -120,7 +120,7 @@ final class DexPokemonEvolutionsModel
             return [];
         }
 
-        $item = $textLinkItem->getLinkHtml();
+        $item = $textLinkItem->linkHtml;
         return [
             new EvolutionTableMethod(
                 "Either parent must hold $item",

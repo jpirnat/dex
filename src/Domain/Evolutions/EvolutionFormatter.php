@@ -42,53 +42,53 @@ final readonly class EvolutionFormatter
         $level = $evolution->level;
 
         $friendship = 0;
-        if ($evoMethodId->needsFriendship()) {
+        if ($evoMethodId->needsFriendship) {
             $versionGroup = $this->versionGroupRepository->getById($evolution->versionGroupId);
             $friendship = $this->getFriendship($versionGroup->generationId);
         }
 
         $item = '';
-        if ($evoMethodId->needsItem()) {
+        if ($evoMethodId->needsItem) {
             $textLinkItem = $this->textLinkRepository->getForItem(
                 $evolution->versionGroupId,
                 $languageId,
                 $evolution->itemId,
             );
-            $item = $textLinkItem->getLinkHtml();
+            $item = $textLinkItem->linkHtml;
         }
 
         $move = '';
-        if ($evoMethodId->needsMove()) {
+        if ($evoMethodId->needsMove) {
             $textLinkMove = $this->textLinkRepository->getForMove(
                 $evolution->versionGroupId,
                 $languageId,
                 $evolution->moveId,
             );
-            $move = $textLinkMove->getLinkHtml();
+            $move = $textLinkMove->linkHtml;
         }
 
         $pokemon = '';
-        if ($evoMethodId->needsPokemon()) {
+        if ($evoMethodId->needsPokemon) {
             $textLinkPokemon = $this->textLinkRepository->getForPokemon(
                 $evolution->versionGroupId,
                 $languageId,
                 $evolution->pokemonId,
             );
-            $pokemon = $textLinkPokemon->getLinkHtml();
+            $pokemon = $textLinkPokemon->linkHtml;
         }
 
         $type = '';
-        if ($evoMethodId->needsType()) {
+        if ($evoMethodId->needsType) {
             $textLinkType = $this->textLinkRepository->getForType(
                 $evolution->versionGroupId,
                 $languageId,
                 $evolution->typeId,
             );
-            $type = $textLinkType->getLinkHtml();
+            $type = $textLinkType->linkHtml;
         }
 
         $version = '';
-        if ($evoMethodId->needsVersion()) {
+        if ($evoMethodId->needsVersion) {
             $version = $this->versionNameRepository->getByLanguageAndVersion(
                 $languageId,
                 $evolution->versionId,
@@ -260,7 +260,7 @@ final readonly class EvolutionFormatter
             $languageId,
             new PokemonId($inExchangeFor),
         );
-        $pokemon = $textLinkPokemon->getLinkHtml();
+        $pokemon = $textLinkPokemon->linkHtml;
 
         return new EvolutionTableMethod(
             "Trade, in exchange for $pokemon",
@@ -314,9 +314,9 @@ final readonly class EvolutionFormatter
             new ItemId(ItemId::POKE_BALL),
         );
 
-        $nincada = $nincada->getLinkHtml();
-        $ninjask = $ninjask->getLinkHtml();
-        $pokeBall = $pokeBall->getLinkHtml();
+        $nincada = $nincada->linkHtml;
+        $ninjask = $ninjask->linkHtml;
+        $pokeBall = $pokeBall->linkHtml;
 
         return new EvolutionTableMethod(
             "Evolve $nincada into $ninjask, with an empty party slot and a $pokeBall in your bag",
@@ -513,8 +513,8 @@ final readonly class EvolutionFormatter
             new ItemId(ItemId::LEADERS_CREST),
         );
 
-        $bisharp = $bisharp->getLinkHtml();
-        $leadersCrest = $leadersCrest->getLinkHtml();
+        $bisharp = $bisharp->linkHtml;
+        $leadersCrest = $leadersCrest->linkHtml;
 
         return new EvolutionTableMethod(
             "Level up, after defeating $number $bisharp that hold a $leadersCrest",
@@ -555,7 +555,7 @@ final readonly class EvolutionFormatter
             $languageId,
             new MoveId(MoveId::PSYSHIELD_BASH),
         );
-        $psyshieldBash = $psyshieldBash->getLinkHtml();
+        $psyshieldBash = $psyshieldBash->linkHtml;
 
         return new EvolutionTableMethod(
             "Use $psyshieldBash in the agile style 20 times",
@@ -574,7 +574,7 @@ final readonly class EvolutionFormatter
             $languageId,
             new MoveId(MoveId::BARB_BARRAGE),
         );
-        $barbBarrage = $barbBarrage->getLinkHtml();
+        $barbBarrage = $barbBarrage->linkHtml;
 
         return new EvolutionTableMethod(
             "Use $barbBarrage in the strong style 20 times",

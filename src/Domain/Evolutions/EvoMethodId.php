@@ -73,18 +73,16 @@ final class EvoMethodId extends EntityId
     public const int USE_ITEM_DAY = 201;
     public const int USE_ITEM_NIGHT = 202;
 
-    public function needsFriendship(): bool
-    {
-        return in_array($this->value, [
+    public bool $needsFriendship {
+        get => in_array($this->value, [
             self::LEVEL_UP_FRIENDSHIP,
             self::LEVEL_UP_FRIENDSHIP_MORNING,
             self::LEVEL_UP_FRIENDSHIP_NIGHT,
-        ]);
+        ], true);
     }
 
-    public function needsItem(): bool
-    {
-        return in_array($this->value, [
+    public bool $needsItem {
+        get => in_array($this->value, [
             self::TRADE_HELD_ITEM,
             self::USE_ITEM,
             self::USE_ITEM_MALE,
@@ -95,38 +93,34 @@ final class EvoMethodId extends EntityId
             self::USE_ITEM_FULL_MOON,
             self::USE_ITEM_DAY,
             self::USE_ITEM_NIGHT,
-        ]);
+        ], true);
     }
 
-    public function needsMove(): bool
-    {
-        return in_array($this->value, [
+    public bool $needsMove {
+        get => in_array($this->value, [
             self::LEVEL_UP_KNOW_MOVE,
             self::LEVEL_UP_USE_MOVE_SPECIAL,
             self::LEVEL_UP_KNOW_MOVE_EC_ELSE,
             self::LEVEL_UP_KNOW_MOVE_EC_25,
-        ]);
+        ], true);
     }
 
-    public function needsPokemon(): bool
-    {
-        return $this->value === self::LEVEL_UP_WITH_TEAMMATE;
+    public bool $needsPokemon {
+        get => $this->value === self::LEVEL_UP_WITH_TEAMMATE;
     }
 
-    public function needsType(): bool
-    {
-        return in_array($this->value, [
+    public bool $needsType {
+        get => in_array($this->value, [
             self::LEVEL_UP_AFFECTION_50_MOVE_TYPE,
             self::LEVEL_UP_MOVE_TYPE,
-        ]);
+        ], true);
     }
 
-    public function needsVersion(): bool
-    {
-        return in_array($this->value, [
+    public bool $needsVersion {
+        get => in_array($this->value, [
             self::LEVEL_UP_VERSION,
             self::LEVEL_UP_VERSION_DAY,
             self::LEVEL_UP_VERSION_NIGHT,
-        ]);
+        ], true);
     }
 }
