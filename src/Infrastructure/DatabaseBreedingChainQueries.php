@@ -281,7 +281,18 @@ final readonly class DatabaseBreedingChainQueries implements BreedingChainQuerie
             )
                 AND `move_id` = $moveId
                 AND `pm`.`move_method_id` = $egg
-                AND `pm`.`pokemon_id` IN ($inOtherEggGroup)
+                AND (
+                     `pm`.`pokemon_id` IN ($inOtherEggGroup)
+                     OR /* Either the Pokémon itself or one of its evolutions. */
+                     EXISTS (
+                         SELECT
+                             1
+                         FROM `evolutions`
+                         WHERE `version_group_id` = $versionGroupId
+                            AND `evo_from_id` = `pm`.`pokemon_id`
+                            AND `evo_into_id` IN ($inOtherEggGroup)
+                     )
+                )
             ORDER BY
                 `generation_id` DESC,
                 `vg`.`breeding_priority`"
