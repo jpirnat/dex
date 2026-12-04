@@ -203,12 +203,8 @@ final readonly class EvolutionFormatter
             EvoMethodId::SPIN => $this->spin($evolution),
             EvoMethodId::LEVEL_UP_NATURE_AMPED,
             EvoMethodId::LEVEL_UP_NATURE_LOW_KEY => $this->levelUpNatures($evolution, $languageId),
-            EvoMethodId::TOWER_OF_DARKNESS => new EvolutionTableMethod(
-                'Read the Scroll of Darkness in the Tower of Darkness',
-            ),
-            EvoMethodId::TOWER_OF_WATERS => new EvolutionTableMethod(
-                'Read the Scroll of Waters in the Tower of Waters',
-            ),
+            EvoMethodId::TOWER_OF_DARKNESS => $this->towerOfDarkness($languageId),
+            EvoMethodId::TOWER_OF_WATERS => $this->towerOfWaters($languageId),
             EvoMethodId::LEVEL_UP_WALK_STEPS_WITH => new EvolutionTableMethod(
                 "Level up, while outside of its Poké Ball after walking $otherParameter steps using the Let's Go! feature",
             ),
@@ -452,6 +448,48 @@ final readonly class EvolutionFormatter
 
         return new EvolutionTableMethod(
             "Level up, starting at level $level, if its Nature is $natures",
+        );
+    }
+
+    /**
+     * For Kubfu into Urshifu (Single-Strike Style).
+     */
+    private function towerOfDarkness(
+        LanguageId $languageId,
+    ): EvolutionTableMethod {
+        // This evolution method is used in Sword/Shield, where the Scroll of Darkness
+        // isn't an actual item. Use its item name from Scarlet/Violet.
+
+        $scrollOfDarkness = $this->textLinkRepository->getForItem(
+            new VersionGroupId(VersionGroupId::SCARLET_VIOLET),
+            $languageId,
+            new ItemId(ItemId::SCROLL_OF_DARKNESS),
+        );
+        $scrollOfDarkness = $scrollOfDarkness->itemName;
+
+        return new EvolutionTableMethod(
+            "Read the $scrollOfDarkness in the Tower of Darkness",
+        );
+    }
+
+    /**
+     * For Kubfu into Urshifu (Rapid-Strike Style).
+     */
+    private function towerOfWaters(
+        LanguageId $languageId,
+    ): EvolutionTableMethod {
+        // This evolution method is used in Sword/Shield, where the Scroll of Waters
+        // isn't an actual item. Use its item name from Scarlet/Violet.
+
+        $scrollOfWaters = $this->textLinkRepository->getForItem(
+            new VersionGroupId(VersionGroupId::SCARLET_VIOLET),
+            $languageId,
+            new ItemId(ItemId::SCROLL_OF_WATERS),
+        );
+        $scrollOfWaters = $scrollOfWaters->itemName;
+
+        return new EvolutionTableMethod(
+            "Read the $scrollOfWaters in the Tower of Waters",
         );
     }
 

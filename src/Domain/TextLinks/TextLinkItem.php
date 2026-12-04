@@ -8,7 +8,7 @@ final readonly class TextLinkItem
     public function __construct(
         private string $vgIdentifier,
         private string $itemIdentifier,
-        private string $itemName,
+        private(set) string $itemName,
     ) {}
 
     public function getLinkHtml(): string
