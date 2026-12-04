@@ -6,9 +6,9 @@ to make it easy to browse and analyze metagame trends over time.
 ## Getting Started
 
 Porydex requires the following to run:
-* PHP 8.4+
+* PHP 8.6+
     * extension `intl`
-* MySQL 5.6+
+* MySQL 8.0+
 
 ### Installation
 
