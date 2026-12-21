@@ -93,7 +93,7 @@
                 </div>
                 <div class="advanced-search__flags">
                     <label class="advanced-search__flag" v-for="f in flags" :key="f.identifier">
-                        <select v-model="filterFlags[f.identifier]">
+                        <select :name="'filterFlags[' + f.identifier + ']'" v-model="filterFlags[f.identifier]">
                             <option :value="null"></option>
                             <option :value="'yes'">Yes</option>
                             <option :value="'no'">No</option>
@@ -108,8 +108,8 @@
             <div class="advanced-search__can-learn-content">
                 <label class="advanced-search__can-learn-line">
                     <span class="advanced-search__can-learn-text">Can be learned by this Pokémon:</span>
-                    <input type="text" v-model.trim="pokemonName" list="pokemon-names"
-                        @input="onChangePokemonName"
+                    <input type="text" name="pokemonName" list="pokemon-names"
+                        v-model.trim="pokemonName" @input="onChangePokemonName"
                     >
                     <datalist id="pokemon-names">
                         <option v-for="p in pokemons" :key="p.identifier" :value="p.name"></option>

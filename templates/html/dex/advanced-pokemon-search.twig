@@ -40,7 +40,7 @@
                     <div class="advanced-search__checkboxes-header">
                         <label class="advanced-search__checkboxes-title">
                             <strong>Types:</strong>
-                            <select v-model="typesOperator">
+                            <select name="typesOperator" v-model="typesOperator">
                                 <option value="both" :disabled="selectedTypes.length > 2">Both of these</option>
                                 <option value="any">Any of these</option>
                                 <option value="none">None of these</option>
@@ -57,9 +57,9 @@
 
                 <div>
                     <div class="advanced-search__checkboxes-header">
-                        <label class="advanced-search__checkboxes-title">
+                        <div class="advanced-search__checkboxes-title">
                             <strong>Resistances/Immunities:</strong>
-                        </label>
+                        </div>
                         <label class="advanced-search__checkbox-line" v-tooltip="'Include Pokémon whose Abilities affect type matchups (e.g. Levitate, Water Absorb, etc.)'" v-if="versionGroup.hasAbilities">
                             <input type="checkbox" v-model="includeAbilityMatchups">
                             <span class="dex--tooltip">Include Abilities</span>
@@ -82,8 +82,8 @@
             <div class="advanced-search__section-content" v-if="showAbilityFilters">
                 <label class="advanced-search__ability">
                     <span class="advanced-search__ability-text">Can have this Ability:</span>
-                    <input type="text" v-model.trim="abilityName" list="ability-names"
-                        @input="onChangeAbilityName"
+                    <input type="text" name="abilityName" list="ability-names"
+                        v-model.trim="abilityName" @input="onChangeAbilityName"
                     >
                     <datalist id="ability-names">
                         <option v-for="a in abilities" :key="a.identifier" :value="a.name"></option>
@@ -149,8 +149,8 @@
                     <label class="advanced-search__move" v-for="i in maxMovesetLength">
                         <span class="advanced-search__move-text">Move {{ i }}:</span>
     
-                        <input type="text" v-model.trim="moveNames[i - 1]" list="move-names"
-                            @input="onChangeMoveName(i - 1)"
+                        <input type="text" :name="'moveNames[' + (i - 1) + ']'" list="move-names"
+                            v-model.trim="moveNames[i - 1]" @input="onChangeMoveName(i - 1)"
                         >
     
                         <datalist id="move-names">
