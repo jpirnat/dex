@@ -1,8 +1,8 @@
 const { createApp } = Vue;
 
-import DexBreadcrumbs from '../dex-breadcrumbs.js';
-import DexTypeLink from '../dex-type-link.js';
-import DexMoveMethodPokemons from '../dex-move-method-pokemons.js';
+import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
+import DexTypeLink from '../components/dex-type-link.js';
+import DexMoveMethodPokemons from '../components/dex-move-method-pokemons.js';
 
 const { vTooltip } = FloatingVue;
 FloatingVue.options.themes.tooltip.delay.show = 0;

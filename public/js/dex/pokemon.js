@@ -1,8 +1,8 @@
 const { createApp } = Vue;
 
-import DexBreadcrumbs from '../dex-breadcrumbs.js';
-import DexTypeLink from '../dex-type-link.js';
-import DexPokemonMoves from '../dex-pokemon-moves.js';
+import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
+import DexTypeLink from '../components/dex-type-link.js';
+import DexPokemonMoves from '../components/dex-pokemon-moves.js';
 
 const app = createApp({
     components: {

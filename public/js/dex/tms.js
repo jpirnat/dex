@@ -1,7 +1,7 @@
 const { createApp } = Vue;
 
-import DexBreadcrumbs from '../dex-breadcrumbs.js';
-import DexTypeLink from '../dex-type-link.js';
+import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
+import DexTypeLink from '../components/dex-type-link.js';
 
 const { vTooltip } = FloatingVue;
 FloatingVue.options.themes.tooltip.delay.show = 0;

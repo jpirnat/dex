@@ -1,7 +1,7 @@
 const { createApp } = Vue;
 
-import DexBreadcrumbs from '../dex-breadcrumbs.js';
-import DexPagination from '../dex-pagination.js';
+import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
+import DexPagination from '../components/dex-pagination.js';
 
 const app = createApp({
     components: {

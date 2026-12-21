@@ -1,7 +1,7 @@
 const { createApp } = Vue;
 
-import DexBreadcrumbs from '../dex-breadcrumbs.js';
-import DexMovesTable from '../dex-moves-table.js';
+import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
+import DexMovesTable from '../components/dex-moves-table.js';
 
 const app = createApp({
     components: {

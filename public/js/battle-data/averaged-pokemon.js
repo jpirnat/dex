@@ -1,10 +1,10 @@
 const { createApp } = Vue;
 
-import DexBreadcrumbs from '../dex-breadcrumbs.js';
-import DexTypeLink from '../dex-type-link.js';
-import AveragedPokemonAbilities from '../averaged-pokemon-abilities.js';
-import AveragedPokemonItems from '../averaged-pokemon-items.js';
-import AveragedPokemonMoves from '../averaged-pokemon-moves.js';
+import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
+import DexTypeLink from '../components/dex-type-link.js';
+import AveragedPokemonAbilities from '../components/averaged-pokemon-abilities.js';
+import AveragedPokemonItems from '../components/averaged-pokemon-items.js';
+import AveragedPokemonMoves from '../components/averaged-pokemon-moves.js';
 
 const app = createApp({
     components: {

@@ -1,8 +1,8 @@
 const { createApp } = Vue;
 
-import DexBreadcrumbs from '../dex-breadcrumbs.js';
-import DexPagination from '../dex-pagination.js';
-import DexChartDrawer from '../dex-chart-drawer.js';
+import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
+import DexPagination from '../components/dex-pagination.js';
+import DexChartDrawer from '../components/dex-chart-drawer.js';
 
 const app = createApp({
     components: {

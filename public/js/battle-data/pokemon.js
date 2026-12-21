@@ -1,15 +1,15 @@
 const { createApp } = Vue;
 
-import DexBreadcrumbs from '../dex-breadcrumbs.js';
-import DexTypeLink from '../dex-type-link.js';
-import StatsPokemonAbilities from '../stats-pokemon-abilities.js';
-import StatsPokemonItems from '../stats-pokemon-items.js';
-import StatsPokemonSpreads from '../stats-pokemon-spreads.js';
-import StatsPokemonMoves from '../stats-pokemon-moves.js';
-import StatsPokemonTeraTypes from '../stats-pokemon-tera-types.js';
-import StatsPokemonTeammates from '../stats-pokemon-teammates.js';
-import StatsPokemonCounters from '../stats-pokemon-counters.js';
-import DexChartDrawer from '../dex-chart-drawer.js';
+import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
+import DexTypeLink from '../components/dex-type-link.js';
+import StatsPokemonAbilities from '../components/stats-pokemon-abilities.js';
+import StatsPokemonItems from '../components/stats-pokemon-items.js';
+import StatsPokemonSpreads from '../components/stats-pokemon-spreads.js';
+import StatsPokemonMoves from '../components/stats-pokemon-moves.js';
+import StatsPokemonTeraTypes from '../components/stats-pokemon-tera-types.js';
+import StatsPokemonTeammates from '../components/stats-pokemon-teammates.js';
+import StatsPokemonCounters from '../components/stats-pokemon-counters.js';
+import DexChartDrawer from '../components/dex-chart-drawer.js';
 
 
 const { vTooltip } = FloatingVue;
