@@ -135,7 +135,7 @@ export default {
                             :class="{
                                 'dex-pokemon-moves__filter-type--inactive': !filterTypes.includes(t.identifier),
                             }"
-                        >
+                        />
                         <input type="checkbox" class="dex-pokemon-moves__filter-type-input"
                             v-model="filterTypes" :value="t.identifier"
                         />
@@ -161,7 +161,7 @@ export default {
                             :class="{
                                 'dex-pokemon-moves__filter-category--inactive': !filterCategories.includes(c.identifier),
                             }"
-                        >
+                        />
                         <input type="checkbox" class="dex-pokemon-moves__filter-category-input"
                             v-model="filterCategories" :value="c.identifier"
                         />

@@ -60,7 +60,7 @@ export default {
             <tbody>
                 <tr v-for="item in items" :key="item.identifier">
                     <td>
-                        <img v-if="item.icon" class="dex-item-icon--small" :src="'/images/items/' + item.icon">
+                        <img v-if="item.icon" class="dex-item-icon--small" :src="'/images/items/' + item.icon" />
                     </td>
                     <td>
                         <a class="dex-link" :href="'/battle-data/' + month + '/' + format + '/' + rating + '/items/' + item.identifier">
@@ -77,7 +77,7 @@ export default {
                     >
                         <div class="chart-link__inner">
                             {{ item.changeText }}
-                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png">
+                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png" />
                         </div>
                     </td>
                 </tr>

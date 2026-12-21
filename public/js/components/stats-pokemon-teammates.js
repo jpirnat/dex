@@ -62,7 +62,7 @@ export default {
             <tbody>
                 <tr v-for="teammate in teammates" :key="teammate.identifier">
                     <td class="dex-table__pokemon-icon">
-                        <img v-if="teammate.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + teammate.icon" alt="">
+                        <img v-if="teammate.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + teammate.icon" alt="" />
                     </td>
                     <td>
                         <a class="dex-link" :href="'/battle-data/' + month + '/' + format + '/' + rating + '/pokemon/' + teammate.identifier">

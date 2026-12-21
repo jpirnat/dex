@@ -38,7 +38,7 @@
             <datalist id="pokemon-names">
                 <option v-for="p in pokemons" :key="p.identifier" :value="p.name"></option>
             </datalist>
-            <img class="iv-calculator__x" src="/images/porydex/x.png" @click="clearPokemonName">
+            <img class="iv-calculator__x" src="/images/porydex/x.png" @click="clearPokemonName" />
             <span v-if="selectedPokemon !== null">{{ selectedPokemon.name }}</span>
             <span v-if="selectedPokemon === null" class="iv-calculator__no-selection">No Pokémon selected</span>
         </label>
@@ -47,7 +47,7 @@
             <div class="dex-pokemon__sprite-and-types">
                 <img v-if="selectedPokemon.sprite" :src="'/images/pokemon/sprites/' + selectedPokemon.sprite"
                     class="dex-pokemon__sprite"
-                >
+                />
                 <div>
                     <dex-type-link v-for="t in selectedPokemon.types" :key="t.identifier"
                         :vg-identifier="versionGroup.identifier"
@@ -98,7 +98,7 @@
             <datalist id="nature-names">
                 <option v-for="n in natures" :key="n.identifier" :value="n.expandedName"></option>
             </datalist>
-            <img class="iv-calculator__x" src="/images/porydex/x.png" @click="clearNatureName">
+            <img class="iv-calculator__x" src="/images/porydex/x.png" @click="clearNatureName" />
             <span v-if="selectedNature !== null">{{ selectedNature.expandedName }}</span>
             <span v-if="selectedNature === null" class="iv-calculator__no-selection">No Nature selected</span>
         </label>
@@ -111,7 +111,7 @@
             <datalist id="characteristic-names">
                 <option v-for="c in characteristics" :key="c.identifier" :value="c.name"></option>
             </datalist>
-            <img class="iv-calculator__x" src="/images/porydex/x.png" @click="clearCharacteristicName">
+            <img class="iv-calculator__x" src="/images/porydex/x.png" @click="clearCharacteristicName" />
             <span v-if="selectedCharacteristic !== null">{{ selectedCharacteristic.name }}</span>
             <span v-if="selectedCharacteristic === null" class="iv-calculator__no-selection">No Characteristic selected</span>
         </label>
@@ -124,7 +124,7 @@
             <datalist id="type-names">
                 <option v-for="t in types" :key="t.identifier" :value="t.name"></option>
             </datalist>
-            <img class="iv-calculator__x" src="/images/porydex/x.png" @click="clearHpTypeName">
+            <img class="iv-calculator__x" src="/images/porydex/x.png" @click="clearHpTypeName" />
             <span v-if="selectedHpType !== null">{{ selectedHpType.name }}</span>
             <span v-if="selectedHpType === null" class="iv-calculator__no-selection">No Type selected</span>
         </label>

@@ -21,7 +21,7 @@ export default {
             <img v-if="type.icon" class="dex-type-icon"
                 :src="'/images/types/' + type.icon"
                 :alt="type.name" v-tooltip="type.name"
-            >
+            />
             <template v-else>{{ type.name }}</template>
         </a>
     `,

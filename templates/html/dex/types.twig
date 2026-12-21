@@ -42,7 +42,7 @@
                         <a :href="'/dex/' + versionGroup.identifier + '/types/' + defendingType.identifier">
                             <img class="type-chart__icon" :src="'/images/types/symbols/' + defendingType.symbolIcon"
                                 :alt="defendingType.name" v-tooltip="defendingType.name"
-                            >
+                            />
                         </a>
                     </th>
                 </tr>
@@ -56,7 +56,7 @@
                         <a :href="'/dex/' + versionGroup.identifier + '/types/' + attackingType.identifier">
                             <img class="type-chart__icon" :src="'/images/types/symbols/' + attackingType.symbolIcon"
                                 :alt="attackingType.name" v-tooltip="attackingType.name"
-                            >
+                            />
                         </a>
                     </th>
                     <td v-for="defendingType in defendingTypes" class="type-chart__matchup"
@@ -87,7 +87,7 @@
                         :class="{
                             'type-toggler__type--inactive': !toggleAttackingTypes.includes(t.identifier),
                         }"
-                    >
+                    />
                     <input type="checkbox" class="type-toggler__input"
                         v-model="toggleAttackingTypes" :value="t.identifier"
                     />
@@ -107,7 +107,7 @@
                         :class="{
                             'type-toggler__type--inactive': !toggleDefendingTypes.includes(t.identifier),
                         }"
-                    >
+                    />
                     <input type="checkbox" class="type-toggler__input"
                         v-model="toggleDefendingTypes" :value="t.identifier"
                     />

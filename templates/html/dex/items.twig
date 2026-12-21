@@ -55,7 +55,7 @@
             <tbody>
                 <tr v-for="item in paginatedItems">
                     <td class="dex-table__item-icon" v-if="versionGroup.hasItemIcons">
-                        <img v-if="item.icon" class="dex-item-icon" :src="'/images/items/' + item.icon" alt="">
+                        <img v-if="item.icon" class="dex-item-icon" :src="'/images/items/' + item.icon" alt="" />
                     </td>
                     <th scope="row" class="dex-table__item-name">
                         <a :href="'/dex/' + versionGroup.identifier + '/items/' + item.identifier">

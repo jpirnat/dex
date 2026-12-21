@@ -30,7 +30,7 @@
             <div class="dex-pokemon__sprite-and-types">
                 <img v-if="pokemon.sprite" :src="'/images/pokemon/sprites/' + pokemon.sprite"
                     class="dex-pokemon__sprite"
-                >
+                />
                 <div>
                     <dex-type-link v-for="t in pokemon.types" :key="t.identifier"
                         :vg-identifier="versionGroup.identifier"

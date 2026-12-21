@@ -141,7 +141,7 @@ export default {
                     >
                         <div class="chart-link__inner">
                             {{ move.changeText }}
-                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png">
+                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png" />
                         </div>
                     </td>
                     <td class="dex-table__move-type">
@@ -151,7 +151,7 @@ export default {
                         ></dex-type-link>
                     </td>
                     <td class="dex-table__move-category" v-tooltip="move.category.name">
-                        <img :src="'/images/categories/' + move.category.icon" :alt="move.category.name">
+                        <img :src="'/images/categories/' + move.category.icon" :alt="move.category.name" />
                     </td>
                     <td class="dex-table--number">{{ move.pp }}</td>
                     <td class="dex-table--number">{{ powerText(move) }}</td>

@@ -73,7 +73,7 @@ export default {
                     >
                         <div class="chart-link__inner">
                             {{ ability.changeText }}
-                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png">
+                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png" />
                         </div>
                     </td>
                 </tr>

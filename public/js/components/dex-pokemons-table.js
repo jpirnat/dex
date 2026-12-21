@@ -189,7 +189,7 @@ export default {
                 <tbody>
                     <tr v-for="pokemon in paginatedPokemons" :key="pokemon.identifier">
                         <td class="dex-table__pokemon-icon">
-                            <img v-if="pokemon.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + pokemon.icon" alt="">
+                            <img v-if="pokemon.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + pokemon.icon" alt="" />
                         </td>
                         <td class="dex-table__pokemon-name">
                             <a :href="'/dex/' + versionGroup.identifier + '/pokemon/' + pokemon.identifier">
@@ -238,7 +238,7 @@ export default {
                                 </div>
                             </td>
                             <td class="dex-table--icon" v-tooltip="pokemon.genderRatio.description">
-                                <img :src="'/images/gender-ratios/' + pokemon.genderRatio.icon" :alt="pokemon.genderRatio.description">
+                                <img :src="'/images/gender-ratios/' + pokemon.genderRatio.icon" :alt="pokemon.genderRatio.description" />
                             </td>
                             <td class="dex-table--number">{{ pokemon.eggCycles }}</td>
                             <td class="dex-table--number">{{ pokemon.stepsToHatch }}</td>

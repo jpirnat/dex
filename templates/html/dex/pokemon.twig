@@ -32,7 +32,7 @@
             <div class="dex-pokemon__sprite-and-types">
                 <img v-if="pokemon.sprite" :src="'/images/pokemon/sprites/' + pokemon.sprite"
                     class="dex-pokemon__sprite"
-                >
+                />
                 <div>
                     <dex-type-link v-for="t in pokemon.types" :key="t.identifier"
                         :vg-identifier="versionGroup.identifier"
@@ -182,7 +182,7 @@
                                 <div class="dex-evolutions-table-cell">
                                     <span v-if="!cell.isFirstStage" class="dex-evolutions-table-arrow">⮕</span>
                                     <a class="dex-link" :href="'/dex/' + versionGroup.identifier + '/pokemon/' + cell.identifier">
-                                        <img v-if="cell.icon" :src="'/images/pokemon/icons/' + cell.icon" class="dex-pokemon-icon">
+                                        <img v-if="cell.icon" :src="'/images/pokemon/icons/' + cell.icon" class="dex-pokemon-icon" />
                                     </a>
                                     <div>
                                         <a class="dex-link" :href="'/dex/' + versionGroup.identifier + '/pokemon/' + cell.identifier">

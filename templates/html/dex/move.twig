@@ -27,7 +27,7 @@
 
     <template v-if="loaded">
         <h1 v-if="!move.zMoveImage" class="dex-page__title">{{ move.name }}</h1>
-        <img v-if="move.zMoveImage" class="dex-page__title--z-move-image" :src="'/images/z-moves/' + move.zMoveImage" :alt="move.name">
+        <img v-if="move.zMoveImage" class="dex-page__title--z-move-image" :src="'/images/z-moves/' + move.zMoveImage" :alt="move.name" />
 
         <p class="dex-move__description">{{ move.description }}</p>
 
@@ -46,7 +46,7 @@
                 <dd>
                     <img :src="'/images/categories/' + move.category.icon"
                         :alt="move.category.name" v-tooltip="move.category.name"
-                    >
+                    />
                 </dd>
 
                 <dt>Target:</dt>

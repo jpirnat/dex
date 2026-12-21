@@ -147,7 +147,7 @@ export default {
                                     "
                                     target="_blank"
                                 >
-                                    <img src="/images/miscellaneous/egg.png" alt="Egg Move">
+                                    <img src="/images/miscellaneous/egg.png" alt="Egg Move" />
                                 </a>
                             </td>
                         </template>
@@ -156,7 +156,7 @@ export default {
                             <td class="dex-table__pokemon-move-data dex-table--icon"
                                 v-tooltip="pokemonMoveTooltip(pokemon, move, vg, method)"
                             >
-                                <img src="/images/miscellaneous/egg.png" alt="Egg Move">
+                                <img src="/images/miscellaneous/egg.png" alt="Egg Move" />
                             </td>
                         </template>
 
@@ -173,7 +173,7 @@ export default {
                     </template>
                 </template>
                 <td class="dex-table__pokemon-icon dex-move__pokemon-icon">
-                    <img v-if="pokemon.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + pokemon.icon" alt="">
+                    <img v-if="pokemon.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + pokemon.icon" alt="" />
                 </td>
                 <td class="dex-table__pokemon-name">
                     <a :href="'/dex/' + versionGroup.identifier + '/pokemon/' + pokemon.identifier">

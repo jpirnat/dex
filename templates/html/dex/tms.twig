@@ -99,7 +99,7 @@
             <tbody>
                 <tr v-for="m in filteredMachines" :key="m.item.identifier">
                     <td class="dex-table__item-icon" v-if="versionGroup.hasItemIcons">
-                        <img v-if="m.item.icon" class="dex-item-icon" :src="'/images/items/' + m.item.icon" alt="">
+                        <img v-if="m.item.icon" class="dex-item-icon" :src="'/images/items/' + m.item.icon" alt="" />
                     </td>
                     <td>
                         <a :href="'/dex/' + versionGroup.identifier + '/items/' + m.item.identifier">
@@ -118,7 +118,7 @@
                         ></dex-type-link>
                     </td>
                     <td class="dex-table__move-category" v-tooltip="m.move.category.name">
-                        <img :src="'/images/categories/' + m.move.category.icon" :alt="m.move.category.name">
+                        <img :src="'/images/categories/' + m.move.category.icon" :alt="m.move.category.name" />
                     </td>
                     <td class="dex-table--number">{{ m.move.pp }}</td>
                     <td class="dex-table--number">{{ powerText(m.move) }}</td>

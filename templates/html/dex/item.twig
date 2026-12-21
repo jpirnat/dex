@@ -29,7 +29,7 @@
         <h1 class="dex-page__title">{{ item.name }}</h1>
 
         <div class="dex-item__icon" v-if="item.icon">
-            <img :src="'/images/items/' + item.icon">
+            <img :src="'/images/items/' + item.icon" />
         </div>
 
         <p class="dex-item__description">{{ item.description }}</p>
@@ -39,7 +39,7 @@
             <div>This item can cause the following Pokémon to evolve:</div>
             <div>
                 <a v-for="p in evolutions" class="dex-pokemon-icon-link" :href="'/dex/' + versionGroup.identifier + '/pokemon/' + p.identifier">
-                    <img class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + p.icon" :alt="p.name" v-tooltip="p.name">
+                    <img class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + p.icon" :alt="p.name" v-tooltip="p.name" />
                 </a>
             </div>
         </template>

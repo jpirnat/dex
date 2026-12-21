@@ -145,7 +145,7 @@ export default {
                             ></dex-type-link>
                         </td>
                         <td class="dex-table__move-category" v-tooltip="move.category.name">
-                            <img :src="'/images/categories/' + move.category.icon" :alt="move.category.name">
+                            <img :src="'/images/categories/' + move.category.icon" :alt="move.category.name" />
                         </td>
                         <td class="dex-table--number">{{ move.pp }}</td>
                         <td class="dex-table--number">{{ powerText(move) }}</td>

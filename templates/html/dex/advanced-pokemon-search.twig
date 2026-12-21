@@ -88,7 +88,7 @@
                     <datalist id="ability-names">
                         <option v-for="a in abilities" :key="a.identifier" :value="a.name"></option>
                     </datalist>
-                    <img class="advanced-search__x" src="/images/porydex/x.png" @click="clearAbilityName">
+                    <img class="advanced-search__x" src="/images/porydex/x.png" @click="clearAbilityName" />
                     <a v-if="selectedAbility !== null" class="dex-link"
                         :href="'/dex/' + versionGroup.identifier + '/abilities/' + selectedAbility.identifier" target="_blank"
                     >{{ selectedAbility.name }}</a>
@@ -157,7 +157,7 @@
                             <option v-for="m in moves" :key="m.identifier" :value="m.name"></option>
                         </datalist>
     
-                        <img class="advanced-search__x" src="/images/porydex/x.png" @click="clearMoveName(i - 1)">
+                        <img class="advanced-search__x" src="/images/porydex/x.png" @click="clearMoveName(i - 1)" />
     
                         <a v-if="selectedMoves[i - 1] !== null" class="dex-link"
                             :href="'/dex/' + versionGroup.identifier + '/moves/' + selectedMoves[i - 1].identifier" target="_blank"

@@ -42,7 +42,7 @@
                             :class="{
                                 'dex-pokemon-moves__filter-type--inactive': !filterTypes.includes(t.identifier),
                             }"
-                        >
+                        />
                         <input type="checkbox" class="dex-pokemon-moves__filter-type-input"
                             v-model="filterTypes" :value="t.identifier"
                         />
@@ -68,7 +68,7 @@
                             :class="{
                                 'dex-pokemon-moves__filter-category--inactive': !filterCategories.includes(c.identifier),
                             }"
-                        >
+                        />
                         <input type="checkbox" class="dex-pokemon-moves__filter-category-input"
                             v-model="filterCategories" :value="c.identifier"
                         />
@@ -114,7 +114,7 @@
                     <datalist id="pokemon-names">
                         <option v-for="p in pokemons" :key="p.identifier" :value="p.name"></option>
                     </datalist>
-                    <img class="advanced-search__x" src="/images/porydex/x.png" @click="clearPokemonName">
+                    <img class="advanced-search__x" src="/images/porydex/x.png" @click="clearPokemonName" />
                     <a v-if="selectedPokemon !== null" class="dex-link"
                         :href="'/dex/' + versionGroup.identifier + '/pokemon/' + selectedPokemon.identifier" target="_blank"
                     >{{ selectedPokemon.name }}</a>

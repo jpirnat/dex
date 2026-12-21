@@ -167,7 +167,7 @@ export default {
                                     "
                                     target="_blank"
                                 >
-                                    <img src="/images/miscellaneous/egg.png" alt="Egg Move">
+                                    <img src="/images/miscellaneous/egg.png" alt="Egg Move" />
                                 </a>
                             </td>
                         </template>
@@ -176,7 +176,7 @@ export default {
                             <td class="dex-table__pokemon-move-data dex-table--icon"
                                 v-tooltip="pokemonMoveTooltip(pokemon, move, vg, method)"
                             >
-                                <img src="/images/miscellaneous/egg.png" alt="Egg Move">
+                                <img src="/images/miscellaneous/egg.png" alt="Egg Move" />
                             </td>
                         </template>
 
@@ -204,7 +204,7 @@ export default {
                     ></dex-type-link>
                 </td>
                 <td class="dex-table__move-category" v-tooltip="move.category.name">
-                    <img :src="'/images/categories/' + move.category.icon" :alt="move.category.name">
+                    <img :src="'/images/categories/' + move.category.icon" :alt="move.category.name" />
                 </td>
                 <td class="dex-table--number">{{ move.pp }}</td>
                 <td class="dex-table--number">{{ powerText(move) }}</td>

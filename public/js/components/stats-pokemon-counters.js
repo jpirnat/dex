@@ -96,7 +96,7 @@ export default {
             <tbody>
                 <tr v-for="counter in counters" :key="counter.identifier">
                     <td class="dex-table__pokemon-icon">
-                        <img v-if="counter.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + counter.icon" alt="">
+                        <img v-if="counter.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + counter.icon" alt="" />
                     </td>
                     <td>
                         <a class="dex-link" :href="'/battle-data/' + month + '/' + format + '/' + rating + '/pokemon/' + counter.identifier">

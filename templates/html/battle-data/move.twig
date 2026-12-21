@@ -111,7 +111,7 @@
             <tbody>
                 <tr v-for="pokemon in paginatedPokemons" :key="pokemon.identifier">
                     <td class="dex-table__pokemon-icon">
-                        <img v-if="pokemon.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + pokemon.icon" alt="">
+                        <img v-if="pokemon.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + pokemon.icon" alt="" />
                     </td>
                     <th scope="row" class="dex-table__pokemon-name">
                         <a :href="'/battle-data/' + thisMonth.value + '/' + format.identifier + '/' + rating + '/pokemon/' + pokemon.identifier">
@@ -130,7 +130,7 @@
                     >
                         <div class="chart-link__inner">
                             {{ pokemon.usageChangeText }}
-                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png" alt="Show Chart">
+                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png" alt="Show Chart" />
                         </div>
                     </td>
                     <td class="dex-table--number dex-table__stat--speed">{{ pokemon.baseSpeed }}</td>
