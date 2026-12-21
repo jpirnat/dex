@@ -204,7 +204,7 @@
 
         <div v-if="hasMultipleGens">
             <label>
-                <input type="checkbox" v-model="showOtherGens" @click="toggleOtherGens">
+                <input type="checkbox" v-model="showOtherGens" @click="toggleOtherGens" />
                 <template v-if="versionGroup.generationId > 1">Show older generation games</template>
                 <template v-else>Show other generation games</template>
             </label>

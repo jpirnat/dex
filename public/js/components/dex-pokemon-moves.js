@@ -115,7 +115,7 @@ export default {
 
             <div v-if="hasTransferMoves">
                 <label>
-                    <input type="checkbox" v-model="showTransferMoves" @click="toggleTransferMoves">
+                    <input type="checkbox" v-model="showTransferMoves" @click="toggleTransferMoves" />
                     <template v-if="versionGroup.generationId > 1">Show transfer moves</template>
                     <template v-else>Show tradeback moves</template>
                 </label>
@@ -138,7 +138,7 @@ export default {
                         >
                         <input type="checkbox" class="dex-pokemon-moves__filter-type-input"
                             v-model="filterTypes" :value="t.identifier"
-                        >
+                        />
                     </label>
                 </div>
                 <div class="dex-pokemon-moves__filter-buttons">
@@ -164,7 +164,7 @@ export default {
                         >
                         <input type="checkbox" class="dex-pokemon-moves__filter-category-input"
                             v-model="filterCategories" :value="c.identifier"
-                        >
+                        />
                     </label>
                 </div>
                 <div class="dex-pokemon-moves__filter-buttons">
@@ -184,7 +184,7 @@ export default {
 
             <div v-if="versionGroup.hasMoveDescriptions" class="dex-pokemon-moves__show-descriptions">
                 <label>
-                    <input type="checkbox" v-model="showMoveDescriptions" @click="toggleMoveDescriptions">
+                    <input type="checkbox" v-model="showMoveDescriptions" @click="toggleMoveDescriptions" />
                     Show move descriptions
                 </label>
             </div>

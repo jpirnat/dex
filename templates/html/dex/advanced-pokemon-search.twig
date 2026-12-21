@@ -50,7 +50,7 @@
                     <label class="advanced-search__checkbox-line" v-for="t in types" :key="t.identifier">
                         <input type="checkbox" v-model="selectedTypes" :value="t.identifier"
                             @change="onChangeSelectedTypes"
-                        >
+                        />
                         <span>{{ t.name }}</span>
                     </label>
                 </div>
@@ -61,12 +61,12 @@
                             <strong>Resistances/Immunities:</strong>
                         </div>
                         <label class="advanced-search__checkbox-line" v-tooltip="'Include Pokémon whose Abilities affect type matchups (e.g. Levitate, Water Absorb, etc.)'" v-if="versionGroup.hasAbilities">
-                            <input type="checkbox" v-model="includeAbilityMatchups">
+                            <input type="checkbox" v-model="includeAbilityMatchups" />
                             <span class="dex--tooltip">Include Abilities</span>
                         </label>
                     </div>
                     <label class="advanced-search__checkbox-line" v-for="t in types" :key="t.identifier">
-                        <input type="checkbox" v-model="selectedResistances" :value="t.identifier">
+                        <input type="checkbox" v-model="selectedResistances" :value="t.identifier" />
                         <span>{{ t.name }}</span>
                     </label>
                 </div>
@@ -84,7 +84,7 @@
                     <span class="advanced-search__ability-text">Can have this Ability:</span>
                     <input type="text" name="abilityName" list="ability-names"
                         v-model.trim="abilityName" @input="onChangeAbilityName"
-                    >
+                    />
                     <datalist id="ability-names">
                         <option v-for="a in abilities" :key="a.identifier" :value="a.name"></option>
                     </datalist>
@@ -116,7 +116,7 @@
                     <label class="advanced-search__checkbox-line" v-for="e in eggGroups" :key="e.identifier">
                         <input type="checkbox" v-model="selectedEggGroups" :value="e.identifier"
                             @change="onChangeSelectedEggGroups"
-                        >
+                        />
                         <span>{{ e.name }}</span>
                     </label>
                 </div>
@@ -130,7 +130,7 @@
                         </select>
                     </label>
                     <label class="advanced-search__checkbox-line" v-for="g in genderRatios" :key="g.value">
-                        <input type="checkbox" v-model="selectedGenderRatios" :value="g.value">
+                        <input type="checkbox" v-model="selectedGenderRatios" :value="g.value" />
                         <span>{{ g.description }}</span>
                     </label>
                 </div>
@@ -151,7 +151,7 @@
     
                         <input type="text" :name="'moveNames[' + (i - 1) + ']'" list="move-names"
                             v-model.trim="moveNames[i - 1]" @input="onChangeMoveName(i - 1)"
-                        >
+                        />
     
                         <datalist id="move-names">
                             <option v-for="m in moves" :key="m.identifier" :value="m.name"></option>
@@ -170,7 +170,7 @@
                 <label class="advanced-search__include-trade" v-if="versionGroup.hasTransferMoves && selectedPokemon !== null">
                     <input type="checkbox" name="includeTransferMoves" v-model="includeTransferMoves"
                         @change="onChangeIncludeTransferMoves"
-                    > <span>Include trade/transfer moves</span>
+                    /> <span>Include trade/transfer moves</span>
                 </label>
             </div>
         </div>

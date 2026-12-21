@@ -45,7 +45,7 @@
                         >
                         <input type="checkbox" class="dex-pokemon-moves__filter-type-input"
                             v-model="filterTypes" :value="t.identifier"
-                        >
+                        />
                     </label>
                 </div>
                 <div class="dex-pokemon-moves__filter-buttons">
@@ -71,7 +71,7 @@
                         >
                         <input type="checkbox" class="dex-pokemon-moves__filter-category-input"
                             v-model="filterCategories" :value="c.identifier"
-                        >
+                        />
                     </label>
                 </div>
                 <div class="dex-pokemon-moves__filter-buttons">
@@ -110,7 +110,7 @@
                     <span class="advanced-search__can-learn-text">Can be learned by this Pokémon:</span>
                     <input type="text" name="pokemonName" list="pokemon-names"
                         v-model.trim="pokemonName" @input="onChangePokemonName"
-                    >
+                    />
                     <datalist id="pokemon-names">
                         <option v-for="p in pokemons" :key="p.identifier" :value="p.name"></option>
                     </datalist>
@@ -123,7 +123,7 @@
                 <label class="advanced-search__include-trade" v-if="versionGroup.hasTransferMoves && selectedPokemon !== null">
                     <input type="checkbox" name="includeTransferMoves" v-model="includeTransferMoves"
                         @change="onChangeIncludeTransferMoves"
-                    > <span>Include trade/transfer moves</span>
+                    /> <span>Include trade/transfer moves</span>
                 </label>
             </div>
         </div>

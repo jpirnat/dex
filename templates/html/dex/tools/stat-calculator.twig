@@ -32,7 +32,7 @@
             <span class="iv-calculator__label">Pokémon:</span>
             <input type="text" v-model.trim="pokemonName" list="pokemon-names"
                 @input="onChangePokemonName"
-            >
+            />
             <datalist id="pokemon-names">
                 <option v-for="p in pokemons" :key="p.identifier" :value="p.name"></option>
             </datalist>
@@ -92,7 +92,7 @@
             <span class="iv-calculator__label">Nature:</span>
             <input type="text" v-model.trim="natureName" list="nature-names"
                 @input="onChangeNatureName"
-            >
+            />
             <datalist id="nature-names">
                 <option v-for="n in natures" :key="n.identifier" :value="n.expandedName"></option>
             </datalist>
@@ -108,7 +108,7 @@
                     <input type="number" class="iv-calculator__input--level"
                         v-model.number="level"
                         min="1" max="100" step="1"
-                    >
+                    />
                 </label>
 
                 <label v-if="versionGroup.statFormulaType === 'lgpe'">
@@ -116,7 +116,7 @@
                     <input type="number" class="iv-calculator__input--level"
                         v-model.number="friendship"
                         min="0" max="255" step="1"
-                    >
+                    />
                 </label>
             </div>
 
@@ -132,7 +132,7 @@
                     <input type="number" class="iv-calculator__input--ev"
                         v-model.number="ivs[s.identifier]"
                         min="0" :max="versionGroup.maxIv" step="1"
-                    >
+                    />
                 </label>
             </div>
 
@@ -148,7 +148,7 @@
                     <input type="number" class="iv-calculator__input--ev"
                         v-model.number="evs[s.identifier]"
                         min="0" :max="versionGroup.maxEvsPerStat" step="1"
-                    >
+                    />
                 </label>
             </div>
 
@@ -164,7 +164,7 @@
                     <input type="number" class="iv-calculator__input--ev"
                         v-model.number="avs[s.identifier]"
                         min="0" max="200" step="1"
-                    >
+                    />
                 </label>
             </div>
 
@@ -180,7 +180,7 @@
                     <input type="number" class="iv-calculator__input--ev"
                         v-model.number="effortLevels[s.identifier]"
                         min="0" max="10" step="1"
-                    >
+                    />
                 </label>
             </div>
 
@@ -196,7 +196,7 @@
                     <input type="number" class="iv-calculator__input--ev"
                         v-model.number="statPoints[s.identifier]"
                         min="0" max="32" step="1"
-                    >
+                    />
                 </label>
             </div>
         </div>
@@ -219,13 +219,13 @@
                     <span class="iv-calculator__stat-label">{{ s.name }}:</span>
                     <input type="text" class="iv-calculator__input--iv" readonly
                         v-model="finalStats[s.identifier]"
-                    >
+                    />
                 </label>
                 <label v-if="cp" class="iv-calculator__stat-block dex-table__stat--cp">
                     <span class="iv-calculator__stat-label">CP:</span>
                     <input type="text" class="iv-calculator__input--iv" readonly
                         v-model="cp"
-                    >
+                    />
                 </label>
             </div>
         </div>

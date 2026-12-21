@@ -115,7 +115,7 @@ export default {
                                     name="inputPage"
                                     v-model.number="inputPage"
                                     @change="setCurrentPage(inputPage)"
-                                >
+                                />
                             </label>
                         </template>
                     </dropdown>

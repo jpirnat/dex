@@ -34,7 +34,7 @@
             <span class="iv-calculator__label">Pokémon:</span>
             <input type="text" v-model.trim="pokemonName" list="pokemon-names"
                 @input="onChangePokemonName"
-            >
+            />
             <datalist id="pokemon-names">
                 <option v-for="p in pokemons" :key="p.identifier" :value="p.name"></option>
             </datalist>
@@ -94,7 +94,7 @@
             <span class="iv-calculator__label">Nature:</span>
             <input type="text" v-model.trim="natureName" list="nature-names"
                 @input="onChangeNatureName"
-            >
+            />
             <datalist id="nature-names">
                 <option v-for="n in natures" :key="n.identifier" :value="n.expandedName"></option>
             </datalist>
@@ -107,7 +107,7 @@
             <span class="iv-calculator__label">Characteristic:</span>
             <input type="text" v-model.trim="characteristicName" list="characteristic-names"
                 @input="onChangeCharacteristicName"
-            >
+            />
             <datalist id="characteristic-names">
                 <option v-for="c in characteristics" :key="c.identifier" :value="c.name"></option>
             </datalist>
@@ -120,7 +120,7 @@
             <span class="iv-calculator__label">Hidden Power:</span>
             <input type="text" v-model.trim="hpTypeName" list="type-names"
                 @input="onChangeHpTypeName"
-            >
+            />
             <datalist id="type-names">
                 <option v-for="t in types" :key="t.identifier" :value="t.name"></option>
             </datalist>
@@ -136,7 +136,7 @@
                     <input type="number" class="iv-calculator__input--level"
                         v-model.number="l.level"
                         min="1" max="100" step="1"
-                    >
+                    />
                 </label>
 
                 <button v-if="atLevel.length > 1" @click="removeLevel(atLevelIndex)">Remove Level</button>
@@ -156,7 +156,7 @@
                     <input type="number" class="iv-calculator__input--final"
                         v-model.number="l.finalStats[s.identifier]"
                         min="1" max="714" step="1"
-                    >
+                    />
                 </label>
             </div>
 
@@ -172,7 +172,7 @@
                     <input type="number" class="iv-calculator__input--ev"
                         v-model.number="l.evs[s.identifier]"
                         min="0" :max="versionGroup.maxEvsPerStat" step="1"
-                    >
+                    />
                 </label>
             </div>
         </div>
@@ -195,7 +195,7 @@
                     <span class="iv-calculator__stat-label">{{ s.name }}:</span>
                     <input type="text" class="iv-calculator__input--iv" readonly
                         v-model="ivs[s.identifier]"
-                    >
+                    />
                 </label>
             </div>
         </div>
