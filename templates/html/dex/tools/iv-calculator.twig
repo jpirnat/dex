@@ -21,11 +21,11 @@
         </ul>
     </div>
 
-    <div v-if="!loaded" class="dex-loader-container">
+    <div class="dex-loader-container" v-if="!isFirstLoadComplete">
         <div class="dex-loader"></div>
     </div>
 
-    <template v-if="loaded">
+    <template v-if="isFirstLoadComplete">
         <h1 class="dex-page__title">IV Calculator</h1>
 
         <div class="dex-section__description">You can leave stats blank if you don't care about them. The calculator will do what it can with what it's given.</div>

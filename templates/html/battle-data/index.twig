@@ -5,7 +5,7 @@
 <div id="app" v-cloak>
     <dex-breadcrumbs :breadcrumbs="breadcrumbs"></dex-breadcrumbs>
 
-    <div v-if="!loaded" class="dex-loader-container">
+    <div class="dex-loader-container" v-if="!isFirstLoadComplete">
         <div class="dex-loader"></div>
     </div>
 

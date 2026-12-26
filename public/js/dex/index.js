@@ -9,7 +9,7 @@ const app = createApp({
     data() {
         return {
             loading: true,
-            loaded: false,
+            isFirstLoadComplete: false,
 
             versionGroup: {},
             breadcrumbs: [],
@@ -25,7 +25,7 @@ const app = createApp({
         .then(response => response.json());
 
         this.loading = false;
-        this.loaded = true;
+        this.isFirstLoadComplete = true;
 
         if (!response.data) {
             return;

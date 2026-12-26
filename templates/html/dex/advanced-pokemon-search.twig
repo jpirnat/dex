@@ -22,11 +22,11 @@
         </ul>
     </div>
 
-    <div v-if="!loaded" class="dex-loader-container">
+    <div class="dex-loader-container" v-if="!isFirstLoadComplete">
         <div class="dex-loader"></div>
     </div>
 
-    <template v-if="loaded">
+    <template v-if="isFirstLoadComplete">
         <h1 class="dex-page__title">Advanced Pokémon Search</h1>
 
         <div class="advanced-search__section advanced-search__section--first">
@@ -148,21 +148,21 @@
                 <div class="advanced-search__moves">
                     <label class="advanced-search__move" v-for="i in maxMovesetLength">
                         <span class="advanced-search__move-text">Move {{ i }}:</span>
-    
+
                         <input type="text" :name="'moveNames[' + (i - 1) + ']'" list="move-names"
                             v-model.trim="moveNames[i - 1]" @input="onChangeMoveName(i - 1)"
                         />
-    
+
                         <datalist id="move-names">
                             <option v-for="m in moves" :key="m.identifier" :value="m.name"></option>
                         </datalist>
-    
+
                         <img class="advanced-search__x" src="/images/porydex/x.png" @click="clearMoveName(i - 1)" />
-    
+
                         <a v-if="selectedMoves[i - 1] !== null" class="dex-link"
                             :href="'/dex/' + versionGroup.identifier + '/moves/' + selectedMoves[i - 1].identifier" target="_blank"
                         >{{ selectedMoves[i - 1].name }}</a>
-    
+
                         <span v-if="selectedMoves[i - 1] === null" class="advanced-search__no-selection">No Move selected</span>
                     </label>
                 </div>
@@ -176,8 +176,8 @@
         </div>
 
         <div class="advanced-search__search-button">
-            <button v-if="!loading" @click="updateUrlAndSearch">Search</button>
-            <div v-if="loading" class="dex-loader"></div>
+            <button v-if="!isLoading" @click="updateUrlAndSearch">Search</button>
+            <div v-if="isLoading" class="dex-loader"></div>
         </div>
 
         <template v-if="searchHasBeenDone">

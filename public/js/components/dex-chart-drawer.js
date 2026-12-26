@@ -8,7 +8,7 @@ export default {
     },
     data() {
         return {
-            loading: true,
+            isLoading: true,
 
             isVisible: false,
             chart: null,
@@ -71,10 +71,10 @@ export default {
     template: `
         <div v-show="isVisible">
             <div class="dex-drawer__content">
-                <div v-if="loading" class="dex-loader-container">
+                <div v-if="isLoading" class="dex-loader-container">
                     <div class="dex-loader"></div>
                 </div>
-                <template v-if="!loading">
+                <template v-if="!isLoading">
                     <div class="dex-chart__container">
                         <canvas id="dex-chart__canvas"></canvas>
                     </div>
@@ -155,7 +155,7 @@ export default {
             async handler() {
                 this.isVisible = true;
 
-                this.loading = true;
+                this.isLoading = true;
                 const response = await fetch('/battle-data/chart', {
                     method: 'POST',
                     credentials: 'same-origin',
@@ -168,7 +168,7 @@ export default {
                 })
                 .then(response => response.json());
 
-                this.loading = false;
+                this.isLoading = false;
 
                 if (!response.data) {
                     return;

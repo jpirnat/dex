@@ -22,11 +22,11 @@
         </ul>
     </div>
 
-    <div v-if="!loaded" class="dex-loader-container">
+    <div class="dex-loader-container" v-if="!isFirstLoadComplete">
         <div class="dex-loader"></div>
     </div>
 
-    <template v-if="loaded">
+    <template v-if="isFirstLoadComplete">
         <div class="buttons-control">
             <a v-if="showLeadsLink" class="button"
                 :href="'/battle-data/' + startMonth.value + '-to-' + endMonth.value + '/' + format.identifier + '/' + rating + '/leads' + queryParams"

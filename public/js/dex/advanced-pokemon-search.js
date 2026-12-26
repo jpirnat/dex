@@ -16,8 +16,7 @@ const app = createApp({
     },
     data() {
         return {
-            loading: true,
-            loaded: false,
+            isFirstLoadComplete: false,
 
             versionGroup: {},
             breadcrumbs: [],
@@ -52,6 +51,7 @@ const app = createApp({
             selectedMoves: [],
             includeTransferMoves: false,
 
+            isLoading: false,
             searchHasBeenDone: false,
             joinCharacter: '.',
 
@@ -153,8 +153,7 @@ const app = createApp({
         })
         .then(response => response.json());
 
-        this.loading = false;
-        this.loaded = true;
+        this.isFirstLoadComplete = true;
 
         if (!response.data) {
             return;
@@ -365,7 +364,7 @@ const app = createApp({
                 matchups[t] = ['lt1'];
             });
 
-            this.loading = true;
+            this.isLoading = true;
             const response = await fetch(url.pathname, {
                 method: 'POST',
                 credentials: 'same-origin',
@@ -390,7 +389,7 @@ const app = createApp({
             })
             .then(response => response.json());
 
-            this.loading = false;
+            this.isLoading = false;
             this.searchHasBeenDone = true;
             this.filterName = '';
 
