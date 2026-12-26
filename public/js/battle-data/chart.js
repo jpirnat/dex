@@ -3,7 +3,6 @@ const { createApp } = Vue;
 const app = createApp({
     data() {
         return {
-            loading: true,
             isFirstLoadComplete: false,
 
             chartTitle: '',
@@ -72,7 +71,6 @@ const app = createApp({
         })
         .then(response => response.json());
 
-        this.loading = false;
         this.isFirstLoadComplete = true;
 
         if (!response.data) {

@@ -14,7 +14,6 @@ const app = createApp({
     },
     data() {
         return {
-            loading: true,
             isFirstLoadComplete: false,
 
             versionGroup: {},
@@ -64,7 +63,6 @@ const app = createApp({
         })
         .then(response => response.json());
 
-        this.loading = false;
         this.isFirstLoadComplete = true;
 
         if (!response.data) {

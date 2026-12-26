@@ -12,7 +12,6 @@ const app = createApp({
     },
     data() {
         return {
-            loading: true,
             isFirstLoadComplete: false,
 
             format: {},
@@ -79,7 +78,6 @@ const app = createApp({
         })
         .then(response => response.json());
 
-        this.loading = false;
         this.isFirstLoadComplete = true;
 
         if (!response.data) {
