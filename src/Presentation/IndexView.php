@@ -154,7 +154,7 @@ final readonly class IndexView
         $content = $this->renderer->render(
             'html/dex/item.twig',
             $this->baseView->getBaseVariables() + [
-                'title' => 'Item',
+                'title' => 'Items',
             ]
         );
 
@@ -184,7 +184,7 @@ final readonly class IndexView
         $content = $this->renderer->render(
             'html/dex/move.twig',
             $this->baseView->getBaseVariables() + [
-                'title' => 'Move',
+                'title' => 'Moves',
             ]
         );
 

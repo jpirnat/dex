@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexItemView
 {
     public function __construct(
-        private DexItemModel $dexItemModel,
-        private DexFormatter $dexFormatter,
+        private DexItemModel $model,
     ) {}
 
     /**
@@ -19,36 +18,16 @@ final readonly class DexItemView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexItemModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
-
-        $item = $this->dexItemModel->item;
-        $evolutions = $this->dexItemModel->evolutions;
-
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/items",
-            'text' => 'Items',
-        ], [
-            'text' => $item['name'],
-        ]];
-
         return new JsonResponse(['data' => [
-            'title' => 'Porydex - Items - ' . $item['name'],
-            'breadcrumbs' => $breadcrumbs,
-            'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
+            'redirect' => $this->model->redirect,
 
-            'versionGroup' => [
-                'id' => $versionGroup->id->value,
-                'identifier' => $versionGroup->identifier,
-            ],
-            'item' => $item,
-            'evolutions' => $evolutions,
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
+
+            'versionGroup' => $this->model->versionGroup,
+            'item' => $this->model->item,
+            'evolutions' => $this->model->evolutions,
         ]]);
     }
 }

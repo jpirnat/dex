@@ -5,7 +5,6 @@ namespace Jp\Dex\Application\Models;
 
 use Jp\Dex\Domain\Abilities\AbilityId;
 use Jp\Dex\Domain\Abilities\Flags\AbilityFlagId;
-use Jp\Dex\Domain\Items\ItemId;
 use Jp\Dex\Domain\Moves\Flags\MoveFlagId;
 use Jp\Dex\Domain\Moves\MoveId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
@@ -83,14 +82,6 @@ final class VersionGroupModel
     public function setWithType(TypeId $typeId): void
     {
         $this->versionGroups = $this->vgRepository->getWithType($typeId);
-    }
-
-    /**
-     * Set the navigable version groups to those that have this item.
-     */
-    public function setWithItem(ItemId $itemId): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithItem($itemId);
     }
 
     /**

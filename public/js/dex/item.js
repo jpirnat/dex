@@ -29,13 +29,18 @@ const app = createApp({
             });
             const json = await response.json();
 
-            isFirstLoadComplete.value = true;
-
             if (!json.data) {
                 return;
             }
 
             const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
 
             document.title = data.title;
             breadcrumbs.value = data.breadcrumbs;

@@ -10,14 +10,20 @@ use Jp\Dex\Domain\Items\ItemRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class DexItemModel
 {
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
     private(set) array $item = [];
     private(set) array $evolutions = [];
 
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly ItemRepositoryInterface $itemRepository,
         private readonly DexItemRepositoryInterface $dexItemRepository,
         private readonly EvolutionRepositoryInterface $evolutionRepository,
@@ -32,28 +38,57 @@ final class DexItemModel
         string $itemIdentifier,
         LanguageId $languageId,
     ): void {
+        $this->redirect = '';
+        $this->title = 'Porydex - Items';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
         $this->item = [];
         $this->evolutions = [];
 
         try {
-            $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
         } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
             return;
         }
 
         try {
             $item = $this->itemRepository->getByIdentifier($itemIdentifier);
         } catch (ItemNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/items";
             return;
         }
 
-        $this->versionGroupModel->setWithItem($item->id);
-
         $dexItem = $this->dexItemRepository->getById(
-            $versionGroupId,
+            $versionGroup->id,
             $item->id,
             $languageId,
         );
+
+        $this->title = "Porydex - Items - $dexItem->name";
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/items",
+            'text' => 'Items',
+        ], [
+            'text' => $dexItem->name,
+        ]];
+
+        $versionGroups = $this->vgRepository->getWithItem($item->id);
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'id' => $versionGroup->id->value,
+            'identifier' => $versionGroup->identifier,
+        ];
 
         $this->item = [
             'icon' => $dexItem->icon,
@@ -63,12 +98,12 @@ final class DexItemModel
         ];
 
         $evolutions = $this->evolutionRepository->getByItem(
-            $versionGroupId,
+            $versionGroup->id,
             $item->id,
         );
         foreach ($evolutions as $evolution) {
             $dexPokemon = $this->dexPokemonRepository->getById(
-                $versionGroupId,
+                $versionGroup->id,
                 $evolution->evoFromId,
                 $languageId,
             );
