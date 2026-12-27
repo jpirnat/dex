@@ -165,16 +165,16 @@ export default {
                     body: JSON.stringify({
                         lines: this.lines,
                     }),
-                })
-                .then(response => response.json());
+                });
+                const json = await response.json();
 
                 this.isLoading = false;
 
-                if (!response.data) {
+                if (!json.data) {
                     return;
                 }
 
-                const data = response.data;
+                const data = json.data;
 
                 this.chartTitle = data.chartTitle;
                 this.responseLines = data.lines;

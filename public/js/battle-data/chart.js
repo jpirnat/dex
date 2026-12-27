@@ -68,16 +68,16 @@ const app = createApp({
             body: JSON.stringify({
                 lines: lines,
             }),
-        })
-        .then(response => response.json());
+        });
+        const json = await response.json();
 
         this.isFirstLoadComplete = true;
 
-        if (!response.data) {
+        if (!json.data) {
             return;
         }
 
-        const data = response.data;
+        const data = json.data;
 
         this.chartTitle = data.chartTitle;
         this.responseLines = data.lines;

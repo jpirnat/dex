@@ -150,16 +150,16 @@ const app = createApp({
 
         const response = await fetch('/data' + url.pathname, {
             credentials: 'same-origin',
-        })
-        .then(response => response.json());
+        });
+        const json = await response.json();
 
         this.isFirstLoadComplete = true;
 
-        if (!response.data) {
+        if (!json.data) {
             return;
         }
 
-        const data = response.data;
+        const data = json.data;
 
         this.versionGroup = data.versionGroup;
         this.breadcrumbs = data.breadcrumbs;
@@ -386,18 +386,20 @@ const app = createApp({
                     moveIdentifiers: this.selectedMoveIdentifiers,
                     includeTransferMoves: this.versionGroup.hasTransferMoves && this.includeTransferMoves,
                 }),
-            })
-            .then(response => response.json());
+            });
+            const json = await response.json();
 
             this.isLoading = false;
             this.searchHasBeenDone = true;
             this.filterName = '';
 
-            if (response.data) {
-                const data = response.data;
-
-                this.pokemons = data.pokemons;
+            if (!json.data) {
+                return;
             }
+
+            const data = json.data;
+
+            this.pokemons = data.pokemons;
         },
     },
 });

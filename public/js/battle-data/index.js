@@ -18,16 +18,16 @@ const app = createApp({
     async created() {
         const response = await fetch('/data/battle-data', {
             credentials: 'same-origin',
-        })
-        .then(response => response.json());
+        });
+        const json = await response.json();
 
         this.isFirstLoadComplete = true;
 
-        if (!response.data) {
+        if (!json.data) {
             return;
         }
 
-        const data = response.data;
+        const data = json.data;
 
         this.breadcrumbs = data.breadcrumbs;
         this.years = data.years;

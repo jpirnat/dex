@@ -23,16 +23,16 @@ const app = createApp({
 
         const response = await fetch('/data' + url.pathname, {
             credentials: 'same-origin',
-        })
-        .then(response => response.json());
+        });
+        const json = await response.json();
 
         this.isFirstLoadComplete = true;
 
-        if (!response.data) {
+        if (!json.data) {
             return;
         }
 
-        const data = response.data;
+        const data = json.data;
 
         this.breadcrumbs = data.breadcrumbs;
         this.prevMonth = data.prevMonth;
