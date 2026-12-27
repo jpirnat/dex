@@ -19,9 +19,6 @@ final readonly class DexAbilityView
      */
     public function getData(): ResponseInterface
     {
-        $pokemon = $this->model->pokemon;
-        $pokemon = $this->dexFormatter->formatDexPokemon($pokemon);
-
         return new JsonResponse(['data' => [
             'redirect' => $this->model->redirect,
 
@@ -32,7 +29,7 @@ final readonly class DexAbilityView
             'versionGroup' => $this->model->versionGroup,
             'ability' => $this->model->ability,
             'flags' => $this->model->flags,
-            'pokemons' => $pokemon,
+            'pokemons' => $this->dexFormatter->formatDexPokemon($this->model->pokemon),
             'stats' => $this->model->stats,
         ]]);
     }

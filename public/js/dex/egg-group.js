@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexPokemonsTable from '../components/dex-pokemons-table.js';
@@ -8,44 +8,61 @@ const app = createApp({
         DexBreadcrumbs,
         DexPokemonsTable,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            eggGroup: {},
-            pokemons: [],
-            stats: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
 
-            filterName: '',
+        const versionGroup = ref({});
+        const eggGroup = ref({});
+        const pokemons = ref([]);
+        const stats = ref([]);
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            document.title = data.title;
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+
+            versionGroup.value = data.versionGroup;
+            eggGroup.value = data.eggGroup;
+            pokemons.value = data.pokemons;
+            stats.value = data.stats;
         };
-    },
-    async created() {
-        const url = new URL(window.location);
+        loadData();
 
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
-        });
-        const json = await response.json();
+        const filterName = ref('');
 
-        this.isFirstLoadComplete = true;
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.eggGroup = data.eggGroup;
-        this.pokemons = data.pokemons;
-        this.stats = data.stats;
-
-        document.title = data.title;
+        return {
+            isFirstLoadComplete,
+            versionGroup,
+            breadcrumbs,
+            versionGroups,
+            eggGroup,
+            pokemons,
+            stats,
+            filterName,
+        };
     },
 });
 

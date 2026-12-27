@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexEggGroupView
 {
     public function __construct(
-        private DexEggGroupModel $dexEggGroupModel,
+        private DexEggGroupModel $model,
         private DexFormatter $dexFormatter,
     ) {}
 
@@ -19,47 +19,17 @@ final readonly class DexEggGroupView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexEggGroupModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $eggGroup = $this->dexEggGroupModel->eggGroup;
-        $stats = $this->dexEggGroupModel->stats;
-        $pokemon = $this->dexEggGroupModel->pokemon;
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        $pokemon = $this->dexFormatter->formatDexPokemon($pokemon);
-
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/egg-groups",
-            'text' => 'Egg Groups',
-        ], [
-            'text' => $eggGroup['name'],
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Egg Groups - ' . $eggGroup['name'],
-
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasAbilities' => $versionGroup->hasAbilities,
-                    'hasBreeding' => $versionGroup->hasBreeding,
-                    'hasEvYields' => $versionGroup->hasEvYields,
-                    'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'eggGroup' => $eggGroup,
-                'pokemons' => $pokemon,
-                'stats' => $stats,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'eggGroup' => $this->model->eggGroup,
+            'pokemons' => $this->dexFormatter->formatDexPokemon($this->model->pokemon),
+            'stats' => $this->model->stats,
+        ]]);
     }
 }

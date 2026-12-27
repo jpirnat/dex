@@ -4,29 +4,35 @@ declare(strict_types=1);
 namespace Jp\Dex\Application\Models;
 
 use Jp\Dex\Domain\EggGroups\DexEggGroupRepositoryInterface;
+use Jp\Dex\Domain\EggGroups\EggGroupNotFoundException;
 use Jp\Dex\Domain\EggGroups\EggGroupRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\DexPokemon;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class DexEggGroupModel
 {
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
     private(set) array $eggGroup = [];
     private(set) array $stats = [];
 
     /** @var DexPokemon[] $pokemon */
     private(set) array $pokemon = [];
 
-
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly EggGroupRepositoryInterface $eggGroupRepository,
         private readonly DexEggGroupRepositoryInterface $dexEggGroupRepository,
         private readonly DexStatRepositoryInterface $dexStatRepository,
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
     ) {}
-
 
     /**
      * Set data for the dex egg group page.
@@ -36,26 +42,70 @@ final class DexEggGroupModel
         string $eggGroupIdentifier,
         LanguageId $languageId,
     ): void {
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        $this->redirect = '';
+        $this->title = 'Porydex - Egg Groups';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
+        $this->eggGroup = [];
+        $this->stats = [];
+        $this->pokemon = [];
 
-        $this->versionGroupModel->setWithBreeding();
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
 
-        $eggGroup = $this->eggGroupRepository->getByIdentifier($eggGroupIdentifier);
+        try {
+            $eggGroup = $this->eggGroupRepository->getByIdentifier($eggGroupIdentifier);
+        } catch (EggGroupNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/egg-groups";
+            return;
+        }
 
         $dexEggGroup = $this->dexEggGroupRepository->getById(
             $eggGroup->id,
             $languageId,
         );
 
+        $this->title = "Porydex - Egg Groups - $dexEggGroup->name";
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/egg-groups",
+            'text' => 'Egg Groups',
+        ], [
+            'text' => $dexEggGroup->name,
+        ]];
+
+        $versionGroups = $this->vgRepository->getWithBreeding();
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+            'hasAbilities' => $versionGroup->hasAbilities,
+            'hasBreeding' => $versionGroup->hasBreeding,
+            'hasEvYields' => $versionGroup->hasEvYields,
+            'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
+        ];
+
         $this->eggGroup = [
             'identifier' => $dexEggGroup->identifier,
             'name' => $dexEggGroup->name,
         ];
 
-        $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroupId, $languageId);
+        $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroup->id, $languageId);
 
         $this->pokemon = $this->dexPokemonRepository->getInEggGroup(
-            $versionGroupId,
+            $versionGroup->id,
             $eggGroup->id,
             $languageId,
         );
