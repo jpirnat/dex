@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexAbilityFlagView
 {
     public function __construct(
-        private DexAbilityFlagModel $dexAbilityFlagModel,
-        private DexFormatter $dexFormatter,
+        private DexAbilityFlagModel $model,
     ) {}
 
     /**
@@ -19,40 +18,15 @@ final readonly class DexAbilityFlagView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexAbilityFlagModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $flag = $this->dexAbilityFlagModel->flag;
-        $abilities = $this->dexAbilityFlagModel->abilities;
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/abilities",
-            'text' => 'Abilities',
-        ], [
-            'url' => "/dex/$vgIdentifier/abilities#flags",
-            'text' => 'Flags',
-        ], [
-            'text' => $flag['name'],
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'flag' => $flag,
-                'abilities' => $abilities,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'flag' => $this->model->flag,
+            'abilities' => $this->model->abilities,
+        ]]);
     }
 }
