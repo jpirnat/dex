@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexAbilitiesTable from '../components/dex-abilities-table.js';
@@ -8,66 +8,84 @@ const app = createApp({
         DexBreadcrumbs,
         DexAbilitiesTable,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            abilities: [],
-            flags: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
 
-            filterName: '',
-            filterDescription: '',
-        };
-    },
-    computed: {
-        queryParams() {
+        const versionGroup = ref({});
+        const abilities = ref([]);
+        const flags = ref([]);
+
+        const filterName = ref('');
+        const filterDescription = ref('');
+
+        const queryParams = computed(function() {
             const queryParams = [];
 
-            if (this.filterName) {
-                queryParams.push(`name=${encodeURIComponent(this.filterName)}`);
+            if (filterName.value) {
+                queryParams.push(`name=${encodeURIComponent(filterName.value)}`);
             }
-            if (this.filterDescription) {
-                queryParams.push(`description=${encodeURIComponent(this.filterDescription)}`);
+            if (filterDescription.value) {
+                queryParams.push(`description=${encodeURIComponent(filterDescription.value)}`);
             }
 
             return queryParams.length > 0
                 ? '?' + queryParams.join('&')
                 : '';
-        },
-    },
-    async created() {
-        const url = new URL(window.location);
-
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
         });
-        const json = await response.json();
 
-        this.isFirstLoadComplete = true;
+        const loadData = async function() {
+            const url = new URL(window.location);
 
-        if (!json.data) {
-            return;
-        }
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
 
-        const data = json.data;
+            if (!json.data) {
+                return;
+            }
 
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.abilities = data.abilities;
-        this.flags = data.flags;
+            const data = json.data;
 
-        const filterName = url.searchParams.get('name');
-        const filterDescription = url.searchParams.get('description');
-        if (filterName) {
-            this.filterName = filterName;
-        }
-        if (filterDescription) {
-            this.filterDescription = filterDescription;
-        }
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+
+            versionGroup.value = data.versionGroup;
+            abilities.value = data.abilities;
+            flags.value = data.flags;
+
+            const filterNameValue = url.searchParams.get('name');
+            const filterDescriptionValue = url.searchParams.get('description');
+            if (filterNameValue) {
+                filterName.value = filterNameValue;
+            }
+            if (filterDescriptionValue) {
+                filterDescription.value = filterDescriptionValue;
+            }
+        };
+        loadData();
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            abilities,
+            flags,
+            filterName,
+            filterDescription,
+            queryParams,
+        };
     },
 });
 

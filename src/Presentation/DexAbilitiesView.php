@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexAbilitiesView
 {
     public function __construct(
-        private DexAbilitiesModel $dexAbilitiesModel,
-        private DexFormatter $dexFormatter,
+        private DexAbilitiesModel $model,
     ) {}
 
     /**
@@ -19,34 +18,15 @@ final readonly class DexAbilitiesView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexAbilitiesModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $abilities = $this->dexAbilitiesModel->abilities;
-        $flags = $this->dexAbilitiesModel->flags;
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'Abilities',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'abilities' => $abilities,
-                'flags' => $flags,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'abilities' => $this->model->abilities,
+            'flags' => $this->model->flags,
+        ]]);
     }
 }
