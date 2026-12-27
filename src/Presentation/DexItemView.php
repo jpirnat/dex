@@ -38,21 +38,17 @@ final readonly class DexItemView
             'text' => $item['name'],
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Items - ' . $item['name'],
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Items - ' . $item['name'],
+            'breadcrumbs' => $breadcrumbs,
+            'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
 
-                'versionGroup' => [
-                    'id' => $versionGroup->id->value,
-                    'identifier' => $versionGroup->identifier,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'item' => $item,
-                'evolutions' => $evolutions,
-            ]
-        ]);
+            'versionGroup' => [
+                'id' => $versionGroup->id->value,
+                'identifier' => $versionGroup->identifier,
+            ],
+            'item' => $item,
+            'evolutions' => $evolutions,
+        ]]);
     }
 }

@@ -16,7 +16,6 @@ final class DexItemModel
     private(set) array $item = [];
     private(set) array $evolutions = [];
 
-
     public function __construct(
         private(set) readonly VersionGroupModel $versionGroupModel,
         private readonly ItemRepositoryInterface $itemRepository,
@@ -24,7 +23,6 @@ final class DexItemModel
         private readonly EvolutionRepositoryInterface $evolutionRepository,
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
     ) {}
-
 
     /**
      * Set data for the dex items page.

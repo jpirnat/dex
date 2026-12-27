@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexPokemonsTable from '../components/dex-pokemons-table.js';
@@ -8,48 +8,58 @@ const app = createApp({
         DexBreadcrumbs,
         DexPokemonsTable,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            ability: {},
-            flags: [],
-            pokemons: [],
-            showAbilities: true,
-            stats: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
+        const versionGroup = ref({});
+        const ability = ref({});
+        const flags = ref([]);
+        const pokemons = ref([]);
+        const stats = ref([]);
 
-            filterName: '',
+        const filterName = ref('');
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            isFirstLoadComplete.value = true;
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            document.title = data.title;
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+
+            versionGroup.value = data.versionGroup;
+            ability.value = data.ability;
+            flags.value = data.flags;
+            pokemons.value = data.pokemons;
+            stats.value = data.stats;
         };
-    },
-    async created() {
-        const url = new URL(window.location);
+        loadData();
 
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
-        });
-        const json = await response.json();
-
-        this.isFirstLoadComplete = true;
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.ability = data.ability;
-        this.flags = data.flags;
-        this.pokemons = data.pokemons;
-        this.showAbilities = data.showAbilities;
-        this.stats = data.stats;
-
-        document.title = data.title;
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            ability,
+            flags,
+            pokemons,
+            stats,
+            filterName,
+        };
     },
 });
 

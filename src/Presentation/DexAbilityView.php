@@ -42,26 +42,22 @@ final readonly class DexAbilityView
             'text' => $ability['name'],
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Abilities - ' . $ability['name'],
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Abilities - ' . $ability['name'],
+            'breadcrumbs' => $breadcrumbs,
+            'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
 
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasAbilities' => $versionGroup->hasAbilities,
-                    'hasBreeding' => $versionGroup->hasBreeding,
-                    'hasEvYields' => $versionGroup->hasEvYields,
-                    'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'ability' => $ability,
-                'flags' => $flags,
-                'pokemons' => $pokemon,
-                'stats' => $stats,
-            ]
-        ]);
+            'versionGroup' => [
+                'identifier' => $versionGroup->identifier,
+                'hasAbilities' => $versionGroup->hasAbilities,
+                'hasBreeding' => $versionGroup->hasBreeding,
+                'hasEvYields' => $versionGroup->hasEvYields,
+                'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
+            ],
+            'ability' => $ability,
+            'flags' => $flags,
+            'pokemons' => $pokemon,
+            'stats' => $stats,
+        ]]);
     }
 }

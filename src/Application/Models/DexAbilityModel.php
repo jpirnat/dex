@@ -6,6 +6,7 @@ namespace Jp\Dex\Application\Models;
 use Jp\Dex\Domain\Abilities\AbilityDescriptionRepositoryInterface;
 use Jp\Dex\Domain\Abilities\AbilityId;
 use Jp\Dex\Domain\Abilities\AbilityNameRepositoryInterface;
+use Jp\Dex\Domain\Abilities\AbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\AbilityRepositoryInterface;
 use Jp\Dex\Domain\Abilities\Flags\AbilityFlagRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
@@ -13,6 +14,7 @@ use Jp\Dex\Domain\Pokemon\DexPokemon;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroupId;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
 
 final class DexAbilityModel
 {
@@ -22,7 +24,6 @@ final class DexAbilityModel
 
     /** @var DexPokemon[] $pokemon */
     private(set) array $pokemon = [];
-
 
     public function __construct(
         private(set) readonly VersionGroupModel $versionGroupModel,
@@ -34,7 +35,6 @@ final class DexAbilityModel
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
     ) {}
 
-
     /**
      * Set data for the dex ability page.
      */
@@ -43,9 +43,22 @@ final class DexAbilityModel
         string $abilityIdentifier,
         LanguageId $languageId,
     ): void {
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        $this->ability = [];
+        $this->flags = [];
+        $this->stats = [];
+        $this->pokemon = [];
 
-        $ability = $this->abilityRepository->getByIdentifier($abilityIdentifier);
+        try {
+            $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            return;
+        }
+
+        try {
+            $ability = $this->abilityRepository->getByIdentifier($abilityIdentifier);
+        } catch (AbilityNotFoundException) {
+            return;
+        }
 
         $this->versionGroupModel->setWithAbility($ability->id);
 
