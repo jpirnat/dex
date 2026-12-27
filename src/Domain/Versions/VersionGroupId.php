@@ -49,7 +49,8 @@ final class VersionGroupId extends EntityId
 
     public function hasTms(): bool
     {
-        return $this->value !== self::LEGENDS_ARCEUS;
+        return $this->value !== self::LEGENDS_ARCEUS
+            && $this->value !== self::CHAMPIONS;
     }
 
     public function hasTeraTypes(): bool
