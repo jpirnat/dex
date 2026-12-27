@@ -55,9 +55,9 @@ const app = createApp({
 
         return {
             isFirstLoadComplete,
-            versionGroup,
             breadcrumbs,
             versionGroups,
+            versionGroup,
             eggGroup,
             pokemons,
             stats,

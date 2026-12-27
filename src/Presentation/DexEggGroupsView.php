@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexEggGroupsView
 {
     public function __construct(
-        private DexEggGroupsModel $dexEggGroupsModel,
-        private DexFormatter $dexFormatter,
+        private DexEggGroupsModel $model,
     ) {}
 
     /**
@@ -19,33 +18,14 @@ final readonly class DexEggGroupsView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexEggGroupsModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $eggGroups = $this->dexEggGroupsModel->eggGroups;
-        $eggGroups = $this->dexFormatter->formatDexEggGroups($eggGroups);
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'Egg Groups',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'eggGroups' => $eggGroups,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'eggGroups' => $this->model->eggGroups,
+        ]]);
     }
 }
