@@ -3,24 +3,22 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Pokemon;
 
-final readonly class GenderRatio
+final class GenderRatio
 {
     public const int MALE_ONLY = 0;
     public const int FEMALE_ONLY = 254;
     public const int GENDER_UNKNOWN = 255;
 
     public function __construct(
-        private(set) int $value,
+        private(set) readonly int $value,
     ) {}
 
-    public function getIcon(): string
-    {
-        return "$this->value.png";
+    public string $icon {
+        get => "$this->value.png";
     }
 
-    public function getDescription(): string
-    {
-        return match ($this->value) {
+    public string $description {
+        get => match ($this->value) {
             0   => '100% male',
             31  => '87.5% male, 12.5% female',
             63  => '75% male, 25% female',

@@ -114,8 +114,8 @@ final readonly class DexFormatter
                 'bst' => $dexPokemon->bst,
                 'eggGroups' => $this->formatDexEggGroups($dexPokemon->eggGroups),
                 'genderRatio' => [
-                    'icon' => $dexPokemon->genderRatio->getIcon(),
-                    'description' => $dexPokemon->genderRatio->getDescription(),
+                    'icon' => $dexPokemon->genderRatio->icon,
+                    'description' => $dexPokemon->genderRatio->description,
                 ],
                 'eggCycles' => $dexPokemon->eggCycles,
                 'stepsToHatch' => $dexPokemon->stepsToHatch,
@@ -148,8 +148,8 @@ final readonly class DexFormatter
             ],
             'eggGroups' => $this->formatDexEggGroups($pokemon->eggGroups),
             'genderRatio' => [
-                'icon' => $pokemon->genderRatio->getIcon(),
-                'description' => $pokemon->genderRatio->getDescription(),
+                'icon' => $pokemon->genderRatio->icon,
+                'description' => $pokemon->genderRatio->description,
             ],
             'eggCycles' => $pokemon->eggCycles,
             'stepsToHatch' => $pokemon->stepsToHatch,

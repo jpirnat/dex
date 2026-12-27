@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 
@@ -12,43 +12,57 @@ const app = createApp({
     directives: {
         tooltip: vTooltip,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            breadcrumbs: [],
-            pokemon: {},
-            move: {},
-            chains: [],
+        const breadcrumbs = ref([]);
+
+        const pokemon = ref({});
+        const move = ref({});
+        const chains = ref([]);
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            document.title = data.title;
+            breadcrumbs.value = data.breadcrumbs;
+
+            pokemon.value = data.pokemon;
+            move.value = data.move;
+            chains.value = data.chains;
         };
-    },
-    async created() {
-        const url = new URL(window.location);
+        loadData();
 
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
-        });
-        const json = await response.json();
-
-        this.isFirstLoadComplete = true;
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        this.breadcrumbs = data.breadcrumbs;
-        this.pokemon = data.pokemon;
-        this.move = data.move;
-        this.chains = data.chains;
-
-        document.title = data.title;
-    },
-    methods: {
-        toggleChain(chain) {
+        const toggleChain = function(chain) {
             chain.show = !chain.show;
-        },
+        };
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            pokemon,
+            move,
+            chains,
+            toggleChain,
+        };
     },
 });
 

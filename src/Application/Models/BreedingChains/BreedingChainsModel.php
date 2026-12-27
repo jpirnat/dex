@@ -7,24 +7,32 @@ use Jp\Dex\Application\Models\VersionGroupModel;
 use Jp\Dex\Domain\BreedingChains\BreedingChainFinder;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Moves\MoveNameRepositoryInterface;
+use Jp\Dex\Domain\Moves\MoveNotFoundException;
 use Jp\Dex\Domain\Moves\MoveRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\PokemonNameRepositoryInterface;
+use Jp\Dex\Domain\Pokemon\PokemonNotFoundException;
 use Jp\Dex\Domain\Pokemon\PokemonRepositoryInterface;
 use Jp\Dex\Domain\PokemonMoves\PokemonMove;
 use Jp\Dex\Domain\PokemonMoves\PokemonMoveFormatter;
 use Jp\Dex\Domain\Versions\DexVersionGroupRepositoryInterface;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class BreedingChainsModel
 {
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $breadcrumbs = [];
+
     private(set) array $pokemon = [];
     private(set) array $move = [];
 
     /** @var BreedingChainRecord[][] $chains */
     private(set) array $chains = [];
 
-
     public function __construct(
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private(set) readonly VersionGroupModel $versionGroupModel,
         private readonly PokemonRepositoryInterface $pokemonRepository,
         private readonly MoveRepositoryInterface $moveRepository,
@@ -36,7 +44,6 @@ final class BreedingChainsModel
         private readonly PokemonMoveFormatter $pokemonMoveFormatter,
     ) {}
 
-
     /**
      * Set breeding chain data for this Pokémon, move, and version group combination.
      */
@@ -46,17 +53,36 @@ final class BreedingChainsModel
         string $moveIdentifier,
         LanguageId $languageId,
     ): void {
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        $this->redirect = '';
+        $this->title = '';
+        $this->breadcrumbs = [];
 
-        $pokemon = $this->pokemonRepository->getByIdentifier($pokemonIdentifier);
-        $move = $this->moveRepository->getByIdentifier($moveIdentifier);
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
+
+        try {
+            $pokemon = $this->pokemonRepository->getByIdentifier($pokemonIdentifier);
+        } catch (PokemonNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/pokemon";
+            return;
+        }
+
+        try {
+            $move = $this->moveRepository->getByIdentifier($moveIdentifier);
+        } catch (MoveNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/pokemon/$pokemon->identifier";
+            return;
+        }
 
         $pokemonName = $this->pokemonNameRepository->getByLanguageAndPokemon(
             $languageId,
             $pokemon->id,
         );
         $this->pokemon = [
-            'identifier' => $pokemon->identifier,
             'name' => $pokemonName->name,
         ];
 
@@ -65,8 +91,26 @@ final class BreedingChainsModel
             'name' => $moveName->name,
         ];
 
+        $this->title = "Porydex - Pokémon - $pokemonName->name - $moveName->name Breeding Chains";
+
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/pokemon",
+            'text' => 'Pokémon',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/pokemon/$pokemon->identifier",
+            'text' => $pokemonName->name,
+        ], [
+            'url' => "/dex/$versionGroup->identifier/pokemon/$pokemon->identifier#egg-moves",
+            'text' => 'Egg Moves',
+        ], [
+            'text' => $moveName->name,
+        ]];
+
         $chains = $this->breedingChainFinder->findChains(
-            $versionGroupId,
+            $versionGroup->id,
             $pokemon->id,
             $move->id,
         );
@@ -115,4 +159,3 @@ final class BreedingChainsModel
         );
     }
 }
-

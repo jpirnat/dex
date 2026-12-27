@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class BreedingChainsView
 {
     public function __construct(
-        private BreedingChainsModel $breedingChainsModel,
+        private BreedingChainsModel $model,
         private DexFormatter $dexFormatter,
     ) {}
 
@@ -19,34 +19,28 @@ final readonly class BreedingChainsView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->breedingChainsModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-
-        $pokemon = $this->breedingChainsModel->pokemon;
-        $move = $this->breedingChainsModel->move;
-
-        $chainsData = $this->breedingChainsModel->chains;
+        $chainsData = $this->model->chains;
         $chains = [];
         foreach ($chainsData as $chainId => $chain) {
             $records = [];
             foreach ($chain as $record) {
                 $records[] = [
-                    'icon' => $record->getIcon(),
-                    'identifier' => $record->getIdentifier(),
-                    'name' => $record->getName(),
+                    'icon' => $record->icon,
+                    'identifier' => $record->identifier,
+                    'name' => $record->name,
                     'versionGroup' => $this->dexFormatter->formatDexVersionGroup(
-                        $record->getVersionGroup()
+                        $record->versionGroup
                     ),
                     'eggGroups' => $this->dexFormatter->formatDexEggGroups(
-                        $record->getEggGroups(),
+                        $record->eggGroups,
                     ),
                     'genderRatio' => [
-                        'icon' => $record->getGenderRatio()->getIcon(),
-                        'description' => $record->getGenderRatio()->getDescription(),
+                        'icon' => $record->genderRatio->icon,
+                        'description' => $record->genderRatio->description,
                     ],
-                    'eggCycles' => $record->getEggCycles(),
-                    'stepsToHatch' => $record->getStepsToHatch(),
-                    'moveMethod' => $record->getMoveMethod(),
+                    'eggCycles' => $record->eggCycles,
+                    'stepsToHatch' => $record->stepsToHatch,
+                    'moveMethod' => $record->moveMethod,
                 ];
             }
             $chains[] = [
@@ -56,40 +50,15 @@ final readonly class BreedingChainsView
             ];
         }
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $pokemonIdentifier = $pokemon['identifier'];
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/pokemon",
-            'text' => 'Pokémon',
-        ], [
-            'url' => "/dex/$vgIdentifier/pokemon/$pokemonIdentifier",
-            'text' => $pokemon['name'],
-        ], [
-            'url' => "/dex/$vgIdentifier/pokemon/$pokemonIdentifier#egg-moves",
-            'text' => 'Egg Moves',
-        ], [
-            'text' => $move['name'],
-        ]];
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Pokémon - ' . $pokemon['name'] . ' - '. $move['name']
-                    . ' Breeding Chains',
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
 
-                'breadcrumbs' => $breadcrumbs,
-
-                'pokemon' => [
-                    'name' => $pokemon['name'],
-                ],
-                'move' => [
-                    'name' => $move['name'],
-                ],
-                'chains' => $chains,
-            ]
-        ]);
+            'pokemon' => $this->model->pokemon,
+            'move' => $this->model->move,
+            'chains' => $chains,
+        ]]);
     }
 }
