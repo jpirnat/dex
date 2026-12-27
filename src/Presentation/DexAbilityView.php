@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexAbilityView
 {
     public function __construct(
-        private DexAbilityModel $dexAbilityModel,
+        private DexAbilityModel $model,
         private DexFormatter $dexFormatter,
     ) {}
 
@@ -19,45 +19,21 @@ final readonly class DexAbilityView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexAbilityModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
-
-        $ability = $this->dexAbilityModel->ability;
-        $flags = $this->dexAbilityModel->flags;
-        $stats = $this->dexAbilityModel->stats;
-        $pokemon = $this->dexAbilityModel->pokemon;
-
+        $pokemon = $this->model->pokemon;
         $pokemon = $this->dexFormatter->formatDexPokemon($pokemon);
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/abilities",
-            'text' => 'Abilities',
-        ], [
-            'text' => $ability['name'],
-        ]];
-
         return new JsonResponse(['data' => [
-            'title' => 'Porydex - Abilities - ' . $ability['name'],
-            'breadcrumbs' => $breadcrumbs,
-            'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
+            'redirect' => $this->model->redirect,
 
-            'versionGroup' => [
-                'identifier' => $versionGroup->identifier,
-                'hasAbilities' => $versionGroup->hasAbilities,
-                'hasBreeding' => $versionGroup->hasBreeding,
-                'hasEvYields' => $versionGroup->hasEvYields,
-                'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
-            ],
-            'ability' => $ability,
-            'flags' => $flags,
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
+
+            'versionGroup' => $this->model->versionGroup,
+            'ability' => $this->model->ability,
+            'flags' => $this->model->flags,
             'pokemons' => $pokemon,
-            'stats' => $stats,
+            'stats' => $this->model->stats,
         ]]);
     }
 }

@@ -13,13 +13,12 @@ const app = createApp({
 
         const breadcrumbs = ref([]);
         const versionGroups = ref([]);
+
         const versionGroup = ref({});
         const ability = ref({});
         const flags = ref([]);
         const pokemons = ref([]);
         const stats = ref([]);
-
-        const filterName = ref('');
 
         const loadData = async function() {
             const url = new URL(window.location);
@@ -29,13 +28,18 @@ const app = createApp({
             });
             const json = await response.json();
 
-            isFirstLoadComplete.value = true;
-
             if (!json.data) {
                 return;
             }
 
             const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
 
             document.title = data.title;
             breadcrumbs.value = data.breadcrumbs;
@@ -48,6 +52,8 @@ const app = createApp({
             stats.value = data.stats;
         };
         loadData();
+
+        const filterName = ref('');
 
         return {
             isFirstLoadComplete,

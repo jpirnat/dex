@@ -15,9 +15,15 @@ use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroupId;
 use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class DexAbilityModel
 {
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
     private(set) array $ability = [];
     private(set) array $flags = [];
     private(set) array $stats = [];
@@ -26,7 +32,7 @@ final class DexAbilityModel
     private(set) array $pokemon = [];
 
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly AbilityRepositoryInterface $abilityRepository,
         private readonly AbilityNameRepositoryInterface $abilityNameRepository,
         private readonly AbilityDescriptionRepositoryInterface $abilityDescriptionRepository,
@@ -43,24 +49,29 @@ final class DexAbilityModel
         string $abilityIdentifier,
         LanguageId $languageId,
     ): void {
+        $this->redirect = '';
+        $this->title = 'Porydex - Abilities';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
         $this->ability = [];
         $this->flags = [];
         $this->stats = [];
         $this->pokemon = [];
 
         try {
-            $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
         } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
             return;
         }
 
         try {
             $ability = $this->abilityRepository->getByIdentifier($abilityIdentifier);
         } catch (AbilityNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/abilities";
             return;
         }
-
-        $this->versionGroupModel->setWithAbility($ability->id);
 
         $abilityName = $this->abilityNameRepository->getByLanguageAndAbility(
             $languageId,
@@ -68,10 +79,37 @@ final class DexAbilityModel
         );
 
         $abilityDescription = $this->abilityDescriptionRepository->getByAbility(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
             $ability->id,
         );
+
+        $this->title = "Porydex - Abilities - $abilityName->name";
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/abilities",
+            'text' => 'Abilities',
+        ], [
+            'text' => $abilityName->name,
+        ]];
+
+        $versionGroups = $this->vgRepository->getWithAbility($ability->id);
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+            'hasAbilities' => $versionGroup->hasAbilities,
+            'hasBreeding' => $versionGroup->hasBreeding,
+            'hasEvYields' => $versionGroup->hasEvYields,
+            'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
+        ];
 
         $this->ability = [
             'identifier' => $ability->identifier,
@@ -79,12 +117,12 @@ final class DexAbilityModel
             'description' => $abilityDescription->description,
         ];
 
-        $this->setFlags($versionGroupId, $ability->id, $languageId);
+        $this->setFlags($versionGroup->id, $ability->id, $languageId);
 
-        $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroupId, $languageId);
+        $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroup->id, $languageId);
 
         $this->pokemon = $this->dexPokemonRepository->getWithAbility(
-            $versionGroupId,
+            $versionGroup->id,
             $ability->id,
             $languageId,
         );
