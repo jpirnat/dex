@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexItemsView
 {
     public function __construct(
-        private DexItemsModel $dexItemsModel,
-        private DexFormatter $dexFormatter,
+        private DexItemsModel $model,
     ) {}
 
     /**
@@ -19,34 +18,14 @@ final readonly class DexItemsView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexItemsModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $items = $this->dexItemsModel->items;
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'Items',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasItemIcons' => $versionGroup->id->hasItemIcons(),
-                    'hasItemDescriptions' => $versionGroup->id->hasItemDescriptions(),
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'items' => $this->dexFormatter->formatDexItems($items),
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'items' => $this->model->items,
+        ]]);
     }
 }

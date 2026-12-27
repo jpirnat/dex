@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed, watch } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexPagination from '../components/dex-pagination.js';
@@ -8,97 +8,122 @@ const app = createApp({
         DexBreadcrumbs,
         DexPagination,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            items: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
 
-            filterName: '',
-            filterDescription: '',
+        const versionGroup = ref({});
+        const items = ref([]);
 
-            currentPage: 1,
-            itemsPerPage: 20,
-        };
-    },
-    computed: {
-        queryParams() {
+        const filterName = ref('');
+        const filterDescription = ref('');
+
+        const currentPage = ref(1);
+        const itemsPerPage = ref(20);
+
+        const queryParams = computed(function() {
             const queryParams = [];
 
-            if (this.filterName) {
-                queryParams.push(`name=${encodeURIComponent(this.filterName)}`);
+            if (filterName.value) {
+                queryParams.push(`name=${encodeURIComponent(filterName.value)}`);
             }
-            if (this.filterDescription) {
-                queryParams.push(`description=${encodeURIComponent(this.filterDescription)}`);
+            if (filterDescription.value) {
+                queryParams.push(`description=${encodeURIComponent(filterDescription.value)}`);
             }
 
             return queryParams.length > 0
                 ? '?' + queryParams.join('&')
                 : '';
-        },
-        filteredItems() {
-            let filteredItems = this.items;
-
-            if (this.filterName) {
-                filteredItems = filteredItems.filter(a => a.name.toLowerCase().includes(
-                    this.filterName.toLowerCase()
-                ));
-            }
-
-            if (this.filterDescription) {
-                filteredItems = filteredItems.filter(a => a.description.toLowerCase().includes(
-                    this.filterDescription.toLowerCase()
-                ));
-            }
-
-            return filteredItems;
-        },
-        paginatedItems() {
-            const start = (this.currentPage - 1) * this.itemsPerPage;
-            const end = start + this.itemsPerPage;
-            return this.filteredItems.slice(start, end);
-        },
-    },
-    async created() {
-        const url = new URL(window.location);
-
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
         });
-        const json = await response.json();
 
-        this.isFirstLoadComplete = true;
+        const filteredItems = computed(function() {
+            let filteredItemsValue = items.value;
 
-        if (!json.data) {
-            return;
-        }
+            const filterNameValue = filterName.value.toLowerCase();
+            if (filterNameValue) {
+                filteredItemsValue = filteredItemsValue.filter(i => {
+                    const name = i.name.toLowerCase();
+                    return name.includes(filterNameValue);
+                });
+            }
 
-        const data = json.data;
+            const filterDescriptionValue = filterDescription.value.toLowerCase();
+            if (filterDescriptionValue) {
+                filteredItemsValue = filteredItemsValue.filter(i => {
+                    const description = i.description.toLowerCase();
+                    return description.includes(filterDescriptionValue);
+                });
+            }
 
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.items = data.items;
+            return filteredItemsValue;
+        });
 
-        const filterName = url.searchParams.get('name');
-        const filterDescription = url.searchParams.get('description');
-        if (filterName) {
-            this.filterName = filterName;
-        }
-        if (filterDescription && this.versionGroup.hasItemDescriptions) {
-            this.filterDescription = filterDescription;
-        }
-    },
-    watch: {
-        filterName() {
-            this.currentPage = 1;
-        },
-        filterDescription() {
-            this.currentPage = 1;
-        },
+        const paginatedItems = computed(function() {
+            const start = (currentPage.value - 1) * itemsPerPage.value;
+            const end = start + itemsPerPage.value;
+            return filteredItems.value.slice(start, end);
+        });
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+
+            versionGroup.value = data.versionGroup;
+            items.value = data.items;
+
+            const filterNameValue = url.searchParams.get('name');
+            const filterDescriptionValue = url.searchParams.get('description');
+            if (filterNameValue) {
+                filterName.value = filterNameValue;
+            }
+            if (filterDescriptionValue && versionGroup.value.hasItemDescriptions) {
+                filterDescription.value = filterDescriptionValue;
+            }
+        };
+        loadData();
+
+        watch(filterName, function() {
+            currentPage.value = 1;
+        });
+        watch(filterDescription, function() {
+            currentPage.value = 1;
+        });
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            queryParams,
+            currentPage,
+            itemsPerPage,
+            filterName,
+            filterDescription,
+            filteredItems,
+            paginatedItems,
+        };
     },
 });
 

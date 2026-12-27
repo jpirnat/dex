@@ -304,22 +304,6 @@ final readonly class DexFormatter
     }
 
     /**
-     * Transform an array of dex item objects into a renderable data array.
-     *
-     * @param DexItem[] $dexItems
-     */
-    public function formatDexItems(array $dexItems): array
-    {
-        $items = [];
-
-        foreach ($dexItems as $dexItem) {
-            $items[] = $this->formatDexItem($dexItem);
-        }
-
-        return $items;
-    }
-
-    /**
      * Transform a dex move object into a renderable data array.
      */
     public function formatDexItem(DexItem $dexItem): array

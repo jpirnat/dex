@@ -80,11 +80,11 @@ const app = createApp({
             breadcrumbs,
             versionGroups,
             versionGroup,
+            queryParams,
             abilities,
             flags,
             filterName,
             filterDescription,
-            queryParams,
         };
     },
 });
