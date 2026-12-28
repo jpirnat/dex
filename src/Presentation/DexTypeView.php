@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexTypeView
 {
     public function __construct(
-        private DexTypeModel $dexTypeModel,
-        private DexFormatter $dexFormatter,
+        private DexTypeModel $model,
     ) {}
 
     /**
@@ -19,63 +18,21 @@ final readonly class DexTypeView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexTypeModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $type = $this->dexTypeModel->type;
-        $types = $this->dexTypeModel->types;
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        $damageDealt = $this->dexTypeModel->damageDealt;
-        $damageTaken = $this->dexTypeModel->damageTaken;
-
-        $stats = $this->dexTypeModel->stats;
-        $pokemon = $this->dexTypeModel->pokemon;
-        $pokemon = $this->dexFormatter->formatDexPokemon($pokemon);
-
-        $moves = $this->dexTypeModel->moves;
-        $moves = $this->dexFormatter->formatDexMoves($moves);
-
-
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/types",
-            'text' => 'Types',
-        ], [
-            'text' => $type['name'],
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Types - ' . $type['name'],
-
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasAbilities' => $versionGroup->hasAbilities,
-                    'hasBreeding' => $versionGroup->hasBreeding,
-                    'hasEvYields' => $versionGroup->hasEvYields,
-                    'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
-                    'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'type' => $type,
-
-                'types' => $this->dexFormatter->formatDexTypes($types),
-                'damageDealt' => $damageDealt,
-                'damageTaken' => $damageTaken,
-
-                'pokemons' => $pokemon,
-                'stats' => $stats,
-
-                'moves' => $moves,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'type' => $this->model->type,
+            'types' => $this->model->types,
+            'damageDealt' => $this->model->damageDealt,
+            'damageTaken' => $this->model->damageTaken,
+            'pokemons' => $this->model->pokemon,
+            'stats' => $this->model->stats,
+            'moves' => $this->model->moves,
+        ]]);
     }
 }

@@ -4,21 +4,24 @@ declare(strict_types=1);
 namespace Jp\Dex\Application\Models;
 
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Moves\DexMove;
 use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
-use Jp\Dex\Domain\Pokemon\DexPokemon;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
-use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Types\DexTypeRepositoryInterface;
 use Jp\Dex\Domain\Types\TypeMatchupRepositoryInterface;
+use Jp\Dex\Domain\Types\TypeNotFoundException;
 use Jp\Dex\Domain\Types\TypeRepositoryInterface;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class DexTypeModel
 {
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
     private(set) array $type = [];
-
-    /** @var DexType[] $dexType */
     private(set) array $types = [];
 
     /** @var float[] $damageDealt */
@@ -27,17 +30,12 @@ final class DexTypeModel
     /** @var float[] $damageTaken */
     private(set) array $damageTaken = [];
 
-    private(set) array $stats = [];
-
-    /** @var DexPokemon[] $pokemon */
     private(set) array $pokemon = [];
-
-    /** @var DexMove[] $moves */
+    private(set) array $stats = [];
     private(set) array $moves = [];
 
-
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly TypeRepositoryInterface $typeRepository,
         private readonly DexTypeRepositoryInterface $dexTypeRepository,
         private readonly TypeMatchupRepositoryInterface $typeMatchupRepository,
@@ -45,7 +43,6 @@ final class DexTypeModel
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
         private readonly DexMoveRepositoryInterface $dexMoveRepository,
     ) {}
-
 
     /**
      * Set data for the dex type page.
@@ -55,16 +52,65 @@ final class DexTypeModel
         string $typeIdentifier,
         LanguageId $languageId,
     ): void {
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        $this->redirect = '';
+        $this->title = 'Porydex - Types';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
+        $this->type = [];
+        $this->types = [];
+        $this->damageDealt = [];
+        $this->damageTaken = [];
+        $this->pokemon = [];
+        $this->stats = [];
+        $this->moves = [];
 
-        $type = $this->typeRepository->getByIdentifier($typeIdentifier);
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
 
-        $this->versionGroupModel->setWithType($type->id);
+        try {
+            $type = $this->typeRepository->getByIdentifier($typeIdentifier);
+        } catch (TypeNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/types";
+            return;
+        }
 
         $dexType = $this->dexTypeRepository->getById(
             $type->id,
             $languageId,
         );
+
+        $this->title = "Porydex - Types - $dexType->name";
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/types",
+            'text' => 'Types',
+        ], [
+            'text' => $dexType->name,
+        ]];
+
+        $versionGroups = $this->vgRepository->getWithType($type->id);
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+            'hasAbilities' => $versionGroup->hasAbilities,
+            'hasBreeding' => $versionGroup->hasBreeding,
+            'hasEvYields' => $versionGroup->hasEvYields,
+            'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
+            'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
+        ];
 
         $this->type = [
             'identifier' => $dexType->identifier,
@@ -72,18 +118,22 @@ final class DexTypeModel
         ];
 
         // Get the type matchups.
-        $this->types = $this->dexTypeRepository->getMainByVersionGroup(
-            $versionGroupId,
+        $dexTypes = $this->dexTypeRepository->getMainByVersionGroup(
+            $versionGroup->id,
             $languageId,
         );
+        foreach ($dexTypes as $dexType) {
+            $this->types[] = $dexType->asArray;
+        }
+
         $this->damageDealt = [];
         $this->damageTaken = [];
         $attackingMatchups = $this->typeMatchupRepository->getByAttackingType(
-            $this->versionGroupModel->versionGroup->generationId,
+            $versionGroup->generationId,
             $type->id,
         );
         $defendingMatchups = $this->typeMatchupRepository->getByDefendingType(
-            $this->versionGroupModel->versionGroup->generationId,
+            $versionGroup->generationId,
             $type->id,
         );
         foreach ($attackingMatchups as $matchup) {
@@ -95,20 +145,29 @@ final class DexTypeModel
             $this->damageTaken[$attackingTypeIdentifier] = $matchup->multiplier;
         }
 
-        $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroupId, $languageId);
-
         // Get Pokémon with this type.
-        $this->pokemon = $this->dexPokemonRepository->getByType(
-            $versionGroupId,
+        $dexPokemons = $this->dexPokemonRepository->getByType(
+            $versionGroup->id,
             $type->id,
+            $languageId,
+        );
+        foreach ($dexPokemons as $dexPokemon) {
+            $this->pokemon[] = $dexPokemon->asArray;
+        }
+
+        $this->stats = $this->dexStatRepository->getByVersionGroup(
+            $versionGroup->id,
             $languageId,
         );
 
         // Get moves with this type.
-        $this->moves = $this->dexMoveRepository->getByType(
-            $versionGroupId,
+        $dexMoves = $this->dexMoveRepository->getByType(
+            $versionGroup->id,
             $type->id,
             $languageId,
         );
+        foreach ($dexMoves as $dexMove) {
+            $this->moves[] = $dexMove->asArray;
+        }
     }
 }
