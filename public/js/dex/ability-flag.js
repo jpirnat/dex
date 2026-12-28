@@ -57,6 +57,7 @@ const app = createApp({
 
             isFirstLoadComplete.value = true;
 
+            document.title = data.title;
             breadcrumbs.value = data.breadcrumbs;
             versionGroups.value = data.versionGroups;
 

@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexMoveFlagView
 {
     public function __construct(
-        private DexMoveFlagModel $dexMoveFlagModel,
-        private DexFormatter $dexFormatter,
+        private DexMoveFlagModel $model,
     ) {}
 
     /**
@@ -19,41 +18,16 @@ final readonly class DexMoveFlagView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexMoveFlagModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $flag = $this->dexMoveFlagModel->flag;
-        $moves = $this->dexMoveFlagModel->moves;
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/moves",
-            'text' => 'Moves',
-        ], [
-            'url' => "/dex/$vgIdentifier/moves#flags",
-            'text' => 'Flags',
-        ], [
-            'text' => $flag['name'],
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'flag' => $flag,
-                'moves' => $this->dexFormatter->formatDexMoves($moves),
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'flag' => $this->model->flag,
+            'moves' => $this->model->moves,
+        ]]);
     }
 }

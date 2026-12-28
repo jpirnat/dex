@@ -3,9 +3,6 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models;
 
-use Jp\Dex\Domain\Abilities\AbilityId;
-use Jp\Dex\Domain\Abilities\Flags\AbilityFlagId;
-use Jp\Dex\Domain\Moves\Flags\MoveFlagId;
 use Jp\Dex\Domain\Moves\MoveId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 use Jp\Dex\Domain\Types\TypeId;
@@ -69,67 +66,11 @@ final class VersionGroupModel
     }
 
     /**
-     * Set the navigable version groups to those that have this move flag.
-     */
-    public function setWithMoveFlag(MoveFlagId $flagId): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithMoveFlag($flagId);
-    }
-
-    /**
      * Set the navigable version groups to those that have this type.
      */
     public function setWithType(TypeId $typeId): void
     {
         $this->versionGroups = $this->vgRepository->getWithType($typeId);
-    }
-
-    /**
-     * Set the navigable version groups to those that have abilities.
-     */
-    public function setWithAbilities(): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithAbilities();
-    }
-
-    /**
-     * Set the navigable version groups to those that have this ability.
-     */
-    public function setWithAbility(AbilityId $abilityId): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithAbility($abilityId);
-    }
-
-    /**
-     * Set the navigable version groups to those that have this ability flag.
-     */
-    public function setWithAbilityFlag(AbilityFlagId $flagId): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithAbilityFlag($flagId);
-    }
-
-    /**
-     * Set the navigable version groups to those that have natures.
-     */
-    public function setWithNatures(): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithNatures();
-    }
-
-    /**
-     * Set the navigable version groups to those that have TMs.
-     */
-    public function setWithTms(): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithTms();
-    }
-
-    /**
-     * Set the navigable version groups to those that have breeding.
-     */
-    public function setWithBreeding(): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithBreeding();
     }
 
     /**

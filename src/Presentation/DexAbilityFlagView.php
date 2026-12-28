@@ -21,6 +21,7 @@ final readonly class DexAbilityFlagView
         return new JsonResponse(['data' => [
             'redirect' => $this->model->redirect,
 
+            'title' => $this->model->title,
             'breadcrumbs' => $this->model->breadcrumbs,
             'versionGroups' => $this->model->versionGroups,
 

@@ -13,6 +13,7 @@ use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 final class DexAbilityFlagModel
 {
     private(set) string $redirect = '';
+    private(set) string $title = '';
     private(set) array $breadcrumbs = [];
     private(set) array $versionGroups = [];
     private(set) array $versionGroup = [];
@@ -34,6 +35,7 @@ final class DexAbilityFlagModel
         LanguageId $languageId,
     ): void {
         $this->redirect = '';
+        $this->title = '';
         $this->breadcrumbs = [];
         $this->versionGroups = [];
         $this->versionGroup = [];
@@ -60,6 +62,7 @@ final class DexAbilityFlagModel
             $languageId,
         );
 
+        $this->title = "Porydex - Ability Flags - $dexFlag->name";
         $this->breadcrumbs = [[
             'url' => "/dex/$versionGroup->identifier",
             'text' => 'Dex',
