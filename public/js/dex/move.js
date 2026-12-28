@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexTypeLink from '../components/dex-type-link.js';
@@ -16,100 +16,60 @@ const app = createApp({
     directives: {
         tooltip: vTooltip,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            move: {},
-            types: [],
-            damageDealt: {},
-            flags: [],
-            methods: [],
-            learnsetVgs: [],
-            showAbilities: true,
-            stats: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
 
-            hoverDamageDealt: null,
+        const versionGroup = ref({});
+        const move = ref({});
+        const types = ref([]);
+        const damageDealt = ref({});
+        const statChanges = ref([]);
+        const flags = ref([]);
+        const methods = ref([]);
+        const learnsetVgs = ref([]);
+        const stats = ref([]);
 
-            hasMultipleGens: false,
-            showOtherGens: false,
-        };
-    },
-    computed: {
-        showOtherDetails() {
-            return this.move.minHits > 0
-                || this.move.infliction
-                || this.move.minTurns > 0
-                || this.move.critRate > 0
-                || this.move.flinchPercent > 0
-                || this.move.recoilPercent !== 0
-                || this.move.healPercent !== 0
-                || this.statChanges.length > 0
-            ;
-        },
-        visibleVersionGroups() {
-            if (this.showOtherGens) {
-                return this.learnsetVgs;
-            }
+        const loadData = async function() {
+            const url = new URL(window.location);
 
-            return this.learnsetVgs.filter(vg => vg.generationId === this.versionGroup.generationId);
-        },
-        visibleMethods() {
-            if (this.showOtherGens) {
-                return this.methods;
-            }
-
-            return this.methods.filter(m => {
-                return this.visibleVersionGroups.some(vg => m.pokemons.some(p => vg.identifier in p.vgData));
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
             });
-        }
-    },
-    async created() {
-        const url = new URL(window.location);
+            const json = await response.json();
 
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
-        });
-        const json = await response.json();
+            if (!json.data) {
+                return;
+            }
 
-        this.isFirstLoadComplete = true;
+            const data = json.data;
 
-        if (!json.data) {
-            return;
-        }
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
 
-        const data = json.data;
+            isFirstLoadComplete.value = true;
 
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.move = data.move;
-        this.types = data.types;
-        this.damageDealt = data.damageDealt;
-        this.statChanges = data.statChanges;
-        this.flags = data.flags;
-        this.methods = data.methods;
-        this.learnsetVgs = data.learnsetVgs;
-        this.showAbilities = data.showAbilities;
-        this.stats = data.stats;
+            document.title = data.title;
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
 
-        document.title = data.title;
+            versionGroup.value = data.versionGroup;
+            move.value = data.move;
+            statChanges.value = data.statChanges;
+            types.value = data.types;
+            damageDealt.value = data.damageDealt;
+            flags.value = data.flags;
+            methods.value = data.methods;
+            learnsetVgs.value = data.learnsetVgs;
+            stats.value = data.stats;
+        };
+        loadData();
 
-        const showOtherGens = window.localStorage.getItem('dexMoveShowOtherGens') ?? 'false';
-        this.showOtherGens = JSON.parse(showOtherGens);
-
-        this.hasMultipleGens = false;
-        let gens = {};
-        this.learnsetVgs.forEach(vg => {
-            gens[vg.generationId] = 1;
-        });
-        this.hasMultipleGens = Object.keys(gens).length > 1;
-    },
-    methods: {
-        powerText(move) {
+        const powerText = function(move) {
             if (move.power === 0) {
                 return '—'; // em dash
             }
@@ -117,23 +77,89 @@ const app = createApp({
                 return '*';
             }
             return move.power;
-        },
-        accuracyText(move) {
+        };
+
+        const accuracyText = function(move) {
             if (move.accuracy === 101) {
                 return '—'; // em dash
             }
             return move.accuracy + '%';
-        },
-        onDamageDealtHover(multiplier) {
-            this.hoverDamageDealt = multiplier;
-        },
-        onDamageDealtUnhover() {
-            this.hoverDamageDealt = null;
-        },
-        toggleOtherGens() {
-            this.showOtherGens = !this.showOtherGens;
-            window.localStorage.setItem('dexMoveShowOtherGens', this.showOtherGens);
-        },
+        };
+
+        const showOtherDetails = computed(function() {
+            return move.value.minHits > 0
+                || move.value.infliction
+                || move.value.minTurns > 0
+                || move.value.critRate > 0
+                || move.value.flinchPercent > 0
+                || move.value.recoilPercent !== 0
+                || move.value.healPercent !== 0
+                || statChanges.value.length > 0
+                ;
+        });
+
+        const hoverDamageDealt = ref(null);
+        const onDamageDealtHover = function(multiplier) {
+            hoverDamageDealt.value = multiplier;
+        };
+        const onDamageDealtUnhover = function() {
+            hoverDamageDealt.value = null;
+        };
+
+        const hasMultipleGens = computed(function() {
+            return new Set(learnsetVgs.value.map(vg => vg.generationId)).size > 1;
+        });
+
+        const oJson = window.localStorage.getItem('dexMoveShowOtherGens') ?? 'false';
+        const oParsed = JSON.parse(oJson);
+        const showOtherGens = ref(oParsed);
+
+        const toggleOtherGens = function() {
+            showOtherGens.value = !showOtherGens.value;
+            window.localStorage.setItem('dexMoveShowOtherGens', showOtherGens.value);
+        };
+
+        const visibleVersionGroups = computed(function() {
+            if (showOtherGens.value) {
+                return learnsetVgs.value;
+            }
+
+            return learnsetVgs.value.filter(vg => vg.generationId === versionGroup.value.generationId);
+        });
+
+        const visibleMethods = computed(function() {
+            if (showOtherGens.value) {
+                return methods.value;
+            }
+
+            return methods.value.filter(m => {
+                return visibleVersionGroups.value.some(vg => m.pokemons.some(p => vg.identifier in p.vgData));
+            });
+        });
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            move,
+            powerText,
+            accuracyText,
+            showOtherDetails,
+            statChanges,
+            types,
+            damageDealt,
+            hoverDamageDealt,
+            onDamageDealtHover,
+            onDamageDealtUnhover,
+            flags,
+            stats,
+            visibleMethods,
+            hasMultipleGens,
+            showOtherGens,
+            toggleOtherGens,
+            visibleVersionGroups,
+        };
     },
 });
 

@@ -12,7 +12,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexMoveView
 {
     public function __construct(
-        private DexMoveModel $dexMoveModel,
+        private DexMoveModel $model,
         private DexFormatter $dexFormatter,
     ) {}
 
@@ -21,21 +21,7 @@ final readonly class DexMoveView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexMoveModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
-
-        $move = $this->dexMoveModel->move;
-        $move = $move->asArray;
-        $move += $this->dexMoveModel->detailedData;
-
-        $types = $this->dexMoveModel->types;
-        $damageDealt = $this->dexMoveModel->damageDealt;
-
-        $statChanges = $this->dexMoveModel->statChanges;
-        $flags = $this->dexMoveModel->flags;
-
-        $dexMovePokemonModel = $this->dexMoveModel->dexMovePokemonModel;
+        $dexMovePokemonModel = $this->model->dexMovePokemonModel;
         $learnsetVgs = $dexMovePokemonModel->learnsetVgs;
         $stats = $dexMovePokemonModel->stats;
         $methods = $dexMovePokemonModel->methods;
@@ -48,43 +34,24 @@ final readonly class DexMoveView
             $method->sortPokemon($bySort);
         }
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/moves",
-            'text' => 'Moves',
-        ], [
-            'text' => $move['name'],
-        ]];
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Moves - ' . $move['name'],
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-                'versionGroup' => [
-                    'id' => $versionGroup->id->value,
-                    'identifier' => $versionGroup->identifier,
-                    'generationId' => $versionGroup->generationId->value,
-                ],
+            'versionGroup' => $this->model->versionGroup,
+            'move' => $this->model->move + $this->model->detailedData,
+            'statChanges' => $this->model->statChanges,
+            'types' => $this->model->types,
+            'damageDealt' => $this->model->damageDealt,
+            'flags' => $this->model->flags,
 
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'move' => $move,
-                'types' => $this->dexFormatter->formatDexTypes($types),
-                'damageDealt' => $damageDealt,
-                'statChanges' => $statChanges,
-                'flags' => $flags,
-
-                'methods' => $this->formatDexMovePokemonMethods($methods),
-                'learnsetVgs' => $this->dexFormatter->formatDexVersionGroups($learnsetVgs),
-                'showAbilities' => $versionGroup->hasAbilities,
-                'stats' => $stats,
-            ]
-        ]);
+            'methods' => $this->formatDexMovePokemonMethods($methods),
+            'learnsetVgs' => $this->dexFormatter->formatDexVersionGroups($learnsetVgs),
+            'stats' => $stats,
+        ]]);
     }
 
     /**

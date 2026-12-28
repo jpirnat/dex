@@ -32,10 +32,6 @@ export default {
             type: Array,
             default: [],
         },
-        showAbilities: {
-            type: Boolean,
-            default: true,
-        },
     },
     data() {
         return {
@@ -45,7 +41,7 @@ export default {
     },
     computed: {
         colspan() {
-            return 4 + this.versionGroups.length + this.stats.length + (this.showAbilities ? 1 : 0);
+            return 4 + this.versionGroups.length + this.stats.length + (this.versionGroup.hasAbilities ? 1 : 0);
         },
         visiblePokemons() {
             return this.method.pokemons.filter(p => this.versionGroups.some(vg => vg.identifier in p.vgData));
@@ -95,7 +91,7 @@ export default {
                     }"
                 >Pokémon</th>
                 <th scope="col">Types</th>
-                <th v-if="showAbilities" scope="col">Abilities</th>
+                <th v-if="versionGroup.hasAbilities" scope="col">Abilities</th>
                 <th v-for="stat in stats" :key="stat.identifier" scope="col" class="dex-table--number dex-table__header--sortable"
                     @click="sortBy(stat.identifier, 'desc', p => p.baseStats[stat.identifier])"
                     :class="{
@@ -188,7 +184,7 @@ export default {
                         ></dex-type-link>
                     </div>
                 </td>
-                <td v-if="showAbilities">
+                <td v-if="versionGroup.hasAbilities">
                     <div class="dex-table__pokemon-abilities">
                         <a v-for="ability in pokemon.abilities" :key="ability.identifier"
                             :href="'/dex/' + versionGroup.identifier + '/abilities/' + ability.identifier"

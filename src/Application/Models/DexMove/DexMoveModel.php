@@ -3,41 +3,46 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\DexMove;
 
-use Jp\Dex\Application\Models\VersionGroupModel;
 use Jp\Dex\Domain\Categories\CategoryId;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Moves\DexMove;
 use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
 use Jp\Dex\Domain\Moves\Flags\MoveFlagRepositoryInterface;
 use Jp\Dex\Domain\Moves\Inflictions\InflictionId;
 use Jp\Dex\Domain\Moves\MoveId;
+use Jp\Dex\Domain\Moves\MoveNotFoundException;
 use Jp\Dex\Domain\Moves\MoveRepositoryInterface;
 use Jp\Dex\Domain\Moves\MoveType;
+use Jp\Dex\Domain\Moves\VgMoveNotFoundException;
 use Jp\Dex\Domain\Moves\VgMoveRepositoryInterface;
-use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Types\DexTypeRepositoryInterface;
 use Jp\Dex\Domain\Types\TypeId;
 use Jp\Dex\Domain\Types\TypeIdentifier;
 use Jp\Dex\Domain\Types\TypeMatchupRepositoryInterface;
+use Jp\Dex\Domain\Versions\VersionGroup;
 use Jp\Dex\Domain\Versions\VersionGroupId;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class DexMoveModel
 {
-    private(set) DexMove $move;
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
+    private(set) array $move = [];
     private(set) array $detailedData = [];
-
-    /** @var DexType[] $types */
+    private(set) array $statChanges = [];
     private(set) array $types = [];
 
     /** @var float[] $damageDealt */
     private(set) array $damageDealt = [];
 
-    private(set) array $statChanges = [];
     private(set) array $flags = [];
 
 
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly MoveRepositoryInterface $moveRepository,
         private readonly DexMoveRepositoryInterface $dexMoveRepository,
         private readonly VgMoveRepositoryInterface $vgMoveRepository,
@@ -56,36 +61,88 @@ final class DexMoveModel
         string $moveIdentifier,
         LanguageId $languageId,
     ): void {
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        $this->redirect = '';
+        $this->title = 'Porydex - Moves';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
+        $this->move = [];
+        $this->detailedData = [];
+        $this->statChanges = [];
+        $this->types = [];
+        $this->damageDealt = [];
+        $this->flags = [];
 
-        $move = $this->moveRepository->getByIdentifier($moveIdentifier);
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
 
-        // Set version groups for the version group control.
-        $this->versionGroupModel->setWithMove($move->id);
+        try {
+            $move = $this->moveRepository->getByIdentifier($moveIdentifier);
+        } catch (MoveNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/moves";
+            return;
+        }
 
-        $this->move = $this->dexMoveRepository->getById($versionGroupId, $move->id, $languageId);
+        $dexMove = $this->dexMoveRepository->getById(
+            $versionGroup->id,
+            $move->id,
+            $languageId,
+        );
+
+        $this->title = "Porydex - Moves - $dexMove->name";
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/moves",
+            'text' => 'Moves',
+        ], [
+            'text' => $dexMove->name,
+        ]];
+
+
+        $versionGroups = $this->vgRepository->getWithMove($move->id);
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'id' => $versionGroup->id->value,
+            'identifier' => $versionGroup->identifier,
+            'generationId' => $versionGroup->generationId->value,
+            'hasAbilities' => $versionGroup->hasAbilities,
+        ];
+
+        $this->move = $dexMove->asArray;
 
         // Set the move's detailed data.
-        $this->setDetailedData($versionGroupId, $move->id, $languageId);
+        $this->setDetailedData($versionGroup->id, $move->id, $languageId);
 
         if ($move->type->value === MoveType::Z_MOVE) {
             $zMoveImage = $this->vgMoveRepository->getZMoveImage($move->id, $languageId);
             $this->detailedData['zMoveImage'] = $zMoveImage;
         }
 
-        // Set the type matchups.
-        $this->setMatchups($versionGroupId, $move->id, $languageId);
-
         $this->statChanges = $this->vgMoveRepository->getStatChanges(
-            $versionGroupId,
+            $versionGroup->id,
             $move->id,
             $languageId,
         );
 
-        $this->setFlags($versionGroupId, $move->id, $languageId);
+        // Set the type matchups.
+        $this->setMatchups($versionGroup, $move->id, $languageId);
+
+        $this->setFlags($versionGroup->id, $move->id, $languageId);
 
         $this->dexMovePokemonModel->setData(
-            $versionGroupId,
+            $versionGroup->id,
             $move->id,
             $languageId,
         );
@@ -99,7 +156,11 @@ final class DexMoveModel
         MoveId $moveId,
         LanguageId $languageId,
     ): void {
-        $vgMove = $this->vgMoveRepository->getByVgAndMove($versionGroupId, $moveId);
+        try {
+            $vgMove = $this->vgMoveRepository->getByVgAndMove($versionGroupId, $moveId);
+        } catch (VgMoveNotFoundException) {
+            return;
+        }
 
         $infliction = null;
         if ($vgMove->inflictionId->value !== InflictionId::NONE) {
@@ -164,25 +225,34 @@ final class DexMoveModel
      * Set the move's type matchups.
      */
     private function setMatchups(
-        VersionGroupId $versionGroupId,
+        VersionGroup $versionGroup,
         MoveId $moveId,
         LanguageId $languageId,
     ): void {
         $this->types = [];
         $this->damageDealt = [];
 
-        $vgMove = $this->vgMoveRepository->getByVgAndMove($versionGroupId, $moveId);
+        try {
+            $vgMove = $this->vgMoveRepository->getByVgAndMove($versionGroup->id, $moveId);
+        } catch (VgMoveNotFoundException) {
+            return;
+        }
+
         if ($vgMove->categoryId->value === CategoryId::STATUS) {
             // This move doesn't do damage. No matchups needed.
             return;
         }
 
-        $this->types = $this->dexTypeRepository->getMainByVersionGroup(
-            $versionGroupId,
+        $dexTypes = $this->dexTypeRepository->getMainByVersionGroup(
+            $versionGroup->id,
             $languageId,
         );
+        foreach ($dexTypes as $dexType) {
+            $this->types[] = $dexType->asArray;
+        }
+
         $attackingMatchups = $this->typeMatchupRepository->getByAttackingType(
-            $this->versionGroupModel->versionGroup->generationId,
+            $versionGroup->generationId,
             $vgMove->typeId,
         );
         foreach ($attackingMatchups as $matchup) {
@@ -192,7 +262,7 @@ final class DexMoveModel
 
         if ($moveId->value === MoveId::FLYING_PRESS) {
             $attackingMatchups = $this->typeMatchupRepository->getByAttackingType(
-                $this->versionGroupModel->versionGroup->generationId,
+                $versionGroup->generationId,
                 new TypeId(TypeId::FLYING),
             );
             foreach ($attackingMatchups as $matchup) {
