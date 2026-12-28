@@ -5,11 +5,9 @@ namespace Jp\Dex\Presentation;
 
 use Jp\Dex\Application\Models\IvCalculator\IvCalculatorPokemon;
 use Jp\Dex\Domain\Abilities\DexPokemonAbility;
-use Jp\Dex\Domain\Abilities\ExpandedDexPokemonAbility;
 use Jp\Dex\Domain\EggGroups\DexEggGroup;
 use Jp\Dex\Domain\Moves\DexMove;
 use Jp\Dex\Domain\Pokemon\DexPokemon;
-use Jp\Dex\Domain\Pokemon\ExpandedDexPokemon;
 use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Versions\DexVersion;
 use Jp\Dex\Domain\Versions\DexVersionGroup;
@@ -108,35 +106,6 @@ final readonly class DexFormatter
         return $pokemon;
     }
 
-    public function formatExpandedDexPokemon(ExpandedDexPokemon $pokemon): array
-    {
-        return [
-            'identifier' => $pokemon->identifier,
-            'name' => $pokemon->name,
-            'sprite' => $pokemon->sprite,
-            'types' => $this->formatDexTypes($pokemon->types),
-            'abilities' => $this->formatExpandedDexPokemonAbilities($pokemon->abilities),
-            'baseStats' => $pokemon->baseStats,
-            'bst' => $pokemon->bst,
-            'baseExperience' => $pokemon->baseExperience,
-            'evYield' => $pokemon->evYield,
-            'evTotal' => $pokemon->evTotal,
-            'catchRate' => $pokemon->catchRate,
-            'baseFriendship' => $pokemon->baseFriendship,
-            'experienceGroup' => [
-                'name' => $pokemon->experienceGroup->name,
-                'points' => $pokemon->experienceGroup->points,
-            ],
-            'eggGroups' => $this->formatDexEggGroups($pokemon->eggGroups),
-            'genderRatio' => [
-                'icon' => $pokemon->genderRatio->icon,
-                'description' => $pokemon->genderRatio->description,
-            ],
-            'eggCycles' => $pokemon->eggCycles,
-            'stepsToHatch' => $pokemon->stepsToHatch,
-        ];
-    }
-
     /**
      * Transform an array of dex type objects into a renderable data array.
      *
@@ -181,22 +150,6 @@ final readonly class DexFormatter
         }
 
         return $abilities;
-    }
-
-    /**
-     * Transform an array of dex Pokémon ability objects into a renderable data array.
-     *
-     * @param ExpandedDexPokemonAbility[] $abilities
-     */
-    public function formatExpandedDexPokemonAbilities(array $abilities): array
-    {
-        $a = [];
-
-        foreach ($abilities as $ability) {
-            $a[] = $ability->asArray;
-        }
-
-        return $a;
     }
 
     /**

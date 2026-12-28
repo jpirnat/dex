@@ -15,7 +15,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexPokemonView
 {
     public function __construct(
-        private DexPokemonModel $dexPokemonModel,
+        private DexPokemonModel $model,
         private DexFormatter $dexFormatter,
         private EvolutionTableFormatter $evolutionTableFormatter,
     ) {}
@@ -25,29 +25,10 @@ final readonly class DexPokemonView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexPokemonModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        $evolutionTableRows = $this->model->dexPokemonEvolutionsModel->evolutionTableRows;
+        $evolutionTableRows = $this->evolutionTableFormatter->formatRows($evolutionTableRows);
 
-        $pokemon = $this->dexPokemonModel->pokemon;
-        $pokemon = $this->dexFormatter->formatExpandedDexPokemon($pokemon);
-        if (!$versionGroup->hasAbilities) {
-            $pokemon['abilities'] = [];
-        }
-
-        $stats = $this->dexPokemonModel->stats;
-        $breedingPartnersSearchUrl = $this->dexPokemonModel->breedingPartnersSearchUrl;
-
-        $dexPokemonMatchupsModel = $this->dexPokemonModel->dexPokemonMatchupsModel;
-        $types = $dexPokemonMatchupsModel->types;
-        $damageTaken = $dexPokemonMatchupsModel->damageTaken;
-        $damageTakenAbilities = $dexPokemonMatchupsModel->abilities;
-
-        $dexPokemonEvolutionsModel = $this->dexPokemonModel->dexPokemonEvolutionsModel;
-        $evolutionTableRows = $dexPokemonEvolutionsModel->evolutionTableRows;
-
-        $dexPokemonMovesModel = $this->dexPokemonModel->dexPokemonMovesModel;
-        $categories = $dexPokemonMovesModel->categories;
+        $dexPokemonMovesModel = $this->model->dexPokemonMovesModel;
         $learnsetVgs = $dexPokemonMovesModel->learnsetVgs;
         $methods = $dexPokemonMovesModel->methods;
 
@@ -129,51 +110,30 @@ final readonly class DexPokemonView
             }
         }
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/pokemon",
-            'text' => 'Pokémon',
-        ], [
-            'text' => $pokemon['name'],
-        ]];
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Pokémon - ' . $pokemon['name'],
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-                'versionGroup' => [
-                    'id' => $versionGroup->id->value,
-                    'identifier' => $versionGroup->identifier,
-                    'generationId' => $versionGroup->generationId->value,
-                    'hasEvYields' => $versionGroup->hasEvYields,
-                    'hasBreeding' => $versionGroup->hasBreeding,
-                    'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
-                ],
+            'versionGroup' => $this->model->versionGroup,
+            'pokemon' => $this->model->pokemon,
+            'stats' => $this->model->stats,
+            'locale' => $this->model->locale,
 
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
+            'types' => $this->model->dexPokemonMatchupsModel->types,
+            'damageTaken' => $this->model->dexPokemonMatchupsModel->damageTaken,
+            'damageTakenAbilities' => $this->model->dexPokemonMatchupsModel->abilities,
 
-                'pokemon' => $pokemon,
-                'locale' => $this->dexPokemonModel->locale,
-                'stats' => $stats,
+            'breedingPartnersSearchUrl' => $this->model->breedingPartnersSearchUrl,
 
-                'types' => $this->dexFormatter->formatDexTypes($types),
-                'damageTaken' => $damageTaken,
-                'damageTakenAbilities' => $damageTakenAbilities,
+            'evolutionTableRows' => $evolutionTableRows,
 
-                'breedingPartnersSearchUrl' => $breedingPartnersSearchUrl,
-
-                'evolutionTableRows' => $this->evolutionTableFormatter->formatRows($evolutionTableRows),
-
-                'categories' => $this->dexFormatter->formatDexCategories($categories),
-                'methods' => $this->formatDexPokemonMoveMethods($methods),
-                'learnsetVgs' => $this->dexFormatter->formatDexVersionGroups($learnsetVgs),
-            ]
-        ]);
+            'categories' => $this->model->dexPokemonMovesModel->categories,
+            'methods' => $this->formatDexPokemonMoveMethods($methods),
+            'learnsetVgs' => $this->dexFormatter->formatDexVersionGroups($learnsetVgs),
+        ]]);
     }
 
     /**
@@ -187,41 +147,9 @@ final readonly class DexPokemonView
         $methods = [];
 
         foreach ($dexPokemonMoveMethods as $method) {
-            $methods[] = [
-                'identifier' => $method->identifier,
-                'name' => $method->name,
-                'description' => $method->description,
-                'moves' => $this->formatDexPokemonMoves($method->moves),
-            ];
+            $methods[] = $method->asArray;
         }
 
         return $methods;
-    }
-
-    /**
-     * Transform an array of dex Pokémon move objects into a renderable data
-     * array.
-     *
-     * @param DexPokemonMove[] $dexPokemonMoves
-     */
-    public function formatDexPokemonMoves(array $dexPokemonMoves): array
-    {
-        $moves = [];
-
-        foreach ($dexPokemonMoves as $move) {
-            $moves[] = [
-                'vgData' => $move->versionGroupData,
-                'identifier' => $move->identifier,
-                'name' => $move->name,
-                'type' => $move->type->asArray,
-                'category' => $move->category->asArray,
-                'pp' => $move->pp,
-                'power' => $move->power,
-                'accuracy' => $move->accuracy,
-                'description' => $move->description,
-            ];
-        }
-
-        return $moves;
     }
 }

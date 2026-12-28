@@ -34,4 +34,20 @@ final class DexMovePokemonMethod
     {
         uasort($this->pokemon, $sortBy);
     }
+
+    public array $asArray {
+        get {
+            $pokemons = [];
+            foreach ($this->pokemon as $pokemon) {
+                $pokemons[] = $pokemon->asArray;
+            }
+
+            return [
+                'identifier' => $this->identifier,
+                'name' => $this->name,
+                'description' => $this->description,
+                'pokemon' => $pokemons,
+            ];
+        }
+    }
 }

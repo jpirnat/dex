@@ -8,7 +8,7 @@ use Jp\Dex\Domain\EggGroups\DexEggGroup;
 use Jp\Dex\Domain\ExperienceGroups\DexExperienceGroup;
 use Jp\Dex\Domain\Types\DexType;
 
-final readonly class ExpandedDexPokemon
+final class ExpandedDexPokemon
 {
     /**
      * @param DexType[] $types
@@ -18,27 +18,95 @@ final readonly class ExpandedDexPokemon
      * @param int[] $evYield
      */
     public function __construct(
-        private(set) string $identifier,
-        private(set) string $name,
-        private(set) string $sprite,
+        private(set) readonly string $identifier,
+        private(set) readonly string $name,
+        private(set) readonly string $sprite,
         /** @var DexType[] $types */
-        private(set) array $types,
+        private(set) readonly array $types,
         /** @var ExpandedDexPokemonAbility[] $abilities */
-        private(set) array $abilities,
+        private(set) readonly array $abilities,
         /** @var int[] $baseStats Indexed by stat identifier. */
-        private(set) array $baseStats,
-        private(set) int $bst,
-        private(set) int $baseExperience,
+        private(set) readonly array $baseStats,
+        private(set) readonly int $bst,
+        private(set) readonly int $baseExperience,
         /** @var int[] $evYield Indexed by stat identifier. */
-        private(set) array $evYield,
-        private(set) int $evTotal,
-        private(set) int $catchRate,
-        private(set) int $baseFriendship,
-        private(set) DexExperienceGroup $experienceGroup,
+        private(set) readonly array $evYield,
+        private(set) readonly int $evTotal,
+        private(set) readonly int $catchRate,
+        private(set) readonly int $baseFriendship,
+        private(set) readonly DexExperienceGroup $experienceGroup,
         /** @var DexEggGroup[] $eggGroups */
-        private(set) array $eggGroups,
-        private(set) GenderRatio $genderRatio,
-        private(set) int $eggCycles,
-        private(set) int $stepsToHatch,
+        private(set) readonly array $eggGroups,
+        private(set) readonly GenderRatio $genderRatio,
+        private(set) readonly int $eggCycles,
+        private(set) readonly int $stepsToHatch,
     ) {}
+
+    public function withoutAbilities(): self
+    {
+        return new self(
+            $this->identifier,
+            $this->name,
+            $this->sprite,
+            $this->types,
+            [],
+            $this->baseStats,
+            $this->bst,
+            $this->baseExperience,
+            $this->evYield,
+            $this->evTotal,
+            $this->catchRate,
+            $this->baseFriendship,
+            $this->experienceGroup,
+            $this->eggGroups,
+            $this->genderRatio,
+            $this->eggCycles,
+            $this->stepsToHatch,
+        );
+    }
+
+    public array $asArray {
+        get {
+            $types = [];
+            foreach ($this->types as $type) {
+                $types[] = $type->asArray;
+            }
+
+            $abilities = [];
+            foreach ($this->abilities as $ability) {
+                $abilities[] = $ability->asArray;
+            }
+
+            $eggGroups = [];
+            foreach ($this->eggGroups as $eggGroup) {
+                $eggGroups[] = $eggGroup->asArray;
+            }
+
+            return [
+                'identifier' => $this->identifier,
+                'name' => $this->name,
+                'sprite' => $this->sprite,
+                'types' => $types,
+                'abilities' => $abilities,
+                'baseStats' => $this->baseStats,
+                'bst' => $this->bst,
+                'baseExperience' => $this->baseExperience,
+                'evYield' => $this->evYield,
+                'evTotal' => $this->evTotal,
+                'catchRate' => $this->catchRate,
+                'baseFriendship' => $this->baseFriendship,
+                'experienceGroup' => [
+                    'name' => $this->experienceGroup->name,
+                    'points' => $this->experienceGroup->points,
+                ],
+                'eggGroups' => $eggGroups,
+                'genderRatio' => [
+                    'icon' => $this->genderRatio->icon,
+                    'description' => $this->genderRatio->description,
+                ],
+                'eggCycles' => $this->eggCycles,
+                'stepsToHatch' => $this->stepsToHatch,
+            ];
+        }
+    }
 }

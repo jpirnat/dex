@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexTypeLink from '../components/dex-type-link.js';
@@ -10,83 +10,109 @@ const app = createApp({
         DexTypeLink,
         DexPokemonMoves,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            pokemon: {},
-            locale: '',
-            stats: [],
-            types: [],
-            abilitiesDamageTaken: {},
-            damageTakenAbilities: [],
-            breedingPartnersSearchUrl: '',
-            evolutionTableRows: [],
-            categories: [],
-            methods: [],
-            learnsetVgs: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
 
-            hoverDamageTaken: null,
-            damageTakenAbility: 'none',
-        };
-    },
-    computed: {
-        damageTaken() {
-            return this.abilitiesDamageTaken[this.damageTakenAbility];
-        },
-    },
-    async created() {
-        const url = new URL(window.location);
+        const versionGroup = ref({});
+        const pokemon = ref({});
+        const locale = ref('');
+        const stats = ref([]);
+        const types = ref([]);
+        const abilitiesDamageTaken = ref({});
+        const damageTakenAbilities = ref([]);
+        const breedingPartnersSearchUrl = ref('');
+        const evolutionTableRows = ref([]);
+        const categories = ref([]);
+        const methods = ref([]);
+        const learnsetVgs = ref([]);
 
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
+        const hoverDamageTaken = ref(null);
+        const damageTakenAbility = ref('none');
+
+        const damageTaken = computed(function() {
+            return abilitiesDamageTaken.value[damageTakenAbility.value];
         });
-        const json = await response.json();
 
-        this.isFirstLoadComplete = true;
+        const loadData = async function() {
+            const url = new URL(window.location);
 
-        if (!json.data) {
-            return;
-        }
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
 
-        const data = json.data;
+            if (!json.data) {
+                return;
+            }
 
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.pokemon = data.pokemon;
-        this.locale = data.locale;
-        this.stats = data.stats;
-        this.types = data.types;
-        this.abilitiesDamageTaken = data.damageTaken;
-        this.damageTakenAbilities = data.damageTakenAbilities;
-        this.breedingPartnersSearchUrl = data.breedingPartnersSearchUrl;
-        this.evolutionTableRows = data.evolutionTableRows;
-        this.categories = data.categories;
-        this.methods = data.methods;
-        this.learnsetVgs = data.learnsetVgs;
+            const data = json.data;
 
-        document.title = data.title;
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
 
-        // If the Pokémon's only ability gives it unique type matchups,
-        // default to that ability in the matchups shown.
-        if (this.damageTakenAbilities.length === 2 && this.pokemon.abilities.length === 1) {
-            this.damageTakenAbility = this.damageTakenAbilities[0].identifier;
-        }
-    },
-    methods: {
-        onDamageTakenHover(multiplier) {
-            this.hoverDamageTaken = multiplier;
-        },
-        onDamageTakenUnhover() {
-            this.hoverDamageTaken = null;
-        },
-        formatNumber(number) {
-            return new Intl.NumberFormat(this.locale.replace('_', '-')).format(number);
-        }
+            isFirstLoadComplete.value = true;
+
+            document.title = data.title;
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+
+            versionGroup.value = data.versionGroup;
+            pokemon.value = data.pokemon;
+            locale.value = data.locale;
+            stats.value = data.stats;
+            types.value = data.types;
+            abilitiesDamageTaken.value = data.damageTaken;
+            damageTakenAbilities.value = data.damageTakenAbilities;
+            breedingPartnersSearchUrl.value = data.breedingPartnersSearchUrl;
+            evolutionTableRows.value = data.evolutionTableRows;
+            categories.value = data.categories;
+            methods.value = data.methods;
+            learnsetVgs.value = data.learnsetVgs;
+
+            // If the Pokémon's only ability gives it unique type matchups,
+            // default to that ability in the matchups shown.
+            if (damageTakenAbilities.value.length === 2 && pokemon.value.abilities.length === 1) {
+                damageTakenAbility.value = damageTakenAbilities.value[0].identifier;
+            }
+        };
+        loadData();
+
+        const onDamageTakenHover = function(multiplier) {
+            hoverDamageTaken.value = multiplier;
+        };
+        const onDamageTakenUnhover = function() {
+            hoverDamageTaken.value = null;
+        };
+        const formatNumber = function(number) {
+            return new Intl.NumberFormat(locale.value.replace('_', '-')).format(number);
+        };
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            pokemon,
+            stats,
+            types,
+            damageTaken,
+            damageTakenAbilities,
+            hoverDamageTaken,
+            damageTakenAbility,
+            breedingPartnersSearchUrl,
+            evolutionTableRows,
+            categories,
+            methods,
+            learnsetVgs,
+            onDamageTakenHover,
+            onDamageTakenUnhover,
+            formatNumber,
+        };
     },
 });
 

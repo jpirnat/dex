@@ -28,7 +28,7 @@ final readonly class DexMoveView
 
         // Sort Pokémon within each move method.
         $bySort = function (DexMovePokemon $a, DexMovePokemon $b): int {
-            return $a->getSort() <=> $b->getSort();
+            return $a->sort <=> $b->sort;
         };
         foreach ($methods as $method) {
             $method->sortPokemon($bySort);
@@ -65,43 +65,9 @@ final readonly class DexMoveView
         $methods = [];
 
         foreach ($dexMovePokemonMethods as $method) {
-            $methods[] = [
-                'identifier' => $method->identifier,
-                'name' => $method->name,
-                'description' => $method->description,
-                'pokemons' => $this->formatDexMovePokemon($method->pokemon),
-            ];
+            $methods[] = $method->asArray;
         }
 
         return $methods;
-    }
-
-    /**
-     * Transform an array of dex move Pokémon objects into a renderable data
-     * array.
-     *
-     * @param DexMovePokemon[] $dexMovePokemon
-     */
-    private function formatDexMovePokemon(array $dexMovePokemon): array
-    {
-        $pokemons = [];
-
-        foreach ($dexMovePokemon as $pokemon) {
-            $pokemons[] = [
-                'vgData' => $pokemon->getVersionGroupData(),
-                'icon' => $pokemon->getIcon(),
-                'identifier' => $pokemon->getIdentifier(),
-                'name' => $pokemon->getName(),
-                'types' => $this->dexFormatter->formatDexTypes($pokemon->getTypes()),
-                'abilities' => $this->dexFormatter->formatDexPokemonAbilities(
-                    $pokemon->getAbilities()
-                ),
-                'baseStats' => $pokemon->getBaseStats(),
-                'bst' => $pokemon->getBaseStatTotal(),
-                'sort' => $pokemon->getSort(),
-            ];
-        }
-
-        return $pokemons;
     }
 }
