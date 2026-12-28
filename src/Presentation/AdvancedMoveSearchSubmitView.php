@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class AdvancedMoveSearchSubmitView
 {
     public function __construct(
-        private AdvancedMoveSearchSubmitModel $advancedMoveSearchSubmitModel,
-        private DexFormatter $dexFormatter
+        private AdvancedMoveSearchSubmitModel $model,
     ) {}
 
     /**
@@ -19,13 +18,8 @@ final readonly class AdvancedMoveSearchSubmitView
      */
     public function getData(): ResponseInterface
     {
-        $moves = $this->advancedMoveSearchSubmitModel->moves;
-        $moves = $this->dexFormatter->formatDexMoves($moves);
-
-        return new JsonResponse([
-            'data' => [
-                'moves' => $moves,
-            ]
-        ]);
+        return new JsonResponse(['data' => [
+            'moves' => $this->model->moves,
+        ]]);
     }
 }

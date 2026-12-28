@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\AdvancedPokemonSearch;
 
-use Jp\Dex\Application\Models\VersionGroupModel;
 use Jp\Dex\Domain\Abilities\AbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\AbilityRepositoryInterface;
 use Jp\Dex\Domain\Abilities\AbilityTypeMatchups;
@@ -14,22 +13,20 @@ use Jp\Dex\Domain\Types\TypeMatchupRepositoryInterface;
 use Jp\Dex\Domain\Types\TypeRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroup;
 use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class AdvancedPokemonSearchSubmitModel
 {
-    /** @var DexPokemon[] $pokemons */
     private(set) array $pokemons = [];
 
-
     public function __construct(
-        private readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly AbilityRepositoryInterface $abilityRepository,
         private readonly AdvancedPokemonSearchQueriesInterface $queries,
         private readonly TypeRepositoryInterface $typeRepository,
         private readonly TypeMatchupRepositoryInterface $typeMatchupRepository,
         private readonly AbilityTypeMatchups $abilityTypeMatchups,
     ) {}
-
 
     /**
      * Set data for the advanced Pokémon search page.
@@ -56,7 +53,7 @@ final class AdvancedPokemonSearchSubmitModel
         LanguageId $languageId,
     ): void {
         try {
-            $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
         } catch (VersionGroupNotFoundException) {
             return;
         }
@@ -118,7 +115,7 @@ final class AdvancedPokemonSearchSubmitModel
         }
 
         $pokemons = $this->queries->search(
-            $versionGroupId,
+            $versionGroup->id,
             $typeIds,
             $typesOperator,
             $abilityId,
@@ -136,14 +133,16 @@ final class AdvancedPokemonSearchSubmitModel
 
         if ($matchups) {
             $pokemons = $this->filterByMatchups(
-                $this->versionGroupModel->versionGroup,
+                $versionGroup,
                 $pokemons,
                 $matchups,
                 $includeAbilityMatchups,
             );
         }
 
-        $this->pokemons = $pokemons;
+        foreach ($pokemons as $pokemon) {
+            $this->pokemons[] = $pokemon->asArray;
+        }
     }
 
     /**

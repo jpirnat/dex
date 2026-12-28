@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\AdvancedPokemonSearch;
 
-use Jp\Dex\Application\Models\VersionGroupModel;
 use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\EggGroups\DexEggGroupRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
@@ -12,9 +11,15 @@ use Jp\Dex\Domain\Pokemon\GenderRatio;
 use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
 use Jp\Dex\Domain\Types\DexTypeRepositoryInterface;
 use Jp\Dex\Domain\Versions\GenerationId;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class AdvancedPokemonSearchIndexModel
 {
+    private(set) string $redirect = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
     private(set) array $types = [];
     private(set) array $abilities = [];
     private(set) array $eggGroups = [];
@@ -22,16 +27,14 @@ final class AdvancedPokemonSearchIndexModel
     private(set) array $moves = [];
     private(set) array $stats = [];
 
-
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly DexTypeRepositoryInterface $dexTypeRepository,
         private readonly DexAbilityRepositoryInterface $dexAbilityRepository,
         private readonly DexEggGroupRepositoryInterface $dexEggGroupRepository,
         private readonly DexMoveRepositoryInterface $dexMoveRepository,
         private readonly DexStatRepositoryInterface $dexStatRepository,
     ) {}
-
 
     /**
      * Set data for the advanced Pokémon search page.
@@ -40,6 +43,10 @@ final class AdvancedPokemonSearchIndexModel
         string $vgIdentifier,
         LanguageId $languageId,
     ): void {
+        $this->redirect = '';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
         $this->types = [];
         $this->abilities = [];
         $this->eggGroups = [];
@@ -47,12 +54,42 @@ final class AdvancedPokemonSearchIndexModel
         $this->moves = [];
         $this->stats = [];
 
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
 
-        $this->versionGroupModel->setSinceGeneration(new GenerationId(1));
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/pokemon",
+            'text' => 'Pokemon',
+        ], [
+            'text' => 'Advanced Search',
+        ]];
+
+        $versionGroups = $this->vgRepository->getSinceGeneration(new GenerationId(1));
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+            'hasTransferMoves' => $versionGroup->hasTransferMoves,
+            'hasAbilities' => $versionGroup->hasAbilities,
+            'hasBreeding' => $versionGroup->hasBreeding,
+            'hasEvYields' => $versionGroup->hasEvYields,
+            'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
+        ];
 
         $types = $this->dexTypeRepository->getMainByVersionGroup(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
         );
         foreach ($types as $type) {
@@ -63,7 +100,7 @@ final class AdvancedPokemonSearchIndexModel
         }
 
         $abilities = $this->dexAbilityRepository->getByVersionGroup(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
         );
         foreach ($abilities as $ability) {
@@ -85,12 +122,12 @@ final class AdvancedPokemonSearchIndexModel
         foreach ($genderRatios as $genderRatio) {
             $this->genderRatios[] = [
                 'value' => $genderRatio->value,
-                'description' => $genderRatio->getDescription(),
+                'description' => $genderRatio->description,
             ];
         }
 
         $moves = $this->dexMoveRepository->getByVersionGroup(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
         );
         foreach ($moves as $move) {
@@ -100,6 +137,9 @@ final class AdvancedPokemonSearchIndexModel
             ];
         }
 
-        $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroupId, $languageId);
+        $this->stats = $this->dexStatRepository->getByVersionGroup(
+            $versionGroup->id,
+            $languageId,
+        );
     }
 }

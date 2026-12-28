@@ -3,34 +3,33 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\AdvancedMoveSearch;
 
-use Jp\Dex\Application\Models\VersionGroupModel;
-use Jp\Dex\Domain\Categories\DexCategory;
 use Jp\Dex\Domain\Categories\DexCategoryRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Moves\Flags\MoveFlagRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
-use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Types\DexTypeRepositoryInterface;
 use Jp\Dex\Domain\Versions\GenerationId;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class AdvancedMoveSearchIndexModel
 {
-    /** @var DexType[] $types */
+    private(set) string $redirect = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
     private(set) array $types = [];
-    /** @var DexCategory[] $categories */
     private(set) array $categories = [];
     private(set) array $flags = [];
     private(set) array $pokemons = [];
 
-
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly DexTypeRepositoryInterface $dexTypeRepository,
         private readonly DexCategoryRepositoryInterface $dexCategoryRepository,
         private readonly MoveFlagRepositoryInterface $flagRepository,
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
     ) {}
-
 
     /**
      * Set data for the advanced move search page.
@@ -39,25 +38,62 @@ final class AdvancedMoveSearchIndexModel
         string $vgIdentifier,
         LanguageId $languageId,
     ): void {
+        $this->redirect = '';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
         $this->pokemons = [];
         $this->types = [];
         $this->categories = [];
         $this->flags = [];
 
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
 
-        $this->versionGroupModel->setSinceGeneration(new GenerationId(1));
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'url' => "/dex/$versionGroup->identifier/moves",
+            'text' => 'Moves',
+        ], [
+            'text' => 'Advanced Search',
+        ]];
 
-        $this->types = $this->dexTypeRepository->getByVersionGroup(
-            $versionGroupId,
+        $versionGroups = $this->vgRepository->getSinceGeneration(new GenerationId(1));
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+            'hasTransferMoves' => $versionGroup->hasTransferMoves,
+            'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
+        ];
+
+        $dexTypes = $this->dexTypeRepository->getByVersionGroup(
+            $versionGroup->id,
             $languageId,
         );
-        $this->categories = $this->dexCategoryRepository->getByLanguage(
+        foreach ($dexTypes as $dexType) {
+            $this->types[] = $dexType->asArray;
+        }
+        $dexCategories = $this->dexCategoryRepository->getByLanguage(
             $languageId,
         );
+        foreach ($dexCategories as $dexCategory) {
+            $this->categories[] = $dexCategory->asArray;
+        }
 
         $flags = $this->flagRepository->getByVersionGroupPlural(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
         );
         foreach ($flags as $flag) {
@@ -69,7 +105,7 @@ final class AdvancedMoveSearchIndexModel
         }
 
         $pokemons = $this->dexPokemonRepository->getByVersionGroup(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
         );
         foreach ($pokemons as $pokemon) {

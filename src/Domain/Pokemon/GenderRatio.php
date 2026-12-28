@@ -31,6 +31,9 @@ final class GenderRatio
         };
     }
 
+    /**
+     * @return self[]
+     */
     public static function getAll(): array
     {
         return [

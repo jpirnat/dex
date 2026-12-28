@@ -3,25 +3,21 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\AdvancedMoveSearch;
 
-use Jp\Dex\Application\Models\VersionGroupModel;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Moves\DexMove;
 use Jp\Dex\Domain\Pokemon\PokemonNotFoundException;
 use Jp\Dex\Domain\Pokemon\PokemonRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class AdvancedMoveSearchSubmitModel
 {
-    /** @var DexMove[] $moves */
     private(set) array $moves = [];
 
-
     public function __construct(
-        private readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly PokemonRepositoryInterface $pokemonRepository,
         private readonly AdvancedMoveSearchQueriesInterface $queries,
     ) {}
-
 
     /**
      * Set data for the advanced move search page.
@@ -42,7 +38,7 @@ final class AdvancedMoveSearchSubmitModel
         LanguageId $languageId,
     ): void {
         try {
-            $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
         } catch (VersionGroupNotFoundException) {
             return;
         }
@@ -90,8 +86,8 @@ final class AdvancedMoveSearchSubmitModel
 
         $includeTransferMoves = (bool) $includeTransferMoves;
 
-        $this->moves = $this->queries->search(
-            $versionGroupId,
+        $moves = $this->queries->search(
+            $versionGroup->id,
             $typeIds,
             $categoryIds,
             $yesFlagIds,
@@ -100,5 +96,8 @@ final class AdvancedMoveSearchSubmitModel
             $includeTransferMoves,
             $languageId,
         );
+        foreach ($moves as $move) {
+            $this->moves[] = $move->asArray;
+        }
     }
 }

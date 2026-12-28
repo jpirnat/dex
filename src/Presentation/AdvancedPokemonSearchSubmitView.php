@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class AdvancedPokemonSearchSubmitView
 {
     public function __construct(
-        private AdvancedPokemonSearchSubmitModel $advancedPokemonSearchSubmitModel,
-        private DexFormatter $dexFormatter
+        private AdvancedPokemonSearchSubmitModel $model,
     ) {}
 
     /**
@@ -19,13 +18,8 @@ final readonly class AdvancedPokemonSearchSubmitView
      */
     public function getData(): ResponseInterface
     {
-        $pokemons = $this->advancedPokemonSearchSubmitModel->pokemons;
-        $pokemons = $this->dexFormatter->formatDexPokemon($pokemons);
-
-        return new JsonResponse([
-            'data' => [
-                'pokemons' => $pokemons,
-            ]
-        ]);
+        return new JsonResponse(['data' => [
+            'pokemons' => $this->model->pokemons,
+        ]]);
     }
 }

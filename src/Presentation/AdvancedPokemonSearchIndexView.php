@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class AdvancedPokemonSearchIndexView
 {
     public function __construct(
-        private AdvancedPokemonSearchIndexModel $advancedPokemonSearchIndexModel,
-        private DexFormatter $dexFormatter,
+        private AdvancedPokemonSearchIndexModel $model,
     ) {}
 
     /**
@@ -19,50 +18,19 @@ final readonly class AdvancedPokemonSearchIndexView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->advancedPokemonSearchIndexModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $types = $this->advancedPokemonSearchIndexModel->types;
-        $abilities = $this->advancedPokemonSearchIndexModel->abilities;
-        $eggGroups = $this->advancedPokemonSearchIndexModel->eggGroups;
-        $genderRatios = $this->advancedPokemonSearchIndexModel->genderRatios;
-        $moves = $this->advancedPokemonSearchIndexModel->moves;
-        $stats = $this->advancedPokemonSearchIndexModel->stats;
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'url' => "/dex/$vgIdentifier/pokemon",
-            'text' => 'Pokemon',
-        ], [
-            'text' => 'Advanced Search',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasTransferMoves' => $versionGroup->hasTransferMoves,
-                    'hasAbilities' => $versionGroup->hasAbilities,
-                    'hasBreeding' => $versionGroup->hasBreeding,
-                    'hasEvYields' => $versionGroup->hasEvYields,
-                    'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'types' => $types,
-                'abilities' => $abilities,
-                'eggGroups' => $eggGroups,
-                'genderRatios' => $genderRatios,
-                'moves' => $moves,
-                'stats' => $stats,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'types' => $this->model->types,
+            'abilities' => $this->model->abilities,
+            'eggGroups' => $this->model->eggGroups,
+            'genderRatios' => $this->model->genderRatios,
+            'moves' => $this->model->moves,
+            'stats' => $this->model->stats,
+        ]]);
     }
 }
