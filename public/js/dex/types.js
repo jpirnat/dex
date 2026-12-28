@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed, watch } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 
@@ -12,133 +12,146 @@ const app = createApp({
     directives: {
         tooltip: vTooltip,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            types: [],
-            multipliers: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
 
-            toggleAttackingTypes: [],
-            toggleDefendingTypes: [],
-            hoverAttackingType: null,
-            hoverDefendingType: null,
+        const versionGroup = ref({});
+        const types = ref([]);
+        const multipliers = ref([]);
 
-            joinCharacter: '.',
+        const hoverAttackingType = ref(null);
+        const hoverDefendingType = ref(null);
+        const onMatchupHover = function(attackingType, defendingType) {
+            hoverAttackingType.value = attackingType.identifier;
+            hoverDefendingType.value = defendingType.identifier;
         };
-    },
-    computed: {
-        attackingTypes() {
-            if (this.toggleAttackingTypes.length === 0) {
-                return this.types;
+        const onMatchupUnhover = function() {
+            hoverAttackingType.value = null;
+            hoverDefendingType.value = null;
+        };
+
+        const toggleAttackingTypes = ref([]);
+        const selectAllAttacking = function() {
+            toggleAttackingTypes.value = types.value.map(t => t.identifier);
+        };
+        const unselectAllAttacking = function() {
+            toggleAttackingTypes.value = [];
+        };
+
+        const toggleDefendingTypes = ref([]);
+        const selectAllDefending = function() {
+            toggleDefendingTypes.value = types.value.map(t => t.identifier);
+        };
+        const unselectAllDefending = function() {
+            toggleDefendingTypes.value = [];
+        };
+
+        const attackingTypes = computed(function() {
+            if (toggleAttackingTypes.value.length === 0) {
+                return types.value;
             }
-            return this.types.filter(t => this.toggleAttackingTypes.includes(t.identifier));
-        },
-        defendingTypes() {
-            if (this.toggleDefendingTypes.length === 0) {
-                return this.types;
+            return types.value.filter(t => toggleAttackingTypes.value.includes(t.identifier));
+        });
+        const defendingTypes = computed(function() {
+            if (toggleDefendingTypes.value.length === 0) {
+                return types.value;
             }
-            return this.types.filter(t => this.toggleDefendingTypes.includes(t.identifier));
-        },
-        queryParams() {
+            return types.value.filter(t => toggleDefendingTypes.value.includes(t.identifier));
+        });
+        const updateUrl = function() {
+            const url = new URL(window.location);
+            history.replaceState({}, document.title, url.pathname + queryParams.value);
+        };
+        watch(attackingTypes, updateUrl);
+        watch(defendingTypes, updateUrl);
+
+        const joinCharacter = '.';
+        const queryParams = computed(function() {
             const queryParams = [];
 
-            if (this.attackingTypes.length < this.types.length) {
-                const attackingJoined = this.attackingTypes.map(t => t.identifier).join(this.joinCharacter);
+            if (attackingTypes.value.length < types.value.length) {
+                const attackingJoined = attackingTypes.value.map(t => t.identifier).join(joinCharacter);
                 queryParams.push(`attacking=${attackingJoined}`);
             }
-            if (this.defendingTypes.length < this.types.length) {
-                const defendingJoined = this.defendingTypes.map(t => t.identifier).join(this.joinCharacter);
+            if (defendingTypes.value.length < types.value.length) {
+                const defendingJoined = defendingTypes.value.map(t => t.identifier).join(joinCharacter);
                 queryParams.push(`defending=${defendingJoined}`);
             }
 
             return queryParams.length > 0
                 ? '?' + queryParams.join('&')
                 : '';
-        },
-    },
-    async created() {
-        const url = new URL(window.location);
-
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
         });
-        const json = await response.json();
 
-        this.isFirstLoadComplete = true;
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.types = data.types;
-        this.multipliers = data.multipliers;
-
-        const attackingJoined = url.searchParams.get('attacking');
-        if (attackingJoined) {
-            attackingJoined.split(this.joinCharacter).forEach(typeIdentifier => {
-                this.toggleAttackingTypes.push(typeIdentifier);
-            });
-        } else {
-            this.types.forEach(t => {
-                this.toggleAttackingTypes.push(t.identifier);
-            });
-        }
-
-        const defendingJoined = url.searchParams.get('defending');
-        if (defendingJoined) {
-            defendingJoined.split(this.joinCharacter).forEach(typeIdentifier => {
-                this.toggleDefendingTypes.push(typeIdentifier);
-            });
-        } else {
-            this.types.forEach(t => {
-                this.toggleDefendingTypes.push(t.identifier);
-            });
-        }
-    },
-    methods: {
-        updateUrl() {
+        const loadData = async function() {
             const url = new URL(window.location);
-            history.replaceState({}, document.title, url.pathname + this.queryParams);
-        },
 
-        onMatchupHover(attackingType, defendingType) {
-            this.hoverAttackingType = attackingType.identifier;
-            this.hoverDefendingType = defendingType.identifier;
-        },
-        onMatchupUnhover() {
-            this.hoverAttackingType = null;
-            this.hoverDefendingType = null;
-        },
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
 
-        selectAllAttacking() {
-            this.toggleAttackingTypes = this.types.map(t => t.identifier);
-        },
-        unselectAllAttacking() {
-            this.toggleAttackingTypes = [];
-        },
-        selectAllDefending() {
-            this.toggleDefendingTypes = this.types.map(t => t.identifier);
-        },
-        unselectAllDefending() {
-            this.toggleDefendingTypes = [];
-        },
-    },
-    watch: {
-        attackingTypes() {
-            this.updateUrl();
-        },
-        defendingTypes() {
-            this.updateUrl();
-        },
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+
+            versionGroup.value = data.versionGroup;
+            types.value = data.types;
+            multipliers.value = data.multipliers;
+
+            const attackingJoined = url.searchParams.get('attacking');
+            if (attackingJoined) {
+                toggleAttackingTypes.value = attackingJoined.split(joinCharacter);
+            } else {
+                toggleAttackingTypes.value = types.value.map(t => t.identifier);
+            }
+
+            const defendingJoined = url.searchParams.get('defending');
+            if (defendingJoined) {
+                toggleDefendingTypes.value = defendingJoined.split(joinCharacter);
+            } else {
+                toggleDefendingTypes.value = types.value.map(t => t.identifier);
+            }
+        };
+        loadData();
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            queryParams,
+            defendingTypes,
+            attackingTypes,
+            hoverAttackingType,
+            hoverDefendingType,
+            multipliers,
+            onMatchupHover,
+            onMatchupUnhover,
+
+            types,
+            toggleAttackingTypes,
+            selectAllAttacking,
+            unselectAllAttacking,
+            toggleDefendingTypes,
+            selectAllDefending,
+            unselectAllDefending,
+        };
     },
 });
 
