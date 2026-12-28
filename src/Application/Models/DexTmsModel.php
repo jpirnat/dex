@@ -7,19 +7,23 @@ use Jp\Dex\Domain\Items\DexItemRepositoryInterface;
 use Jp\Dex\Domain\Items\TmRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class DexTmsModel
 {
+    private(set) string $redirect = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
     private(set) array $machines = [];
 
-
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly TmRepositoryInterface $tmRepository,
         private readonly DexItemRepositoryInterface $dexItemRepository,
         private readonly DexMoveRepositoryInterface $dexMoveRepository,
     ) {}
-
 
     /**
      * Set data for the dex moves page.
@@ -28,19 +32,47 @@ final class DexTmsModel
         string $vgIdentifier,
         LanguageId $languageId,
     ): void {
+        $this->redirect = '';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
         $this->machines = [];
 
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
 
-        $this->versionGroupModel->setWithTms();
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'text' => 'TMs',
+        ]];
 
-        $machines = $this->tmRepository->getByVersionGroup($versionGroupId);
+        $versionGroups = $this->vgRepository->getWithTms();
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+            'hasItemIcons' => $versionGroup->id->hasItemIcons(),
+            'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
+        ];
+
+        $machines = $this->tmRepository->getByVersionGroup($versionGroup->id);
         $items = $this->dexItemRepository->getTmsByVg(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
         );
         $moves = $this->dexMoveRepository->getTmsByVg(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
         );
 
@@ -57,8 +89,30 @@ final class DexTmsModel
             $move = $moves[$moveId];
 
             $this->machines[] = [
-                'item' => $item,
-                'move' => $move,
+                'item' => [
+                    'icon' => $item->icon,
+                    'identifier' => $item->identifier,
+                    'name' => $item->name,
+                    'description' => $item->description,
+                ],
+                'move' => [
+                    'identifier' => $move->identifier,
+                    'name' => $move->name,
+                    'type' => [
+                        'identifier' => $move->type->identifier,
+                        'name' => $move->type->name,
+                        'icon' => $move->type->icon,
+                    ],
+                    'category' => [
+                        'identifier' => $move->category->identifier,
+                        'icon' => $move->category->icon,
+                        'name' => $move->category->name,
+                    ],
+                    'pp' => $move->pp,
+                    'power' => $move->power,
+                    'accuracy' => $move->accuracy,
+                    'description' => str_replace("\n", ' ', $move->description),
+                ],
             ];
         }
     }

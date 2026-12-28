@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexTypeLink from '../components/dex-type-link.js';
@@ -14,84 +14,93 @@ const app = createApp({
     directives: {
         tooltip: vTooltip,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            machines: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
 
-            filterItemName: '',
-            filterMoveName: '',
-            filterMoveDescription: '',
+        const versionGroup = ref({});
+        const machines = ref([]);
 
-            sortColumn: '',
-            sortDirection: '',
-        };
-    },
-    computed: {
-        filteredMachines() {
-            let filteredMachines = this.machines;
+        const filterItemName = ref('');
+        const filterMoveName = ref('');
+        const filterMoveDescription = ref('');
+        const filteredMachines = computed(function() {
+            let filteredMachinesValue = machines.value;
 
-            if (this.filterItemName) {
-                filteredMachines = filteredMachines.filter(m => m.item.name.toLowerCase().includes(
-                    this.filterItemName.toLowerCase()
-                ));
+            const filterItemNameValue = filterItemName.value.toLowerCase();
+            if (filterItemName.value) {
+                filteredMachinesValue = filteredMachinesValue.filter(m => {
+                    const itemName = m.item.name.toLowerCase();
+                    return itemName.includes(filterItemNameValue);
+                });
             }
 
-            if (this.filterMoveName) {
-                filteredMachines = filteredMachines.filter(m => m.move.name.toLowerCase().includes(
-                    this.filterMoveName.toLowerCase()
-                ));
+            const filterMoveNameValue = filterMoveName.value.toLowerCase();
+            if (filterMoveName.value) {
+                filteredMachinesValue = filteredMachinesValue.filter(m => {
+                    const moveName = m.move.name.toLowerCase();
+                    return moveName.includes(filterMoveNameValue);
+                });
             }
 
-            if (this.filterMoveDescription) {
-                filteredMachines = filteredMachines.filter(m => m.move.description.toLowerCase().includes(
-                    this.filterMoveDescription.toLowerCase()
-                ));
+            const filterMoveDescriptionValue = filterMoveDescription.value.toLowerCase();
+            if (filterMoveDescription.value) {
+                filteredMachinesValue = filteredMachinesValue.filter(m => {
+                    const moveDescription = m.move.description.toLowerCase();
+                    return moveDescription.includes(filterMoveDescriptionValue);
+                });
             }
 
-            return filteredMachines;
-        },
-    },
-    async created() {
-        const url = new URL(window.location);
-
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
+            return filteredMachinesValue;
         });
-        const json = await response.json();
 
-        this.isFirstLoadComplete = true;
+        const loadData = async function() {
+            const url = new URL(window.location);
 
-        if (!json.data) {
-            return;
-        }
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
 
-        const data = json.data;
+            if (!json.data) {
+                return;
+            }
 
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.machines = data.machines;
-    },
-    methods: {
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+
+            versionGroup.value = data.versionGroup;
+            machines.value = data.machines;
+        };
+        loadData();
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
                 // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
             } else {
                 // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
 
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
             // Do the sort.
-            this.machines.sort((a, b) => {
+            machines.value.sort((a, b) => {
                 const aValue = sortValueCallback(a);
                 const bValue = sortValueCallback(b);
 
@@ -99,8 +108,9 @@ const app = createApp({
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        },
-        powerText(move) {
+        };
+
+        const powerText = function(move) {
             if (move.power === 0) {
                 return '—'; // em dash
             }
@@ -108,13 +118,30 @@ const app = createApp({
                 return '*';
             }
             return move.power;
-        },
-        accuracyText(move) {
+        };
+
+        const accuracyText = function(move) {
             if (move.accuracy === 101) {
                 return '—'; // em dash
             }
             return move.accuracy + '%';
-        },
+        };
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            filterItemName,
+            filterMoveName,
+            filterMoveDescription,
+            sortBy,
+            sortColumn,
+            sortDirection,
+            filteredMachines,
+            powerText,
+            accuracyText,
+        };
     },
 });
 

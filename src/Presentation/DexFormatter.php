@@ -8,7 +8,6 @@ use Jp\Dex\Domain\Abilities\DexPokemonAbility;
 use Jp\Dex\Domain\Abilities\ExpandedDexPokemonAbility;
 use Jp\Dex\Domain\Categories\DexCategory;
 use Jp\Dex\Domain\EggGroups\DexEggGroup;
-use Jp\Dex\Domain\Items\DexItem;
 use Jp\Dex\Domain\Moves\DexMove;
 use Jp\Dex\Domain\Pokemon\DexPokemon;
 use Jp\Dex\Domain\Pokemon\ExpandedDexPokemon;
@@ -300,19 +299,6 @@ final readonly class DexFormatter
             'power' => $dexMove->power,
             'accuracy' => $dexMove->accuracy,
             'description' => str_replace("\n", ' ', $dexMove->description),
-        ];
-    }
-
-    /**
-     * Transform a dex move object into a renderable data array.
-     */
-    public function formatDexItem(DexItem $dexItem): array
-    {
-        return [
-            'icon' => $dexItem->icon,
-            'identifier' => $dexItem->identifier,
-            'name' => $dexItem->name,
-            'description' => $dexItem->description,
         ];
     }
 

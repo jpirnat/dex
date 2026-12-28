@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexTmsView
 {
     public function __construct(
-        private DexTmsModel $dexTmsModel,
-        private DexFormatter $dexFormatter,
+        private DexTmsModel $model,
     ) {}
 
     /**
@@ -19,41 +18,14 @@ final readonly class DexTmsView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexTmsModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $machines = [];
-        $m = $this->dexTmsModel->machines;
-        foreach ($m as $machine) {
-            $machines[] = [
-                'item' => $this->dexFormatter->formatDexItem($machine['item']),
-                'move' => $this->dexFormatter->formatDexMove($machine['move']),
-            ];
-        }
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'TMs',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasItemIcons' => $versionGroup->id->hasItemIcons(),
-                    'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'machines' => $machines,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'machines' => $this->model->machines,
+        ]]);
     }
 }
