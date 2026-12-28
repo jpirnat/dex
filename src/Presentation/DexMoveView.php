@@ -26,7 +26,7 @@ final readonly class DexMoveView
         $versionGroups = $versionGroupModel->versionGroups;
 
         $move = $this->dexMoveModel->move;
-        $move = $this->dexFormatter->formatDexMove($move);
+        $move = $move->asArray;
         $move += $this->dexMoveModel->detailedData;
 
         $types = $this->dexMoveModel->types;

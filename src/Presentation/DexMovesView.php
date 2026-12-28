@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexMovesView
 {
     public function __construct(
-        private DexMovesModel $dexMovesModel,
-        private DexFormatter $dexFormatter,
+        private DexMovesModel $model,
     ) {}
 
     /**
@@ -19,35 +18,15 @@ final readonly class DexMovesView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexMovesModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $moves = $this->dexMovesModel->moves;
-        $flags = $this->dexMovesModel->flags;
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'Moves',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'moves' => $this->dexFormatter->formatDexMoves($moves),
-                'flags' => $flags,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'moves' => $this->model->moves,
+            'flags' => $this->model->flags,
+        ]]);
     }
 }

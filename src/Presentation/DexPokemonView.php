@@ -53,15 +53,15 @@ final readonly class DexPokemonView
 
         // Sort moves within each move method.
         $byName = function (DexPokemonMove $a, DexPokemonMove $b): int {
-            return $a->getName() <=> $b->getName();
+            return $a->name <=> $b->name;
         };
 
         $vgIdentifiers = array_map(function (DexVersionGroup $vg): string {
             return $vg->identifier;
         }, $learnsetVgs);
         $byMachine = function (DexPokemonMove $a, DexPokemonMove $b) use ($vgIdentifiers): int {
-            $aVgData = $a->getVersionGroupData();
-            $bVgData = $b->getVersionGroupData();
+            $aVgData = $a->versionGroupData;
+            $bVgData = $b->versionGroupData;
 
             // Get the most recent version groups in which each move was a TM.
             // Since version groups are already sorted, we just need to iterate
@@ -210,15 +210,15 @@ final readonly class DexPokemonView
 
         foreach ($dexPokemonMoves as $move) {
             $moves[] = [
-                'vgData' => $move->getVersionGroupData(),
-                'identifier' => $move->getIdentifier(),
-                'name' => $move->getName(),
-                'type' => $this->dexFormatter->formatDexType($move->getType()),
-                'category' => $this->dexFormatter->formatDexCategory($move->getCategory()),
-                'pp' => $move->getPP(),
-                'power' => $move->getPower(),
-                'accuracy' => $move->getAccuracy(),
-                'description' => $move->getDescription(),
+                'vgData' => $move->versionGroupData,
+                'identifier' => $move->identifier,
+                'name' => $move->name,
+                'type' => $move->type->asArray,
+                'category' => $move->category->asArray,
+                'pp' => $move->pp,
+                'power' => $move->power,
+                'accuracy' => $move->accuracy,
+                'description' => $move->description,
             ];
         }
 

@@ -3,11 +3,19 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Types;
 
-final readonly class DexType
+final class DexType
 {
     public function __construct(
-        private(set) string $identifier,
-        private(set) string $name,
-        private(set) string $icon,
+        private(set) readonly string $identifier,
+        private(set) readonly string $name,
+        private(set) readonly string $icon,
     ) {}
+
+    public array $asArray {
+        get => [
+            'identifier' => $this->identifier,
+            'name' => $this->name,
+            'icon' => $this->icon,
+        ];
+    }
 }

@@ -82,9 +82,9 @@ const app = createApp({
             versionGroup,
             queryParams,
             abilities,
-            flags,
             filterName,
             filterDescription,
+            flags,
         };
     },
 });

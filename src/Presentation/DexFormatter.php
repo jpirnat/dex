@@ -6,7 +6,6 @@ namespace Jp\Dex\Presentation;
 use Jp\Dex\Application\Models\IvCalculator\IvCalculatorPokemon;
 use Jp\Dex\Domain\Abilities\DexPokemonAbility;
 use Jp\Dex\Domain\Abilities\ExpandedDexPokemonAbility;
-use Jp\Dex\Domain\Categories\DexCategory;
 use Jp\Dex\Domain\EggGroups\DexEggGroup;
 use Jp\Dex\Domain\Moves\DexMove;
 use Jp\Dex\Domain\Pokemon\DexPokemon;
@@ -176,11 +175,7 @@ final readonly class DexFormatter
      */
     public function formatDexType(DexType $dexType): array
     {
-        return [
-            'identifier' => $dexType->identifier,
-            'name' => $dexType->name,
-            'icon' => $dexType->icon,
-        ];
+        return $dexType->asArray;
     }
 
     /**
@@ -191,22 +186,10 @@ final readonly class DexFormatter
         $categories = [];
 
         foreach ($dexCategories as $dexCategory) {
-            $categories[] = $this->formatDexCategory($dexCategory);
+            $categories[] = $dexCategory->asArray;
         }
 
         return $categories;
-    }
-
-    /**
-     * Transform a dex category object into a renderable data array.
-     */
-    public function formatDexCategory(DexCategory $dexCategory): array
-    {
-        return [
-            'identifier' => $dexCategory->identifier,
-            'icon' => $dexCategory->icon,
-            'name' => $dexCategory->name,
-        ];
     }
 
     /**
@@ -260,10 +243,7 @@ final readonly class DexFormatter
         $eggGroups = [];
 
         foreach ($dexEggGroups as $dexEggGroup) {
-            $eggGroups[] = [
-                'identifier' => $dexEggGroup->identifier,
-                'name' => $dexEggGroup->name,
-            ];
+            $eggGroups[] = $dexEggGroup->asArray;
         }
 
         return $eggGroups;
@@ -279,27 +259,10 @@ final readonly class DexFormatter
         $moves = [];
 
         foreach ($dexMoves as $dexMove) {
-            $moves[] = $this->formatDexMove($dexMove);
+            $moves[] = $dexMove->asArray;
         }
 
         return $moves;
-    }
-
-    /**
-     * Transform a dex move object into a renderable data array.
-     */
-    public function formatDexMove(DexMove $dexMove): array
-    {
-        return [
-            'identifier' => $dexMove->identifier,
-            'name' => $dexMove->name,
-            'type' => $this->formatDexType($dexMove->type),
-            'category' => $this->formatDexCategory($dexMove->category),
-            'pp' => $dexMove->pp,
-            'power' => $dexMove->power,
-            'accuracy' => $dexMove->accuracy,
-            'description' => str_replace("\n", ' ', $dexMove->description),
-        ];
     }
 
     /**

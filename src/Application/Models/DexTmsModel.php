@@ -95,24 +95,7 @@ final class DexTmsModel
                     'name' => $item->name,
                     'description' => $item->description,
                 ],
-                'move' => [
-                    'identifier' => $move->identifier,
-                    'name' => $move->name,
-                    'type' => [
-                        'identifier' => $move->type->identifier,
-                        'name' => $move->type->name,
-                        'icon' => $move->type->icon,
-                    ],
-                    'category' => [
-                        'identifier' => $move->category->identifier,
-                        'icon' => $move->category->icon,
-                        'name' => $move->category->name,
-                    ],
-                    'pp' => $move->pp,
-                    'power' => $move->power,
-                    'accuracy' => $move->accuracy,
-                    'description' => str_replace("\n", ' ', $move->description),
-                ],
+                'move' => $move->asArray,
             ];
         }
     }
