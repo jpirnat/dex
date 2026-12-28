@@ -11,7 +11,6 @@ final readonly class DexEggGroupView
 {
     public function __construct(
         private DexEggGroupModel $model,
-        private DexFormatter $dexFormatter,
     ) {}
 
     /**
@@ -28,7 +27,7 @@ final readonly class DexEggGroupView
 
             'versionGroup' => $this->model->versionGroup,
             'eggGroup' => $this->model->eggGroup,
-            'pokemons' => $this->dexFormatter->formatDexPokemon($this->model->pokemon),
+            'pokemons' => $this->model->pokemon,
             'stats' => $this->model->stats,
         ]]);
     }

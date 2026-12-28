@@ -7,26 +7,64 @@ use Jp\Dex\Domain\Abilities\DexPokemonAbility;
 use Jp\Dex\Domain\EggGroups\DexEggGroup;
 use Jp\Dex\Domain\Types\DexType;
 
-final readonly class DexPokemon
+final class DexPokemon
 {
     public function __construct(
-        private(set) string $icon,
-        private(set) string $identifier,
-        private(set) string $name,
+        private(set) readonly string $icon,
+        private(set) readonly string $identifier,
+        private(set) readonly string $name,
         /** @var DexType[] $types */
-        private(set) array $types,
+        private(set) readonly array $types,
         /** @var DexPokemonAbility[] $abilities */
-        private(set) array $abilities,
+        private(set) readonly array $abilities,
         /** @var int[] $baseStats Indexed by stat identifier. */
-        private(set) array $baseStats,
-        private(set) int $bst,
+        private(set) readonly array $baseStats,
+        private(set) readonly int $bst,
         /** @var DexEggGroup[] $eggGroups */
-        private(set) array $eggGroups,
-        private(set) GenderRatio $genderRatio,
-        private(set) int $eggCycles,
-        private(set) int $stepsToHatch,
+        private(set) readonly array $eggGroups,
+        private(set) readonly GenderRatio $genderRatio,
+        private(set) readonly int $eggCycles,
+        private(set) readonly int $stepsToHatch,
         /** @var int[] $evYieldIndexed by stat identifier. */
-        private(set) array $evYield,
-        private(set) int $sort,
+        private(set) readonly array $evYield,
+        private(set) readonly int $sort,
     ) {}
+
+    public array $asArray {
+        get {
+            $types = [];
+            foreach ($this->types as $type) {
+                $types[] = $type->asArray;
+            }
+
+            $abilities = [];
+            foreach ($this->abilities as $ability) {
+                $abilities[] = $ability->asArray;
+            }
+
+            $eggGroups = [];
+            foreach ($this->eggGroups as $eggGroup) {
+                $eggGroups[] = $eggGroup->asArray;
+            }
+
+            return [
+                'icon' => $this->icon,
+                'identifier' => $this->identifier,
+                'name' => $this->name,
+                'types' => $types,
+                'abilities' => $abilities,
+                'baseStats' => $this->baseStats,
+                'bst' => $this->bst,
+                'eggGroups' => $eggGroups,
+                'genderRatio' => [
+                    'icon' => $this->genderRatio->icon,
+                    'description' => $this->genderRatio->description,
+                ],
+                'eggCycles' => $this->eggCycles,
+                'stepsToHatch' => $this->stepsToHatch,
+                'evYield' => $this->evYield,
+                'sort' => $this->sort,
+            ];
+        }
+    }
 }

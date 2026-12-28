@@ -3,12 +3,21 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Abilities;
 
-final readonly class ExpandedDexPokemonAbility
+final class ExpandedDexPokemonAbility
 {
     public function __construct(
-        private(set) string $identifier,
-        private(set) string $name,
-        private(set) string $description,
-        private(set) bool $isHiddenAbility,
+        private(set) readonly string $identifier,
+        private(set) readonly string $name,
+        private(set) readonly string $description,
+        private(set) readonly bool $isHiddenAbility,
     ) {}
+
+    public array $asArray {
+        get => [
+            'identifier' => $this->identifier,
+            'name' => $this->name,
+            'description' => $this->description,
+            'isHiddenAbility' => $this->isHiddenAbility,
+        ];
+    }
 }

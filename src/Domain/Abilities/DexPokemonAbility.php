@@ -3,11 +3,19 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Abilities;
 
-final readonly class DexPokemonAbility
+final class DexPokemonAbility
 {
     public function __construct(
-        private(set) string $identifier,
-        private(set) string $name,
-        private(set) bool $isHiddenAbility,
+        private(set) readonly string $identifier,
+        private(set) readonly string $name,
+        private(set) readonly bool $isHiddenAbility,
     ) {}
+
+    public array $asArray {
+        get => [
+            'identifier' => $this->identifier,
+            'name' => $this->name,
+            'isHiddenAbility' => $this->isHiddenAbility,
+        ];
+    }
 }

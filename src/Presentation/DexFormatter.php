@@ -102,24 +102,7 @@ final readonly class DexFormatter
         $pokemon = [];
 
         foreach ($dexPokemons as $dexPokemon) {
-            $pokemon[] = [
-                'icon' => $dexPokemon->icon,
-                'identifier' => $dexPokemon->identifier,
-                'name' => $dexPokemon->name,
-                'types' => $this->formatDexTypes($dexPokemon->types),
-                'abilities' => $this->formatDexPokemonAbilities($dexPokemon->abilities),
-                'baseStats' => $dexPokemon->baseStats,
-                'bst' => $dexPokemon->bst,
-                'eggGroups' => $this->formatDexEggGroups($dexPokemon->eggGroups),
-                'genderRatio' => [
-                    'icon' => $dexPokemon->genderRatio->icon,
-                    'description' => $dexPokemon->genderRatio->description,
-                ],
-                'eggCycles' => $dexPokemon->eggCycles,
-                'stepsToHatch' => $dexPokemon->stepsToHatch,
-                'evYield' => $dexPokemon->evYield,
-                'sort' => $dexPokemon->sort,
-            ];
+            $pokemon[] = $dexPokemon->asArray;
         }
 
         return $pokemon;
@@ -164,18 +147,10 @@ final readonly class DexFormatter
         $types = [];
 
         foreach ($dexTypes as $dexType) {
-            $types[] = $this->formatDexType($dexType);
+            $types[] = $dexType->asArray;
         }
 
         return $types;
-    }
-
-    /**
-     * Transform a dex type object into a renderable data array.
-     */
-    public function formatDexType(DexType $dexType): array
-    {
-        return $dexType->asArray;
     }
 
     /**
@@ -202,11 +177,7 @@ final readonly class DexFormatter
         $abilities = [];
 
         foreach ($dexPokemonAbilities as $dexPokemonAbility) {
-            $abilities[] = [
-                'identifier' => $dexPokemonAbility->identifier,
-                'name' => $dexPokemonAbility->name,
-                'isHiddenAbility' => $dexPokemonAbility->isHiddenAbility,
-            ];
+            $abilities[] = $dexPokemonAbility->asArray;
         }
 
         return $abilities;
@@ -222,12 +193,7 @@ final readonly class DexFormatter
         $a = [];
 
         foreach ($abilities as $ability) {
-            $a[] = [
-                'identifier' => $ability->identifier,
-                'name' => $ability->name,
-                'description' => $ability->description,
-                'isHiddenAbility' => $ability->isHiddenAbility,
-            ];
+            $a[] = $ability->asArray;
         }
 
         return $a;

@@ -11,7 +11,6 @@ final readonly class DexAbilityView
 {
     public function __construct(
         private DexAbilityModel $model,
-        private DexFormatter $dexFormatter,
     ) {}
 
     /**
@@ -29,7 +28,7 @@ final readonly class DexAbilityView
             'versionGroup' => $this->model->versionGroup,
             'ability' => $this->model->ability,
             'flags' => $this->model->flags,
-            'pokemons' => $this->dexFormatter->formatDexPokemon($this->model->pokemon),
+            'pokemons' => $this->model->pokemon,
             'stats' => $this->model->stats,
         ]]);
     }

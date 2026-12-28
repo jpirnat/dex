@@ -10,7 +10,6 @@ use Jp\Dex\Domain\Abilities\AbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\AbilityRepositoryInterface;
 use Jp\Dex\Domain\Abilities\Flags\AbilityFlagRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Pokemon\DexPokemon;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroupId;
@@ -27,8 +26,6 @@ final class DexAbilityModel
     private(set) array $ability = [];
     private(set) array $flags = [];
     private(set) array $stats = [];
-
-    /** @var DexPokemon[] $pokemon */
     private(set) array $pokemon = [];
 
     public function __construct(
@@ -121,11 +118,14 @@ final class DexAbilityModel
 
         $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroup->id, $languageId);
 
-        $this->pokemon = $this->dexPokemonRepository->getWithAbility(
+        $dexPokemons = $this->dexPokemonRepository->getWithAbility(
             $versionGroup->id,
             $ability->id,
             $languageId,
         );
+        foreach ($dexPokemons as $dexPokemon) {
+            $this->pokemon[] = $dexPokemon->asArray;
+        }
     }
 
     private function setFlags(

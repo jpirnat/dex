@@ -7,7 +7,6 @@ use Jp\Dex\Domain\EggGroups\DexEggGroupRepositoryInterface;
 use Jp\Dex\Domain\EggGroups\EggGroupNotFoundException;
 use Jp\Dex\Domain\EggGroups\EggGroupRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Pokemon\DexPokemon;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
@@ -22,8 +21,6 @@ final class DexEggGroupModel
     private(set) array $versionGroup = [];
     private(set) array $eggGroup = [];
     private(set) array $stats = [];
-
-    /** @var DexPokemon[] $pokemon */
     private(set) array $pokemon = [];
 
     public function __construct(
@@ -104,10 +101,13 @@ final class DexEggGroupModel
 
         $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroup->id, $languageId);
 
-        $this->pokemon = $this->dexPokemonRepository->getInEggGroup(
+        $dexPokemons = $this->dexPokemonRepository->getInEggGroup(
             $versionGroup->id,
             $eggGroup->id,
             $languageId,
         );
+        foreach ($dexPokemons as $dexPokemon) {
+            $this->pokemon[] = $dexPokemon->asArray;
+        }
     }
 }

@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class DexPokemonsView
 {
     public function __construct(
-        private DexPokemonsModel $dexPokemonsModel,
-        private DexFormatter $dexFormatter,
+        private DexPokemonsModel $model,
     ) {}
 
     /**
@@ -19,38 +18,15 @@ final readonly class DexPokemonsView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->dexPokemonsModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $stats = $this->dexPokemonsModel->stats;
-        $pokemon = $this->dexPokemonsModel->pokemon;
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'Pokémon',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasAbilities' => $versionGroup->hasAbilities,
-                    'hasBreeding' => $versionGroup->hasBreeding,
-                    'hasEvYields' => $versionGroup->hasEvYields,
-                    'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'pokemons' => $this->dexFormatter->formatDexPokemon($pokemon),
-                'stats' => $stats,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'pokemons' => $this->model->pokemon,
+            'stats' => $this->model->stats,
+        ]]);
     }
 }
