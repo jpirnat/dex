@@ -107,7 +107,7 @@
                 <div>
                     <label class="advanced-search__checkboxes-title">
                         <strong>Egg Groups:</strong>
-                        <select v-model="eggGroupsOperator">
+                        <select name="eggGroupsOperator" v-model="eggGroupsOperator">
                             <option value="both" :disabled="selectedEggGroups.length > 2">Both of these</option>
                             <option value="any">Any of these</option>
                             <option value="none">None of these</option>
@@ -124,7 +124,7 @@
                 <div>
                     <label class="advanced-search__checkboxes-title">
                         <strong>Gender Ratio:</strong>
-                        <select v-model="genderRatiosOperator">
+                        <select name="genderRatiosOperator" v-model="genderRatiosOperator">
                             <option value="any">Any of these</option>
                             <option value="none">None of these</option>
                         </select>

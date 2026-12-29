@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexPokemonsTable from '../components/dex-pokemons-table.js';
@@ -14,128 +14,227 @@ const app = createApp({
     directives: {
         tooltip: vTooltip,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            types: [],
-            abilities: [],
-            eggGroups: [],
-            genderRatios: [],
-            moves: [],
-            stats: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
+        const versionGroup = ref({});
+        const types = ref([]);
+        const abilities = ref([]);
+        const eggGroups = ref([]);
+        const genderRatios = ref([]);
+        const moves = ref([]);
+        const stats = ref([]);
 
-            showTypeFilters: true,
-            selectedTypes: [],
-            typesOperator: 'both',
-            selectedResistances: [],
-            includeAbilityMatchups: false,
+        // Types - data.
+        const showTypeFiltersJson = window.localStorage.getItem('pokemonSearchShowTypeFilters') ?? 'true';
+        const showTypeFiltersParsed = JSON.parse(showTypeFiltersJson);
+        const showTypeFilters = ref(showTypeFiltersParsed);
+        const selectedTypes = ref([]);
+        const typesOperator = ref('both');
+        const selectedResistances = ref([]);
+        const includeAbilityMatchups = ref(false);
 
-            showAbilityFilters: true,
-            abilityName: '',
-            selectedAbility: null,
-
-            showBreedingFilters: true,
-            selectedEggGroups: [],
-            eggGroupsOperator: 'any',
-
-            selectedGenderRatios: [],
-            genderRatiosOperator: 'any',
-
-            showMoveFilters: true,
-            maxMovesetLength: 4,
-            moveNames: [],
-            selectedMoves: [],
-            includeTransferMoves: false,
-
-            isLoading: false,
-            searchHasBeenDone: false,
-            joinCharacter: '.',
-
-            pokemons: [],
-            filterName: '',
+        // Types - methods.
+        const toggleTypeFilters = function() {
+            showTypeFilters.value = !showTypeFilters.value;
+            window.localStorage.setItem('pokemonSearchShowTypeFilters', showTypeFilters.value);
         };
-    },
-    computed: {
-        filteredAbilities() {
-            if (!this.abilityName) {
-                return this.abilities;
+        const onChangeSelectedTypes = function() {
+            if (selectedTypes.value.length > 2 && typesOperator.value === 'both') {
+                typesOperator.value = 'any';
+            }
+        };
+
+        // Abilities - data.
+        const showAbilityFiltersJson = window.localStorage.getItem('pokemonSearchShowAbilityFilters') ?? 'true';
+        const showAbilityFiltersParsed = JSON.parse(showAbilityFiltersJson);
+        const showAbilityFilters = ref(showAbilityFiltersParsed);
+        const abilityName = ref('');
+        const selectedAbility = ref(null);
+
+        // Abilities - computed.
+        const filteredAbilities = computed(function() {
+            if (!abilityName.value) {
+                return abilities.value;
             }
 
-            return this.abilities.filter(a => a.name.toLowerCase().includes(this.abilityName.toLowerCase()));
-        },
-        filteredMoves() {
+            return abilities.value.filter(a => {
+                const name = a.name.toLowerCase();
+                return name.includes(abilityName.value.toLowerCase());
+            });
+        });
+
+        // Abilities - methods.
+        const toggleAbilityFilters = function() {
+            showAbilityFilters.value = !showAbilityFilters.value;
+            window.localStorage.setItem('pokemonSearchShowAbilityFilters', showAbilityFilters.value);
+        };
+        const onChangeAbilityName = function() {
+            if (abilityName.value === '') {
+                selectedAbility.value = null;
+                return;
+            }
+
+            const exactAbility = filteredAbilities.value.find(a => a.name.toLowerCase() === abilityName.value.toLowerCase());
+            if (exactAbility) {
+                selectedAbility.value = exactAbility;
+                return;
+            }
+
+            if (filteredAbilities.value.length === 1) {
+                selectedAbility.value = filteredAbilities.value[0];
+            }
+        };
+        const clearAbilityName = function() {
+            abilityName.value = '';
+            onChangeAbilityName();
+        };
+
+        // Breeding - data.
+        const showBreedingFiltersJson = window.localStorage.getItem('pokemonSearchShowBreedingFilters') ?? 'true';
+        const showBreedingFiltersParsed = JSON.parse(showBreedingFiltersJson);
+        const showBreedingFilters = ref(showBreedingFiltersParsed);
+        const selectedEggGroups = ref([]);
+        const eggGroupsOperator = ref('any');
+        const selectedGenderRatios = ref([]);
+        const genderRatiosOperator = ref('any');
+
+        // Breeding - methods.
+        const toggleBreedingFilters = function() {
+            showBreedingFilters.value = !showBreedingFilters.value;
+            window.localStorage.setItem('pokemonSearchShowBreedingFilters', showBreedingFilters.value);
+        };
+        const onChangeSelectedEggGroups = function() {
+            if (selectedEggGroups.value.length > 2 && eggGroupsOperator.value === 'both') {
+                eggGroupsOperator.value = 'any';
+            }
+        };
+
+        // Moves - data.
+        const showMoveFiltersJson = window.localStorage.getItem('pokemonSearchShowMoveFilters') ?? 'true';
+        const showMoveFiltersParsed = JSON.parse(showMoveFiltersJson);
+        const showMoveFilters = ref(showMoveFiltersParsed);
+        const maxMovesetLength = 4;
+        const moveNames = ref([]);
+        const selectedMoves = ref([]);
+        for (let i = 0; i < maxMovesetLength; i++) {
+            moveNames.value[i] = '';
+            selectedMoves.value[i] = null;
+        }
+        const includeTransferMovesJson = window.localStorage.getItem('pokemonSearchIncludeTransferMoves') ?? 'true';
+        const includeTransferMovesParsed = JSON.parse(includeTransferMovesJson);
+        const includeTransferMoves = ref(includeTransferMovesParsed);
+
+        // Moves - computed.
+        const filteredMoves = computed(function() {
             const filteredMoves = [];
 
-            for (let i = 0; i < this.maxMovesetLength; i++) {
-                if (this.moveNames[i]) {
-                    filteredMoves[i] = this.moves.filter(m => m.name.toLowerCase().includes(this.moveNames[i].toLowerCase()));
+            for (let i = 0; i < maxMovesetLength; i++) {
+                if (moveNames.value[i]) {
+                    filteredMoves[i] = moves.value.filter(m => m.name.toLowerCase().includes(moveNames.value[i].toLowerCase()));
                 } else {
-                    filteredMoves[i] = this.moves;
+                    filteredMoves[i] = moves.value;
                 }
             }
 
             return filteredMoves;
-        },
-        selectedMoveIdentifiers() {
+        });
+        const selectedMoveIdentifiers = computed(function() {
             const moveIdentifiers = [];
 
-            for (let i = 0; i < this.maxMovesetLength; i++) {
-                if (this.selectedMoves[i] !== null) {
-                    moveIdentifiers.push(this.selectedMoves[i].identifier);
+            for (let i = 0; i < maxMovesetLength; i++) {
+                if (selectedMoves.value[i] !== null) {
+                    moveIdentifiers.push(selectedMoves.value[i].identifier);
                 }
             }
 
             return moveIdentifiers;
-        },
-        queryParams() {
+        });
+
+        // Moves - methods.
+        const toggleMoveFilters = function() {
+            showMoveFilters.value = !showMoveFilters.value;
+            window.localStorage.setItem('pokemonSearchShowMoveFilters', showMoveFilters.value);
+        };
+        const onChangeMoveName = function(i) {
+            if (moveNames.value[i] === '') {
+                selectedMoves.value[i] = null;
+                return;
+            }
+
+            const exactMove = filteredMoves.value[i].find(m => m.name.toLowerCase() === moveNames.value[i].toLowerCase());
+            if (exactMove) {
+                selectedMoves.value[i] = exactMove;
+                return;
+            }
+
+            if (filteredMoves.value[i].length === 1) {
+                selectedMoves.value[i] = filteredMoves.value[i][0];
+            }
+        };
+        const clearMoveName = function(i) {
+            moveNames.value[i] = '';
+            onChangeMoveName(i);
+        };
+        const onChangeIncludeTransferMoves = function() {
+            window.localStorage.setItem('pokemonSearchIncludeTransferMoves', includeTransferMoves.value);
+        };
+
+        // Searching - data.
+        const isLoading = ref(false);
+        const searchHasBeenDone = ref(false);
+        const joinCharacter = '.';
+        const pokemons = ref([]);
+        const filterName = ref('');
+
+        // Searching - computed.
+        const queryParams = computed(function() {
             const queryParams = [];
 
-            if (this.selectedTypes.length > 0) {
-                const typesJoined = this.selectedTypes.join(this.joinCharacter);
+            if (selectedTypes.value.length > 0) {
+                const typesJoined = selectedTypes.value.join(joinCharacter);
                 queryParams.push(`types=${encodeURIComponent(typesJoined)}`);
-                if (this.selectedTypes.length > 1) {
-                    queryParams.push(`typesOperator=${encodeURIComponent(this.typesOperator)}`);
+                if (selectedTypes.value.length > 1) {
+                    queryParams.push(`typesOperator=${encodeURIComponent(typesOperator.value)}`);
                 }
             }
 
-            if (this.selectedResistances.length > 0) {
-                const resistancesJoined = this.selectedResistances.join(this.joinCharacter);
+            if (selectedResistances.value.length > 0) {
+                const resistancesJoined = selectedResistances.value.join(joinCharacter);
                 queryParams.push(`resistances=${encodeURIComponent(resistancesJoined)}`);
 
-                if (this.versionGroup.hasAbilities && this.includeAbilityMatchups) {
+                if (versionGroup.value.hasAbilities && includeAbilityMatchups.value) {
                     queryParams.push(`includeAbilityMatchups=true`);
                 }
             }
 
-            if (this.selectedAbility !== null) {
-                const ability = this.selectedAbility.identifier;
+            if (selectedAbility.value !== null) {
+                const ability = selectedAbility.value.identifier;
                 queryParams.push(`ability=${encodeURIComponent(ability)}`);
             }
 
-            if (this.selectedEggGroups.length > 0) {
-                const eggGroupsJoined = this.selectedEggGroups.join(this.joinCharacter);
+            if (selectedEggGroups.value.length > 0) {
+                const eggGroupsJoined = selectedEggGroups.value.join(joinCharacter);
                 queryParams.push(`eggGroups=${encodeURIComponent(eggGroupsJoined)}`);
-                if (this.selectedEggGroups.length > 1) {
-                    queryParams.push(`eggGroupsOperator=${encodeURIComponent(this.eggGroupsOperator)}`);
+                if (selectedEggGroups.value.length > 1) {
+                    queryParams.push(`eggGroupsOperator=${encodeURIComponent(eggGroupsOperator.value)}`);
                 }
             }
 
-            if (this.selectedGenderRatios.length > 0) {
-                const genderRatiosJoined = this.selectedGenderRatios.join(this.joinCharacter);
+            if (selectedGenderRatios.value.length > 0) {
+                const genderRatiosJoined = selectedGenderRatios.value.join(joinCharacter);
                 queryParams.push(`genderRatios=${encodeURIComponent(genderRatiosJoined)}`);
-                queryParams.push(`genderRatiosOperator=${encodeURIComponent(this.genderRatiosOperator)}`);
+                queryParams.push(`genderRatiosOperator=${encodeURIComponent(genderRatiosOperator.value)}`);
             }
 
-            const selectedMoves = this.selectedMoves.filter(m => m !== null);
-            if (selectedMoves.length > 0) {
-                const movesJoined = selectedMoves.map(m => m.identifier).join(this.joinCharacter);
+            const theSelectedMoves = selectedMoves.value.filter(m => m !== null);
+            if (theSelectedMoves.length > 0) {
+                const movesJoined = theSelectedMoves.map(m => m.identifier).join(joinCharacter);
                 queryParams.push(`moves=${encodeURIComponent(movesJoined)}`);
 
-                if (this.versionGroup.hasTransferMoves && this.includeTransferMoves) {
+                if (versionGroup.value.hasTransferMoves && includeTransferMoves.value) {
                     queryParams.push(`includeTransferMoves=true`);
                 }
             }
@@ -143,228 +242,22 @@ const app = createApp({
             return queryParams.length > 0
                 ? '?' + queryParams.join('&')
                 : '';
-        },
-    },
-    async created() {
-        const url = new URL(window.location);
-
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
         });
-        const json = await response.json();
 
-        this.isFirstLoadComplete = true;
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.types = data.types;
-        this.abilities = data.abilities;
-        this.eggGroups = data.eggGroups;
-        this.genderRatios = data.genderRatios;
-        this.moves = data.moves;
-        this.stats = data.stats;
-
-        for (let i = 0; i < this.maxMovesetLength; i++) {
-            this.moveNames[i] = '';
-            this.selectedMoves[i] = null;
-        }
-
-        const includeTransferMoves = window.localStorage.getItem('dexPokemonShowTransferMoves') ?? 'true';
-        this.includeTransferMoves = JSON.parse(includeTransferMoves);
-
-        const showTypeFilters = window.localStorage.getItem('pokemonSearchShowTypeFilters') ?? 'true';
-        this.showTypeFilters = JSON.parse(showTypeFilters);
-
-        const showAbilityFilters = window.localStorage.getItem('pokemonSearchShowAbilityFilters') ?? 'true';
-        this.showAbilityFilters = JSON.parse(showAbilityFilters);
-
-        const showBreedingFilters = window.localStorage.getItem('pokemonSearchShowBreedingFilters') ?? 'true';
-        this.showBreedingFilters = JSON.parse(showBreedingFilters);
-
-        const showMoveFilters = window.localStorage.getItem('pokemonSearchShowMoveFilters') ?? 'true';
-        this.showMoveFilters = JSON.parse(showMoveFilters);
-
-        if (url.searchParams.size) {
-            this.readUrlAndSearch();
-        }
-    },
-    methods: {
-        readUrlAndSearch() {
+        // Searching - methods.
+        const updateUrl = function() {
             const url = new URL(window.location);
-            const searchParams = url.searchParams;
-
-            const types = searchParams.get('types');
-            if (types) {
-                types.split(this.joinCharacter).forEach(t => {
-                    this.selectedTypes.push(t);
-                });
-                const typesOperator = searchParams.get('typesOperator');
-                this.typesOperator = typesOperator ? typesOperator : 'any';
-            }
-
-            const resistances = searchParams.get('resistances');
-            if (resistances) {
-                resistances.split(this.joinCharacter).forEach(t => {
-                    this.selectedResistances.push(t);
-                });
-            }
-
-            const includeAbilityMatchups = searchParams.get('includeAbilityMatchups');
-            if (includeAbilityMatchups) {
-                this.includeAbilityMatchups = true;
-            }
-
-            const ability = searchParams.get('ability');
-            if (ability) {
-                const exactAbility = this.abilities.find(a => a.identifier === ability);
-                if (exactAbility) {
-                    this.selectedAbility = exactAbility;
-                    this.abilityName = exactAbility.name;
-                }
-            }
-
-            const eggGroups = searchParams.get('eggGroups');
-            if (eggGroups) {
-                eggGroups.split(this.joinCharacter).forEach(e => {
-                    this.selectedEggGroups.push(e);
-                });
-                const eggGroupsOperator = searchParams.get('eggGroupsOperator');
-                this.eggGroupsOperator = eggGroupsOperator ? eggGroupsOperator : 'any';
-            }
-
-            const genderRatios = searchParams.get('genderRatios');
-            if (genderRatios) {
-                genderRatios.split(this.joinCharacter).forEach(g => {
-                    this.selectedGenderRatios.push(g);
-                });
-                const genderRatiosOperator = searchParams.get('genderRatiosOperator');
-                this.genderRatiosOperator = genderRatiosOperator ? genderRatiosOperator : 'any';
-            }
-
-            const moves = searchParams.get('moves');
-            if (moves) {
-                let i = 0;
-                moves.split(this.joinCharacter).forEach(mIdentifier => {
-                    if (i >= this.maxMovesetLength) {
-                        return;
-                    }
-
-                    const exactMove = this.moves.find(m => m.identifier === mIdentifier);
-                    if (exactMove) {
-                        this.selectedMoves[i] = exactMove;
-                        this.moveNames[i] = exactMove.name;
-                        i++;
-                    }
-                });
-            }
-
-            const includeTransferMoves = searchParams.get('includeTransferMoves');
-            if (includeTransferMoves) {
-                this.includeTransferMoves = true;
-            }
-
-            this.search();
-        },
-
-        toggleTypeFilters() {
-            this.showTypeFilters = !this.showTypeFilters;
-            window.localStorage.setItem('pokemonSearchShowTypeFilters', this.showTypeFilters);
-        },
-        onChangeSelectedTypes() {
-            if (this.selectedTypes.length > 2 && this.typesOperator === 'both') {
-                this.typesOperator = 'any';
-            }
-        },
-
-        toggleAbilityFilters() {
-            this.showAbilityFilters = !this.showAbilityFilters;
-            window.localStorage.setItem('pokemonSearchShowAbilityFilters', this.showAbilityFilters);
-        },
-        onChangeAbilityName() {
-            if (this.abilityName === '') {
-                this.selectedAbility = null;
-                return;
-            }
-
-            const exactAbility = this.filteredAbilities.find(a => a.name.toLowerCase() === this.abilityName.toLowerCase());
-            if (exactAbility) {
-                this.selectedAbility = exactAbility;
-                return;
-            }
-
-            if (this.filteredAbilities.length === 1) {
-                this.selectedAbility = this.filteredAbilities[0];
-                return;
-            }
-        },
-        clearAbilityName() {
-            this.abilityName = '';
-            this.onChangeAbilityName();
-        },
-
-        toggleBreedingFilters() {
-            this.showBreedingFilters = !this.showBreedingFilters;
-            window.localStorage.setItem('pokemonSearchShowBreedingFilters', this.showBreedingFilters);
-        },
-        onChangeSelectedEggGroups() {
-            if (this.selectedEggGroups.length > 2 && this.eggGroupsOperator === 'both') {
-                this.eggGroupsOperator = 'any';
-            }
-        },
-
-        toggleMoveFilters() {
-            this.showMoveFilters = !this.showMoveFilters;
-            window.localStorage.setItem('pokemonSearchShowMoveFilters', this.showMoveFilters);
-        },
-        onChangeMoveName(i) {
-            if (this.moveNames[i] === '') {
-                this.selectedMoves[i] = null;
-                return;
-            }
-
-            const exactMove = this.filteredMoves[i].find(m => m.name.toLowerCase() === this.moveNames[i].toLowerCase());
-            if (exactMove) {
-                this.selectedMoves[i] = exactMove;
-                return;
-            }
-
-            if (this.filteredMoves[i].length === 1) {
-                this.selectedMoves[i] = this.filteredMoves[i][0];
-                return;
-            }
-        },
-        clearMoveName(i) {
-            this.moveNames[i] = '';
-            this.onChangeMoveName(i);
-        },
-        onChangeIncludeTransferMoves() {
-            window.localStorage.setItem('dexPokemonShowTransferMoves', this.includeTransferMoves);
-        },
-
-        updateUrlAndSearch() {
-            this.updateUrl();
-            this.search();
-        },
-        updateUrl() {
-            const url = new URL(window.location);
-            history.replaceState({}, document.title, url.pathname + this.queryParams);
-        },
-        async search() {
+            history.replaceState({}, document.title, url.pathname + queryParams.value);
+        };
+        const search = async function() {
             const url = new URL(window.location);
 
             const matchups = {};
-            this.selectedResistances.forEach(t => {
+            selectedResistances.value.forEach(t => {
                 matchups[t] = ['lt1'];
             });
 
-            this.isLoading = true;
+            isLoading.value = true;
             const response = await fetch(url.pathname, {
                 method: 'POST',
                 credentials: 'same-origin',
@@ -372,26 +265,26 @@ const app = createApp({
                     'Content-Type': 'application/json',
                 }),
                 body: JSON.stringify({
-                    typeIdentifiers: this.selectedTypes,
-                    typesOperator: this.typesOperator,
+                    typeIdentifiers: selectedTypes.value,
+                    typesOperator: typesOperator.value,
                     matchups: matchups,
-                    includeAbilityMatchups: this.versionGroup.hasAbilities && this.includeAbilityMatchups,
-                    abilityIdentifier: this.selectedAbility !== null
-                        ? this.selectedAbility.identifier
+                    includeAbilityMatchups: versionGroup.value.hasAbilities && includeAbilityMatchups.value,
+                    abilityIdentifier: selectedAbility.value !== null
+                        ? selectedAbility.value.identifier
                         : '',
-                    eggGroupIdentifiers: this.selectedEggGroups,
-                    eggGroupsOperator: this.eggGroupsOperator,
-                    genderRatios: this.selectedGenderRatios,
-                    genderRatiosOperator: this.genderRatiosOperator,
-                    moveIdentifiers: this.selectedMoveIdentifiers,
-                    includeTransferMoves: this.versionGroup.hasTransferMoves && this.includeTransferMoves,
+                    eggGroupIdentifiers: selectedEggGroups.value,
+                    eggGroupsOperator: eggGroupsOperator.value,
+                    genderRatios: selectedGenderRatios.value,
+                    genderRatiosOperator: genderRatiosOperator.value,
+                    moveIdentifiers: selectedMoveIdentifiers.value,
+                    includeTransferMoves: versionGroup.value.hasTransferMoves && includeTransferMoves.value,
                 }),
             });
             const json = await response.json();
 
-            this.isLoading = false;
-            this.searchHasBeenDone = true;
-            this.filterName = '';
+            isLoading.value = false;
+            searchHasBeenDone.value = true;
+            filterName.value = '';
 
             if (!json.data) {
                 return;
@@ -399,8 +292,174 @@ const app = createApp({
 
             const data = json.data;
 
-            this.pokemons = data.pokemons;
-        },
+            pokemons.value = data.pokemons;
+        };
+        const updateUrlAndSearch = function() {
+            updateUrl();
+            search();
+        };
+        const readUrlAndSearch = function() {
+            const url = new URL(window.location);
+            const searchParams = url.searchParams;
+
+            const types = searchParams.get('types');
+            if (types) {
+                types.split(joinCharacter).forEach(t => {
+                    selectedTypes.value.push(t);
+                });
+                const typesOperatorValue = searchParams.get('typesOperator');
+                typesOperator.value = typesOperatorValue ? typesOperatorValue : 'any';
+            }
+
+            const resistances = searchParams.get('resistances');
+            if (resistances) {
+                resistances.split(joinCharacter).forEach(t => {
+                    selectedResistances.value.push(t);
+                });
+            }
+
+            const includeAbilityMatchupsParam = searchParams.get('includeAbilityMatchups');
+            if (includeAbilityMatchupsParam) {
+                includeAbilityMatchups.value = true;
+            }
+
+            const ability = searchParams.get('ability');
+            if (ability) {
+                const exactAbility = abilities.value.find(a => a.identifier === ability);
+                if (exactAbility) {
+                    selectedAbility.value = exactAbility;
+                    abilityName.value = exactAbility.name;
+                }
+            }
+
+            const eggGroups = searchParams.get('eggGroups');
+            if (eggGroups) {
+                eggGroups.split(joinCharacter).forEach(e => {
+                    selectedEggGroups.value.push(e);
+                });
+                const eggGroupsOperatorValue = searchParams.get('eggGroupsOperator');
+                eggGroupsOperator.value = eggGroupsOperatorValue ? eggGroupsOperatorValue : 'any';
+            }
+
+            const genderRatios = searchParams.get('genderRatios');
+            if (genderRatios) {
+                genderRatios.split(joinCharacter).forEach(g => {
+                    selectedGenderRatios.value.push(g);
+                });
+                const genderRatiosOperatorValue = searchParams.get('genderRatiosOperator');
+                genderRatiosOperator.value = genderRatiosOperatorValue ? genderRatiosOperatorValue : 'any';
+            }
+
+            const movesParam = searchParams.get('moves');
+            if (movesParam) {
+                let i = 0;
+                movesParam.split(joinCharacter).forEach(mIdentifier => {
+                    if (i >= maxMovesetLength) {
+                        return;
+                    }
+
+                    const exactMove = moves.value.find(m => m.identifier === mIdentifier);
+                    if (exactMove) {
+                        selectedMoves.value[i] = exactMove;
+                        moveNames.value[i] = exactMove.name;
+                        i++;
+                    }
+                });
+            }
+
+            const includeTransferMovesParam = searchParams.get('includeTransferMoves');
+            if (includeTransferMovesParam) {
+                includeTransferMoves.value = true;
+            }
+
+            search();
+        };
+
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+            versionGroup.value = data.versionGroup;
+            types.value = data.types;
+            abilities.value = data.abilities;
+            eggGroups.value = data.eggGroups;
+            genderRatios.value = data.genderRatios;
+            moves.value = data.moves;
+            stats.value = data.stats;
+
+            if (url.searchParams.size) {
+                readUrlAndSearch();
+            }
+        };
+        loadData();
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            types,
+            abilities,
+            eggGroups,
+            genderRatios,
+            moves,
+            stats,
+            showTypeFilters,
+            selectedTypes,
+            typesOperator,
+            selectedResistances,
+            includeAbilityMatchups,
+            toggleTypeFilters,
+            onChangeSelectedTypes,
+            showAbilityFilters,
+            abilityName,
+            selectedAbility,
+            filteredAbilities,
+            toggleAbilityFilters,
+            onChangeAbilityName,
+            clearAbilityName,
+            showBreedingFilters,
+            selectedEggGroups,
+            eggGroupsOperator,
+            selectedGenderRatios,
+            genderRatiosOperator,
+            toggleBreedingFilters,
+            onChangeSelectedEggGroups,
+            showMoveFilters,
+            maxMovesetLength,
+            moveNames,
+            selectedMoves,
+            includeTransferMoves,
+            filteredMoves,
+            toggleMoveFilters,
+            onChangeMoveName,
+            clearMoveName,
+            onChangeIncludeTransferMoves,
+            isLoading,
+            searchHasBeenDone,
+            pokemons,
+            filterName,
+            updateUrlAndSearch,
+        };
     },
 });
 

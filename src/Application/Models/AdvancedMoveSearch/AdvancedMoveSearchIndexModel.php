@@ -42,10 +42,10 @@ final class AdvancedMoveSearchIndexModel
         $this->breadcrumbs = [];
         $this->versionGroups = [];
         $this->versionGroup = [];
-        $this->pokemons = [];
         $this->types = [];
         $this->categories = [];
         $this->flags = [];
+        $this->pokemons = [];
 
         try {
             $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
