@@ -6,7 +6,7 @@ namespace Jp\Dex\Domain\Spreads;
 use Jp\Dex\Domain\Stats\StatId;
 use Jp\Dex\Domain\Stats\StatValueContainer;
 
-final readonly class StatsPokemonSpread
+final readonly class BattleDataPokemonSpread
 {
     public function __construct(
         private(set) string $natureName,

@@ -5,7 +5,7 @@ namespace Jp\Dex\Domain\Types;
 
 use Jp\Dex\Presentation\IntlFormatter;
 
-final readonly class StatsPokemonTeraType
+final readonly class BattleDataPokemonTeraType
 {
     public function __construct(
         private(set) string $icon,

@@ -9,7 +9,7 @@ use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Versions\VersionGroupId;
 use Jp\Dex\Presentation\IntlFormatter;
 
-final readonly class StatsPokemonMove
+final readonly class BattleDataPokemonMove
 {
     public function __construct(
         private(set) string $identifier,

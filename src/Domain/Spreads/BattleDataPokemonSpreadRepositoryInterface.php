@@ -1,23 +1,22 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Domain\Types;
+namespace Jp\Dex\Domain\Spreads;
 
 use DateTimeInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 
-interface StatsPokemonTeraTypeRepositoryInterface
+interface BattleDataPokemonSpreadRepositoryInterface
 {
     /**
-     * Get stats Pokémon Tera types by month, format, rating, and Pokémon.
+     * Get battle data Pokémon spreads by month, format, rating, and Pokémon.
      *
-     * @return StatsPokemonTeraType[] Ordered by percent descending.
+     * @return BattleDataPokemonSpread[] Ordered by percent descending.
      */
     public function getByMonth(
         DateTimeInterface $month,
-        ?DateTimeInterface $prevMonth,
         FormatId $formatId,
         int $rating,
         PokemonId $pokemonId,

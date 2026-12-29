@@ -4,23 +4,23 @@ declare(strict_types=1);
 namespace Jp\Dex\Infrastructure;
 
 use DateTimeInterface;
-use Jp\Dex\Domain\Abilities\StatsPokemonAbility;
-use Jp\Dex\Domain\Abilities\StatsPokemonAbilityRepositoryInterface;
+use Jp\Dex\Domain\Abilities\BattleDataPokemonAbility;
+use Jp\Dex\Domain\Abilities\BattleDataPokemonAbilityRepositoryInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 use PDO;
 
-final readonly class DatabaseStatsPokemonAbilityRepository implements StatsPokemonAbilityRepositoryInterface
+final readonly class DatabaseBattleDataPokemonAbilityRepository implements BattleDataPokemonAbilityRepositoryInterface
 {
     public function __construct(
         private PDO $db,
     ) {}
 
     /**
-     * Get stats Pokémon abilities by month, format, rating, and Pokémon.
+     * Get battle data Pokémon abilities by month, format, rating, and Pokémon.
      *
-     * @return StatsPokemonAbility[] Ordered by percent descending.
+     * @return BattleDataPokemonAbility[] Ordered by percent descending.
      */
     public function getByMonth(
         DateTimeInterface $month,
@@ -69,7 +69,7 @@ final readonly class DatabaseStatsPokemonAbilityRepository implements StatsPokem
         $abilities = [];
 
         while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $ability = new StatsPokemonAbility(
+            $ability = new BattleDataPokemonAbility(
                 $result['identifier'],
                 $result['name'],
                 (float) $result['percent'],

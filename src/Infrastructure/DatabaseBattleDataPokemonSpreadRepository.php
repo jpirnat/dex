@@ -7,23 +7,23 @@ use DateTimeInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
-use Jp\Dex\Domain\Spreads\StatsPokemonSpread;
-use Jp\Dex\Domain\Spreads\StatsPokemonSpreadRepositoryInterface;
+use Jp\Dex\Domain\Spreads\BattleDataPokemonSpread;
+use Jp\Dex\Domain\Spreads\BattleDataPokemonSpreadRepositoryInterface;
 use Jp\Dex\Domain\Stats\StatId;
 use Jp\Dex\Domain\Stats\StatValue;
 use Jp\Dex\Domain\Stats\StatValueContainer;
 use PDO;
 
-final readonly class DatabaseStatsPokemonSpreadRepository implements StatsPokemonSpreadRepositoryInterface
+final readonly class DatabaseBattleDataPokemonSpreadRepository implements BattleDataPokemonSpreadRepositoryInterface
 {
     public function __construct(
         private PDO $db,
     ) {}
 
     /**
-     * Get stats Pokémon spreads by month, format, rating, and Pokémon.
+     * Get battle data Pokémon spreads by month, format, rating, and Pokémon.
      *
-     * @return StatsPokemonSpread[] Ordered by percent descending.
+     * @return BattleDataPokemonSpread[] Ordered by percent descending.
      */
     public function getByMonth(
         DateTimeInterface $month,
@@ -68,7 +68,7 @@ final readonly class DatabaseStatsPokemonSpreadRepository implements StatsPokemo
         $spreads = [];
 
         while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $spread = new StatsPokemonSpread(
+            $spread = new BattleDataPokemonSpread(
                 $result['name'],
                 $result['increased_stat_id'] ? new StatId($result['increased_stat_id']) : null,
                 $result['decreased_stat_id'] ? new StatId($result['decreased_stat_id']) : null,

@@ -9,7 +9,7 @@ use Jp\Dex\Domain\Formats\Format;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\PokemonId;
-use Jp\Dex\Domain\Spreads\StatsPokemonSpreadRepositoryInterface;
+use Jp\Dex\Domain\Spreads\BattleDataPokemonSpreadRepositoryInterface;
 use Jp\Dex\Domain\Stats\StatId;
 use Jp\Dex\Domain\Stats\StatRepositoryInterface;
 use Jp\Dex\Domain\Stats\StatValue;
@@ -21,7 +21,7 @@ final class SpreadModel
 
 
     public function __construct(
-        private readonly StatsPokemonSpreadRepositoryInterface $statsPokemonSpreadRepository,
+        private readonly BattleDataPokemonSpreadRepositoryInterface $spreadRepository,
         private readonly StatRepositoryInterface $statRepository,
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
         private readonly StatCalculator $statCalculator,
@@ -45,7 +45,7 @@ final class SpreadModel
         );
 
         // Get stat Pokémon spreads.
-        $spreads = $this->statsPokemonSpreadRepository->getByMonth(
+        $spreads = $this->spreadRepository->getByMonth(
             $month,
             $format->id,
             $rating,

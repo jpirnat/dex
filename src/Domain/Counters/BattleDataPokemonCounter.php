@@ -5,7 +5,7 @@ namespace Jp\Dex\Domain\Counters;
 
 use Jp\Dex\Presentation\IntlFormatter;
 
-final readonly class StatsPokemonCounter
+final readonly class BattleDataPokemonCounter
 {
     public function __construct(
         private(set) string $icon,

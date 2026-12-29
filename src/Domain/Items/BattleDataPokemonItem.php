@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Domain\Abilities;
+namespace Jp\Dex\Domain\Items;
 
 use Jp\Dex\Presentation\IntlFormatter;
 
-final readonly class StatsPokemonAbility
+final readonly class BattleDataPokemonItem
 {
     public function __construct(
+        private(set) string $icon,
         private(set) string $identifier,
         private(set) string $name,
         private(set) float $percent,
@@ -17,6 +18,7 @@ final readonly class StatsPokemonAbility
     public function toArray(IntlFormatter $formatter): array
     {
         return [
+            'icon' => $this->icon,
             'identifier' => $this->identifier,
             'name' => $this->name,
             'percent' => $this->percent,

@@ -4,23 +4,23 @@ declare(strict_types=1);
 namespace Jp\Dex\Infrastructure;
 
 use DateTimeInterface;
-use Jp\Dex\Domain\Counters\StatsPokemonCounter;
-use Jp\Dex\Domain\Counters\StatsPokemonCounterRepositoryInterface;
+use Jp\Dex\Domain\Counters\BattleDataPokemonCounter;
+use Jp\Dex\Domain\Counters\BattleDataPokemonCounterRepositoryInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 use PDO;
 
-final readonly class DatabaseStatsPokemonCounterRepository implements StatsPokemonCounterRepositoryInterface
+final readonly class DatabaseBattleDataPokemonCounterRepository implements BattleDataPokemonCounterRepositoryInterface
 {
     public function __construct(
         private PDO $db,
     ) {}
 
     /**
-     * Get stats Pokémon counters by month, format, rating, and Pokémon.
+     * Get battle data Pokémon counters by month, format, rating, and Pokémon.
      *
-     * @return StatsPokemonCounter[] Ordered by score descending.
+     * @return BattleDataPokemonCounter[] Ordered by score descending.
      */
     public function getByMonth(
         DateTimeInterface $month,
@@ -68,7 +68,7 @@ final readonly class DatabaseStatsPokemonCounterRepository implements StatsPokem
         $counters = [];
 
         while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $counter = new StatsPokemonCounter(
+            $counter = new BattleDataPokemonCounter(
                 $result['icon'] ?? '',
                 $result['identifier'],
                 $result['name'],

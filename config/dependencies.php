@@ -196,6 +196,34 @@ $services->alias(
     \Jp\Dex\Infrastructure\DatabaseBattleDataLeadsPokemonRepository::class
 );
 $services->alias(
+    \Jp\Dex\Domain\Abilities\BattleDataPokemonAbilityRepositoryInterface::class,
+    \Jp\Dex\Infrastructure\DatabaseBattleDataPokemonAbilityRepository::class
+);
+$services->alias(
+    \Jp\Dex\Domain\Counters\BattleDataPokemonCounterRepositoryInterface::class,
+    \Jp\Dex\Infrastructure\DatabaseBattleDataPokemonCounterRepository::class
+);
+$services->alias(
+    \Jp\Dex\Domain\Items\BattleDataPokemonItemRepositoryInterface::class,
+    \Jp\Dex\Infrastructure\DatabaseBattleDataPokemonItemRepository::class
+);
+$services->alias(
+    \Jp\Dex\Domain\Moves\BattleDataPokemonMoveRepositoryInterface::class,
+    \Jp\Dex\Infrastructure\DatabaseBattleDataPokemonMoveRepository::class
+);
+$services->alias(
+    \Jp\Dex\Domain\Spreads\BattleDataPokemonSpreadRepositoryInterface::class,
+    \Jp\Dex\Infrastructure\DatabaseBattleDataPokemonSpreadRepository::class
+);
+$services->alias(
+    \Jp\Dex\Domain\Teammates\BattleDataPokemonTeammateRepositoryInterface::class,
+    \Jp\Dex\Infrastructure\DatabaseBattleDataPokemonTeammateRepository::class
+);
+$services->alias(
+    \Jp\Dex\Domain\Types\BattleDataPokemonTeraTypeRepositoryInterface::class,
+    \Jp\Dex\Infrastructure\DatabaseBattleDataPokemonTeraTypeRepository::class
+);
+$services->alias(
     \Jp\Dex\Domain\Usage\BattleDataUsagePokemonRepositoryInterface::class,
     \Jp\Dex\Infrastructure\DatabaseBattleDataUsagePokemonRepository::class
 );
@@ -458,34 +486,6 @@ $services->alias(
 $services->alias(
     \Jp\Dex\Domain\Usage\StatsMovePokemonRepositoryInterface::class,
     \Jp\Dex\Infrastructure\DatabaseStatsMovePokemonRepository::class
-);
-$services->alias(
-    \Jp\Dex\Domain\Abilities\StatsPokemonAbilityRepositoryInterface::class,
-    \Jp\Dex\Infrastructure\DatabaseStatsPokemonAbilityRepository::class
-);
-$services->alias(
-    \Jp\Dex\Domain\Counters\StatsPokemonCounterRepositoryInterface::class,
-    \Jp\Dex\Infrastructure\DatabaseStatsPokemonCounterRepository::class
-);
-$services->alias(
-    \Jp\Dex\Domain\Items\StatsPokemonItemRepositoryInterface::class,
-    \Jp\Dex\Infrastructure\DatabaseStatsPokemonItemRepository::class
-);
-$services->alias(
-    \Jp\Dex\Domain\Moves\StatsPokemonMoveRepositoryInterface::class,
-    \Jp\Dex\Infrastructure\DatabaseStatsPokemonMoveRepository::class
-);
-$services->alias(
-    \Jp\Dex\Domain\Spreads\StatsPokemonSpreadRepositoryInterface::class,
-    \Jp\Dex\Infrastructure\DatabaseStatsPokemonSpreadRepository::class
-);
-$services->alias(
-    \Jp\Dex\Domain\Teammates\StatsPokemonTeammateRepositoryInterface::class,
-    \Jp\Dex\Infrastructure\DatabaseStatsPokemonTeammateRepository::class
-);
-$services->alias(
-    \Jp\Dex\Domain\Types\StatsPokemonTeraTypeRepositoryInterface::class,
-    \Jp\Dex\Infrastructure\DatabaseStatsPokemonTeraTypeRepository::class
 );
 $services->alias(
     \Jp\Dex\Domain\TextLinks\TextLinkRepositoryInterface::class,

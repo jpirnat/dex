@@ -1,19 +1,19 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Domain\Teammates;
+namespace Jp\Dex\Domain\Counters;
 
 use DateTimeInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 
-interface StatsPokemonTeammateRepositoryInterface
+interface BattleDataPokemonCounterRepositoryInterface
 {
     /**
-     * Get stats Pokémon teammates by month, format, rating, and Pokémon.
+     * Get battle data Pokémon counters by month, format, rating, and Pokémon.
      *
-     * @return StatsPokemonTeammate[] Ordered by percent descending.
+     * @return BattleDataPokemonCounter[] Ordered by score descending.
      */
     public function getByMonth(
         DateTimeInterface $month,

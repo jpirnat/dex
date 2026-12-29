@@ -7,20 +7,20 @@ use DateTimeInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
-use Jp\Dex\Domain\Teammates\StatsPokemonTeammate;
-use Jp\Dex\Domain\Teammates\StatsPokemonTeammateRepositoryInterface;
+use Jp\Dex\Domain\Teammates\BattleDataPokemonTeammate;
+use Jp\Dex\Domain\Teammates\BattleDataPokemonTeammateRepositoryInterface;
 use PDO;
 
-final readonly class DatabaseStatsPokemonTeammateRepository implements StatsPokemonTeammateRepositoryInterface
+final readonly class DatabaseBattleDataPokemonTeammateRepository implements BattleDataPokemonTeammateRepositoryInterface
 {
     public function __construct(
         private PDO $db,
     ) {}
 
     /**
-     * Get stats Pokémon teammates by month, format, rating, and Pokémon.
+     * Get battle data Pokémon teammates by month, format, rating, and Pokémon.
      *
-     * @return StatsPokemonTeammate[] Ordered by percent descending.
+     * @return BattleDataPokemonTeammate[] Ordered by percent descending.
      */
     public function getByMonth(
         DateTimeInterface $month,
@@ -64,7 +64,7 @@ final readonly class DatabaseStatsPokemonTeammateRepository implements StatsPoke
         $teammates = [];
 
         while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $teammate = new StatsPokemonTeammate(
+            $teammate = new BattleDataPokemonTeammate(
                 $result['icon'] ?? '',
                 $result['identifier'],
                 $result['name'],

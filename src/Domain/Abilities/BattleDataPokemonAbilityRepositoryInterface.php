@@ -8,12 +8,12 @@ use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 
-interface StatsPokemonAbilityRepositoryInterface
+interface BattleDataPokemonAbilityRepositoryInterface
 {
     /**
-     * Get stats Pokémon abilities by month, format, rating, and Pokémon.
+     * Get battle data Pokémon abilities by month, format, rating, and Pokémon.
      *
-     * @return StatsPokemonAbility[] Ordered by percent descending.
+     * @return BattleDataPokemonAbility[] Ordered by percent descending.
      */
     public function getByMonth(
         DateTimeInterface $month,

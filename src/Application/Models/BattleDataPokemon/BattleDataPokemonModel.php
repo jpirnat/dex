@@ -6,31 +6,31 @@ namespace Jp\Dex\Application\Models\BattleDataPokemon;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Jp\Dex\Application\Models\DateModel;
-use Jp\Dex\Domain\Abilities\StatsPokemonAbility;
-use Jp\Dex\Domain\Abilities\StatsPokemonAbilityRepositoryInterface;
+use Jp\Dex\Domain\Abilities\BattleDataPokemonAbility;
+use Jp\Dex\Domain\Abilities\BattleDataPokemonAbilityRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Moveset\MovesetPokemon;
 use Jp\Dex\Domain\BattleData\Moveset\MovesetPokemonRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Moveset\MovesetRatedPokemon;
 use Jp\Dex\Domain\BattleData\Moveset\MovesetRatedPokemonRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Usage\RatingQueriesInterface;
 use Jp\Dex\Domain\BattleData\Usage\UsageRatedQueriesInterface;
-use Jp\Dex\Domain\Counters\StatsPokemonCounter;
-use Jp\Dex\Domain\Counters\StatsPokemonCounterRepositoryInterface;
+use Jp\Dex\Domain\Counters\BattleDataPokemonCounter;
+use Jp\Dex\Domain\Counters\BattleDataPokemonCounterRepositoryInterface;
 use Jp\Dex\Domain\Formats\Format;
 use Jp\Dex\Domain\Formats\FormatNotFoundException;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
-use Jp\Dex\Domain\Items\StatsPokemonItem;
-use Jp\Dex\Domain\Items\StatsPokemonItemRepositoryInterface;
+use Jp\Dex\Domain\Items\BattleDataPokemonItem;
+use Jp\Dex\Domain\Items\BattleDataPokemonItemRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Moves\StatsPokemonMove;
-use Jp\Dex\Domain\Moves\StatsPokemonMoveRepositoryInterface;
+use Jp\Dex\Domain\Moves\BattleDataPokemonMove;
+use Jp\Dex\Domain\Moves\BattleDataPokemonMoveRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\Pokemon;
 use Jp\Dex\Domain\Pokemon\PokemonNotFoundException;
 use Jp\Dex\Domain\Pokemon\PokemonRepositoryInterface;
-use Jp\Dex\Domain\Teammates\StatsPokemonTeammate;
-use Jp\Dex\Domain\Teammates\StatsPokemonTeammateRepositoryInterface;
-use Jp\Dex\Domain\Types\StatsPokemonTeraType;
-use Jp\Dex\Domain\Types\StatsPokemonTeraTypeRepositoryInterface;
+use Jp\Dex\Domain\Teammates\BattleDataPokemonTeammate;
+use Jp\Dex\Domain\Teammates\BattleDataPokemonTeammateRepositoryInterface;
+use Jp\Dex\Domain\Types\BattleDataPokemonTeraType;
+use Jp\Dex\Domain\Types\BattleDataPokemonTeraTypeRepositoryInterface;
 use Jp\Dex\Domain\Usage\BattleDataUsagePokemonRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroup;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
@@ -54,22 +54,22 @@ final class BattleDataPokemonModel
     private(set) ?MovesetRatedPokemon $movesetRatedPokemon;
     private(set) VersionGroup $versionGroup;
 
-    /** @var StatsPokemonAbility[] $abilities */
+    /** @var BattleDataPokemonAbility[] $abilities */
     private(set) array $abilities = [];
 
-    /** @var StatsPokemonItem[] $items */
+    /** @var BattleDataPokemonItem[] $items */
     private(set) array $items = [];
 
-    /** @var StatsPokemonMove[] $moves */
+    /** @var BattleDataPokemonMove[] $moves */
     private(set) array $moves = [];
 
-    /** @var StatsPokemonTeraType[] $teraTypes */
+    /** @var BattleDataPokemonTeraType[] $teraTypes */
     private(set) array $teraTypes = [];
 
-    /** @var StatsPokemonTeammate[] $teammates */
+    /** @var BattleDataPokemonTeammate[] $teammates */
     private(set) array $teammates = [];
 
-    /** @var StatsPokemonCounter[] $counters */
+    /** @var BattleDataPokemonCounter[] $counters */
     private(set) array $counters = [];
 
     /** @var DateTimeInterface[] $months */
@@ -86,13 +86,13 @@ final class BattleDataPokemonModel
         private readonly MovesetPokemonRepositoryInterface $movesetPokemonRepository,
         private readonly MovesetRatedPokemonRepositoryInterface $movesetRatedPokemonRepository,
         private(set) readonly PokemonModel $pokemonModel,
-        private readonly StatsPokemonAbilityRepositoryInterface $statsPokemonAbilityRepository,
-        private readonly StatsPokemonItemRepositoryInterface $statsPokemonItemRepository,
+        private readonly BattleDataPokemonAbilityRepositoryInterface $abilityRepository,
+        private readonly BattleDataPokemonItemRepositoryInterface $itemRepository,
         private(set) readonly SpreadModel $spreadModel,
-        private readonly StatsPokemonMoveRepositoryInterface $statsPokemonMoveRepository,
-        private readonly StatsPokemonTeraTypeRepositoryInterface $statsPokemonTeraTypeRepository,
-        private readonly StatsPokemonTeammateRepositoryInterface $statsPokemonTeammateRepository,
-        private readonly StatsPokemonCounterRepositoryInterface $statsPokemonCounterRepository,
+        private readonly BattleDataPokemonMoveRepositoryInterface $moveRepository,
+        private readonly BattleDataPokemonTeraTypeRepositoryInterface $teraTypeRepository,
+        private readonly BattleDataPokemonTeammateRepositoryInterface $teammateRepository,
+        private readonly BattleDataPokemonCounterRepositoryInterface $counterRepository,
         private readonly UsageRatedQueriesInterface $usageRatedQueries,
     ) {}
 
@@ -189,7 +189,7 @@ final class BattleDataPokemonModel
         );
 
         // Get ability data.
-        $this->abilities = $this->statsPokemonAbilityRepository->getByMonth(
+        $this->abilities = $this->abilityRepository->getByMonth(
             $thisMonth,
             $prevMonth,
             $this->format->id,
@@ -199,7 +199,7 @@ final class BattleDataPokemonModel
         );
 
         // Get item data.
-        $this->items = $this->statsPokemonItemRepository->getByMonth(
+        $this->items = $this->itemRepository->getByMonth(
             $thisMonth,
             $prevMonth,
             $this->format->id,
@@ -219,7 +219,7 @@ final class BattleDataPokemonModel
         );
 
         // Get move data.
-        $this->moves = $this->statsPokemonMoveRepository->getByMonth(
+        $this->moves = $this->moveRepository->getByMonth(
             $thisMonth,
             $prevMonth,
             $this->format->id,
@@ -231,7 +231,7 @@ final class BattleDataPokemonModel
 
         // Get Tera type data.
         if ($this->format->versionGroupId->hasTeraTypes()) {
-            $this->teraTypes = $this->statsPokemonTeraTypeRepository->getByMonth(
+            $this->teraTypes = $this->teraTypeRepository->getByMonth(
                 $thisMonth,
                 $prevMonth,
                 $this->format->id,
@@ -242,7 +242,7 @@ final class BattleDataPokemonModel
         }
 
         // Get teammate data.
-        $this->teammates = $this->statsPokemonTeammateRepository->getByMonth(
+        $this->teammates = $this->teammateRepository->getByMonth(
             $thisMonth,
             $this->format->id,
             $rating,
@@ -251,7 +251,7 @@ final class BattleDataPokemonModel
         );
 
         // Get counter data.
-        $this->counters = $this->statsPokemonCounterRepository->getByMonth(
+        $this->counters = $this->counterRepository->getByMonth(
             $thisMonth,
             $this->format->id,
             $rating,
