@@ -16,7 +16,7 @@ use Jp\Dex\Domain\Usage\StatsItemPokemonRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroup;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
-final class StatsItemModel
+final class BattleDataItemModel
 {
     private(set) string $month;
     private(set) Format $format;
@@ -47,8 +47,7 @@ final class StatsItemModel
 
 
     /**
-     * Get usage data to recreate a stats usage file, such as
-     * https://www.smogon.com/stats/2014-11/ou-1695.txt.
+     * Set data for the battle data item page.
      */
     public function setData(
         string $month,

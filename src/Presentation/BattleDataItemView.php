@@ -3,36 +3,36 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Application\Models\StatsItemModel;
+use Jp\Dex\Application\Models\BattleDataItemModel;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
-final readonly class StatsItemView
+final readonly class BattleDataItemView
 {
     public function __construct(
-        private StatsItemModel $statsItemModel,
+        private BattleDataItemModel $model,
         private IntlFormatterFactory $formatterFactory,
         private MonthControlFormatter $monthControlFormatter,
     ) {}
 
     /**
-     * Get data for the stats item page.
+     * Get data for the battle data item page.
      */
     public function getData(): ResponseInterface
     {
-        $month = $this->statsItemModel->month;
-        $format = $this->statsItemModel->format;
-        $rating = $this->statsItemModel->rating;
-        $item = $this->statsItemModel->item;
+        $month = $this->model->month;
+        $format = $this->model->format;
+        $rating = $this->model->rating;
+        $item = $this->model->item;
 
-        $versionGroup = $this->statsItemModel->versionGroup;
+        $versionGroup = $this->model->versionGroup;
 
         $formatter = $this->formatterFactory->createFor(
-            $this->statsItemModel->languageId
+            $this->model->languageId
         );
 
         // Get the previous month and the next month.
-        $dateModel = $this->statsItemModel->dateModel;
+        $dateModel = $this->model->dateModel;
         $prevMonth = $dateModel->prevMonth;
         $thisMonth = $dateModel->thisMonth;
         $nextMonth = $dateModel->nextMonth;
@@ -41,7 +41,7 @@ final readonly class StatsItemView
         $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
 
         // Get the Pokémon usage data.
-        $pokemonData = $this->statsItemModel->pokemon;
+        $pokemonData = $this->model->pokemon;
         $pokemons = [];
         foreach ($pokemonData as $pokemon) {
             $pokemons[] = [
@@ -75,30 +75,28 @@ final readonly class StatsItemView
             'text' => $item['name'],
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
-                    . $format->name . ' - ' . $item['name'],
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
+                . $format->name . ' - ' . $item['name'],
 
-                'format' => [
-                    'identifier' => $format->identifier,
-                    'name' => $format->name,
-                ],
-                'rating' => $rating,
+            'format' => [
+                'identifier' => $format->identifier,
+                'name' => $format->name,
+            ],
+            'rating' => $rating,
 
-                'breadcrumbs' => $breadcrumbs,
-                'prevMonth' => $prevMonth,
-                'thisMonth' => $thisMonth,
-                'nextMonth' => $nextMonth,
-                'ratings' => $this->statsItemModel->ratings,
+            'breadcrumbs' => $breadcrumbs,
+            'prevMonth' => $prevMonth,
+            'thisMonth' => $thisMonth,
+            'nextMonth' => $nextMonth,
+            'ratings' => $this->model->ratings,
 
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-                'item' => $item,
-                'speedName' => $this->statsItemModel->speedName,
-                'pokemons' => $pokemons,
-            ]
-        ]);
+            'versionGroup' => [
+                'identifier' => $versionGroup->identifier,
+            ],
+            'item' => $item,
+            'speedName' => $this->model->speedName,
+            'pokemons' => $pokemons,
+        ]]);
     }
 }
