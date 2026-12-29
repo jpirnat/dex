@@ -11,7 +11,7 @@ final readonly class DexAbilityController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexAbilityModel $dexAbilityModel,
+        private DexAbilityModel $model,
     ) {}
 
     /**
@@ -25,6 +25,6 @@ final readonly class DexAbilityController
         $abilityIdentifier = $request->getAttribute('abilityIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->dexAbilityModel->setData($vgIdentifier, $abilityIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $abilityIdentifier, $languageId);
     }
 }

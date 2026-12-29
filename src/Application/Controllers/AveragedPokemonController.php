@@ -11,7 +11,7 @@ final readonly class AveragedPokemonController
 {
     public function __construct(
         private BaseController $baseController,
-        private AveragedPokemonModel $averagedPokemonModel,
+        private AveragedPokemonModel $model,
     ) {}
 
     /**
@@ -28,7 +28,7 @@ final readonly class AveragedPokemonController
         $pokemonIdentifier = $request->getAttribute('pokemonIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->averagedPokemonModel->setData(
+        $this->model->setData(
             $start,
             $end,
             $formatIdentifier,

@@ -11,7 +11,7 @@ final readonly class StatsMonthController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsMonthModel $statsMonthModel,
+        private StatsMonthModel $model,
     ) {}
 
     /**
@@ -24,7 +24,7 @@ final readonly class StatsMonthController
         $month = $request->getAttribute('month');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->statsMonthModel->setData(
+        $this->model->setData(
             $month,
             $languageId,
         );

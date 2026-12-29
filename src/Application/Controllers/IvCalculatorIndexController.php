@@ -11,7 +11,7 @@ final readonly class IvCalculatorIndexController
 {
     public function __construct(
         private BaseController $baseController,
-        private IvCalculatorIndexModel $ivCalculatorIndexModel,
+        private IvCalculatorIndexModel $model,
     ) {}
 
     /**
@@ -24,6 +24,6 @@ final readonly class IvCalculatorIndexController
         $vgIdentifier = $request->getAttribute('vgIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->ivCalculatorIndexModel->setData($vgIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $languageId);
     }
 }

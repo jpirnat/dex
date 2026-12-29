@@ -11,7 +11,7 @@ final readonly class StatsMoveController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsMoveModel $statsMoveModel,
+        private StatsMoveModel $model,
     ) {}
 
     /**
@@ -27,7 +27,7 @@ final readonly class StatsMoveController
         $moveIdentifier = $request->getAttribute('moveIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->statsMoveModel->setData(
+        $this->model->setData(
             $month,
             $formatIdentifier,
             $rating,

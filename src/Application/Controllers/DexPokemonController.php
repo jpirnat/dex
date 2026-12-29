@@ -11,7 +11,7 @@ final readonly class DexPokemonController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexPokemonModel $dexPokemonModel,
+        private DexPokemonModel $model,
     ) {}
 
     /**
@@ -25,6 +25,6 @@ final readonly class DexPokemonController
         $pokemonIdentifier = $request->getAttribute('pokemonIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->dexPokemonModel->setData($vgIdentifier, $pokemonIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $pokemonIdentifier, $languageId);
     }
 }

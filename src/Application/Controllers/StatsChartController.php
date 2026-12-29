@@ -10,7 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 final readonly class StatsChartController
 {
     public function __construct(
-        private StatsChartModel $statsChartModel,
+        private StatsChartModel $model,
     ) {}
 
     /**
@@ -25,6 +25,6 @@ final readonly class StatsChartController
 
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->statsChartModel->setData($lines, $languageId);
+        $this->model->setData($lines, $languageId);
     }
 }

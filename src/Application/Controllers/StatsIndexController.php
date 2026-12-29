@@ -10,7 +10,7 @@ final readonly class StatsIndexController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsIndexModel $statsIndexModel,
+        private StatsIndexModel $model,
     ) {}
 
     /**
@@ -20,6 +20,6 @@ final readonly class StatsIndexController
     {
         $this->baseController->setBaseVariables($request);
 
-        $this->statsIndexModel->setData();
+        $this->model->setData();
     }
 }

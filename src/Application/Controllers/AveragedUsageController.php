@@ -11,7 +11,7 @@ final readonly class AveragedUsageController
 {
     public function __construct(
         private BaseController $baseController,
-        private AveragedUsageModel $averagedUsageModel,
+        private AveragedUsageModel $model,
     ) {}
 
     /**
@@ -27,7 +27,7 @@ final readonly class AveragedUsageController
         $rating = (int) $request->getAttribute('rating');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->averagedUsageModel->setData(
+        $this->model->setData(
             $start,
             $end,
             $formatIdentifier,

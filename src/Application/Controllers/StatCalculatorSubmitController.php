@@ -9,7 +9,7 @@ use Psr\Http\Message\ServerRequestInterface;
 final readonly class StatCalculatorSubmitController
 {
     public function __construct(
-        private StatCalculatorSubmitModel $statCalculatorSubmitModel,
+        private StatCalculatorSubmitModel $model,
     ) {}
 
     /**
@@ -31,7 +31,7 @@ final readonly class StatCalculatorSubmitController
         $effortLevels = (array) ($data['effortLevels'] ?? []);
         $statPoints = (array) ($data['statPoints'] ?? []);
 
-        $this->statCalculatorSubmitModel->setData(
+        $this->model->setData(
             $vgIdentifier,
             $pokemonIdentifier,
             $natureIdentifier,

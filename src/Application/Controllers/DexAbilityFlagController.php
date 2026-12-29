@@ -11,7 +11,7 @@ final readonly class DexAbilityFlagController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexAbilityFlagModel $dexAbilityFlagModel,
+        private DexAbilityFlagModel $model,
     ) {}
 
     /**
@@ -25,6 +25,6 @@ final readonly class DexAbilityFlagController
         $flagIdentifier = $request->getAttribute('abilityFlagIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->dexAbilityFlagModel->setData($vgIdentifier, $flagIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $flagIdentifier, $languageId);
     }
 }

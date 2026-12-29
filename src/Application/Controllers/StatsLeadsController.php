@@ -11,7 +11,7 @@ final readonly class StatsLeadsController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsLeadsModel $statsLeadsModel,
+        private StatsLeadsModel $model,
     ) {}
 
     /**
@@ -26,7 +26,7 @@ final readonly class StatsLeadsController
         $rating = (int) $request->getAttribute('rating');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->statsLeadsModel->setData(
+        $this->model->setData(
             $month,
             $formatIdentifier,
             $rating,

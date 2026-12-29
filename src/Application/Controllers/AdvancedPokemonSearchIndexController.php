@@ -11,7 +11,7 @@ final readonly class AdvancedPokemonSearchIndexController
 {
     public function __construct(
         private BaseController $baseController,
-        private AdvancedPokemonSearchIndexModel $advancedPokemonSearchIndexModel,
+        private AdvancedPokemonSearchIndexModel $model,
     ) {}
 
     /**
@@ -24,6 +24,6 @@ final readonly class AdvancedPokemonSearchIndexController
         $vgIdentifier = $request->getAttribute('vgIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->advancedPokemonSearchIndexModel->setData($vgIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $languageId);
     }
 }

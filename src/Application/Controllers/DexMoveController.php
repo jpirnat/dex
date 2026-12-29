@@ -11,7 +11,7 @@ final readonly class DexMoveController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexMoveModel $dexMoveModel,
+        private DexMoveModel $model,
     ) {}
 
     /**
@@ -25,6 +25,6 @@ final readonly class DexMoveController
         $moveIdentifier = $request->getAttribute('moveIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->dexMoveModel->setData($vgIdentifier, $moveIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $moveIdentifier, $languageId);
     }
 }

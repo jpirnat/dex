@@ -11,7 +11,7 @@ final readonly class BreedingChainsController
 {
     public function __construct(
         private BaseController $baseController,
-        private BreedingChainsModel $breedingChainsModel,
+        private BreedingChainsModel $model,
     ) {}
 
     /**
@@ -26,7 +26,7 @@ final readonly class BreedingChainsController
         $moveIdentifier = $request->getAttribute('moveIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->breedingChainsModel->setData(
+        $this->model->setData(
             $vgIdentifier,
             $pokemonIdentifier,
             $moveIdentifier,

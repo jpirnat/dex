@@ -11,7 +11,7 @@ final readonly class StatsItemController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsItemModel $statsItemModel,
+        private StatsItemModel $model,
     ) {}
 
     /**
@@ -27,7 +27,7 @@ final readonly class StatsItemController
         $itemIdentifier = $request->getAttribute('itemIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->statsItemModel->setData(
+        $this->model->setData(
             $month,
             $formatIdentifier,
             $rating,

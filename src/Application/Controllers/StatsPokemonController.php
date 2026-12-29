@@ -11,7 +11,7 @@ final readonly class StatsPokemonController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsPokemonModel $statsPokemonModel,
+        private StatsPokemonModel $model,
     ) {}
 
     /**
@@ -27,7 +27,7 @@ final readonly class StatsPokemonController
         $pokemonIdentifier = $request->getAttribute('pokemonIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->statsPokemonModel->setData(
+        $this->model->setData(
             $month,
             $formatIdentifier,
             $rating,

@@ -11,7 +11,7 @@ final readonly class DexEggGroupsController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexEggGroupsModel $dexEggGroupsModel,
+        private DexEggGroupsModel $model,
     ) {}
 
     /**
@@ -24,6 +24,6 @@ final readonly class DexEggGroupsController
         $vgIdentifier = $request->getAttribute('vgIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->dexEggGroupsModel->setData($vgIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $languageId);
     }
 }

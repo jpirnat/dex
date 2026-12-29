@@ -12,7 +12,7 @@ final readonly class StatsUsageController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsUsageModel $statsUsageModel,
+        private StatsUsageModel $model,
     ) {}
 
     /**
@@ -30,7 +30,7 @@ final readonly class StatsUsageController
         $myFormat = $request->getCookieParams()[CookieNames::FORMAT] ?? '';
         $myRating = $request->getCookieParams()[CookieNames::RATING] ?? '';
 
-        $this->statsUsageModel->setData(
+        $this->model->setData(
             $month,
             $formatIdentifier,
             $rating,

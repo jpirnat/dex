@@ -10,7 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 final readonly class AdvancedPokemonSearchSubmitController
 {
     public function __construct(
-        private AdvancedPokemonSearchSubmitModel $advancedPokemonSearchSubmitModel,
+        private AdvancedPokemonSearchSubmitModel $model,
     ) {}
 
     /**
@@ -35,7 +35,7 @@ final readonly class AdvancedPokemonSearchSubmitController
         $includeTransferMoves = (string) ($data['includeTransferMoves'] ?? '');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->advancedPokemonSearchSubmitModel->setData(
+        $this->model->setData(
             $vgIdentifier,
             $typeIdentifiers,
             $typesOperator,

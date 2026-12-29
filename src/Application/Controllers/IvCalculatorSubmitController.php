@@ -9,7 +9,7 @@ use Psr\Http\Message\ServerRequestInterface;
 final readonly class IvCalculatorSubmitController
 {
     public function __construct(
-        private IvCalculatorSubmitModel $ivCalculatorSubmitModel,
+        private IvCalculatorSubmitModel $model,
     ) {}
 
     /**
@@ -27,7 +27,7 @@ final readonly class IvCalculatorSubmitController
         $hpTypeIdentifier = (string) ($data['hpTypeIdentifier'] ?? '');
         $atLevel = (array) ($data['atLevel'] ?? []);
 
-        $this->ivCalculatorSubmitModel->setData(
+        $this->model->setData(
             $vgIdentifier,
             $pokemonIdentifier,
             $natureIdentifier,

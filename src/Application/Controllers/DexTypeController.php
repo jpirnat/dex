@@ -11,7 +11,7 @@ final readonly class DexTypeController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexTypeModel $dexTypeModel,
+        private DexTypeModel $model,
     ) {}
 
     /**
@@ -25,6 +25,6 @@ final readonly class DexTypeController
         $typeIdentifier = $request->getAttribute('typeIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->dexTypeModel->setData($vgIdentifier, $typeIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $typeIdentifier, $languageId);
     }
 }

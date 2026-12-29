@@ -10,7 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 final readonly class BaseController
 {
     public function __construct(
-        private BaseModel $baseModel,
+        private BaseModel $model,
     ) {}
 
     /**
@@ -20,6 +20,6 @@ final readonly class BaseController
     {
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->baseModel->setData($languageId);
+        $this->model->setData($languageId);
     }
 }

@@ -11,7 +11,7 @@ final readonly class DexMoveFlagController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexMoveFlagModel $dexMoveFlagModel,
+        private DexMoveFlagModel $model,
     ) {}
 
     /**
@@ -25,6 +25,6 @@ final readonly class DexMoveFlagController
         $flagIdentifier = $request->getAttribute('moveFlagIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->dexMoveFlagModel->setData($vgIdentifier, $flagIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $flagIdentifier, $languageId);
     }
 }

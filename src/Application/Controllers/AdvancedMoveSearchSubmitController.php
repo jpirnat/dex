@@ -10,7 +10,7 @@ use Psr\Http\Message\ServerRequestInterface;
 final readonly class AdvancedMoveSearchSubmitController
 {
     public function __construct(
-        private AdvancedMoveSearchSubmitModel $advancedMoveSearchSubmitModel,
+        private AdvancedMoveSearchSubmitModel $model,
     ) {}
 
     /**
@@ -30,7 +30,7 @@ final readonly class AdvancedMoveSearchSubmitController
         $includeTransferMoves = (string) ($data['includeTransferMoves'] ?? '');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->advancedMoveSearchSubmitModel->setData(
+        $this->model->setData(
             $vgIdentifier,
             $typeIdentifiers,
             $categoryIdentifiers,

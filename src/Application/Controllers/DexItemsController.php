@@ -11,7 +11,7 @@ final readonly class DexItemsController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexItemsModel $dexItemsModel,
+        private DexItemsModel $model,
     ) {}
 
     /**
@@ -24,6 +24,6 @@ final readonly class DexItemsController
         $vgIdentifier = $request->getAttribute('vgIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->dexItemsModel->setData($vgIdentifier, $languageId);
+        $this->model->setData($vgIdentifier, $languageId);
     }
 }

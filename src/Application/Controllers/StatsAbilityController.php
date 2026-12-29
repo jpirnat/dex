@@ -11,7 +11,7 @@ final readonly class StatsAbilityController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsAbilityModel $statsAbilityModel,
+        private StatsAbilityModel $model,
     ) {}
 
     /**
@@ -27,7 +27,7 @@ final readonly class StatsAbilityController
         $abilityIdentifier = $request->getAttribute('abilityIdentifier');
         $languageId = new LanguageId((int) $request->getAttribute('languageId'));
 
-        $this->statsAbilityModel->setData(
+        $this->model->setData(
             $month,
             $formatIdentifier,
             $rating,

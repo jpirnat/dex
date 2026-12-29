@@ -10,7 +10,7 @@ final readonly class DexIndexController
 {
     public function __construct(
         private BaseController $baseController,
-        private DexIndexModel $dexIndexModel,
+        private DexIndexModel $model,
     ) {}
 
     /**
@@ -22,6 +22,6 @@ final readonly class DexIndexController
 
         $vgIdentifier = $request->getAttribute('vgIdentifier');
 
-        $this->dexIndexModel->setData($vgIdentifier);
+        $this->model->setData($vgIdentifier);
     }
 }
