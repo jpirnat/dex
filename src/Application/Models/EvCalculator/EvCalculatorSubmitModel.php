@@ -18,7 +18,6 @@ final class EvCalculatorSubmitModel
 {
     private(set) array $evs = [];
 
-
     public function __construct(
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly PokemonRepositoryInterface $pokemonRepository,
@@ -27,7 +26,6 @@ final class EvCalculatorSubmitModel
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
         private readonly StatCalculator $statCalculator,
     ) {}
-
 
     public function setData(
         string $vgIdentifier,
@@ -40,12 +38,19 @@ final class EvCalculatorSubmitModel
 
         try {
             $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            return;
+        }
+
+        try {
             $pokemon = $this->pokemonRepository->getByIdentifier($pokemonIdentifier);
+        } catch (PokemonNotFoundException) {
+            return;
+        }
+
+        try {
             $nature = $this->natureRepository->getByIdentifier($natureIdentifier);
-        } catch (VersionGroupNotFoundException
-            | PokemonNotFoundException
-            | NatureNotFoundException
-        ) {
+        } catch (NatureNotFoundException) {
             return;
         }
 

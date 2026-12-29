@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed } = Vue;
 
 import DexBreadcrumbs from '../../components/dex-breadcrumbs.js';
 import DexTypeLink from '../../components/dex-type-link.js';
@@ -8,149 +8,151 @@ const app = createApp({
         DexBreadcrumbs,
         DexTypeLink,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            versionGroup: {},
-            breadcrumbs: [],
-            versionGroups: [],
-            pokemons: [],
-            natures: [],
-            stats: [],
+        const breadcrumbs = ref([]);
+        const versionGroups = ref([]);
 
-            pokemonName: '',
-            natureName: '',
-            characteristicName: '',
-            hpTypeName: '',
-            selectedPokemon: null,
-            selectedNature: null,
-            level: 100,
-            friendship: 255,
-            ivs: {},
-            evs: {},
-            avs: {},
-            effortLevels: {},
-            statPoints: {},
-            finalStats: {},
-            cp: 0,
+        const versionGroup = ref({});
+        const pokemons = ref([]);
+        const natures = ref([]);
+        const stats = ref([]);
+
+        const pokemonName = ref('');
+        const filteredPokemons = computed(function() {
+            if (!pokemonName.value) {
+                return pokemons.value;
+            }
+
+            return pokemons.value.filter(p => p.name.toLowerCase().includes(pokemonName.value.toLowerCase()));
+        });
+
+        const selectedPokemon = ref(null);
+        const onChangePokemonName = function() {
+            if (pokemonName.value === '') {
+                selectedPokemon.value = null;
+                return;
+            }
+
+            const exactPokemon = filteredPokemons.value.find(p => p.name.toLowerCase() === pokemonName.value.toLowerCase());
+            if (exactPokemon) {
+                selectedPokemon.value = exactPokemon;
+                return;
+            }
+
+            if (filteredPokemons.value.length === 1) {
+                selectedPokemon.value = filteredPokemons.value[0];
+                return;
+            }
         };
-    },
-    computed: {
-        queryParams() {
+        const clearPokemonName = function() {
+            pokemonName.value = '';
+            onChangePokemonName();
+        };
+
+        const natureName = ref('');
+        const filteredNatures = computed(function() {
+            if (!natureName.value) {
+                return natures.value;
+            }
+
+            return natures.value.filter(n => n.expandedName.toLowerCase().includes(natureName.value.toLowerCase()));
+        });
+
+        const selectedNature = ref(null);
+        const onChangeNatureName = function() {
+            if (natureName.value === '') {
+                selectedNature.value = null;
+                return;
+            }
+
+            if (filteredNatures.value.length === 1) {
+                selectedNature.value = filteredNatures.value[0];
+                return;
+            }
+        };
+        const clearNatureName = function() {
+            natureName.value = '';
+            onChangeNatureName();
+        };
+
+        const level = ref(100);
+        const friendship = ref(255);
+        const ivs = ref({});
+        const evs = ref({});
+        const avs = ref({});
+        const effortLevels = ref({});
+        const statPoints = ref({});
+        const finalStats = ref({});
+        const cp = ref(0);
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            breadcrumbs.value = data.breadcrumbs;
+            versionGroups.value = data.versionGroups;
+
+            versionGroup.value = data.versionGroup;
+            pokemons.value = data.pokemons;
+            natures.value = data.natures;
+            stats.value = data.stats;
+
+            stats.forEach(s => {
+                ivs.value[s.identifier] = versionGroup.value.maxIv;
+                evs.value[s.identifier] = 0;
+                avs.value[s.identifier] = 0;
+                effortLevels.value[s.identifier] = 0;
+                statPoints.value[s.identifier] = 0;
+                finalStats.value[s.identifier] = '???';
+            });
+
+            const queryPokemonIdentifier = url.searchParams.get('pokemon');
+            if (queryPokemonIdentifier) {
+                const exactPokemon = pokemons.value.find(p => p.identifier === queryPokemonIdentifier);
+                if (exactPokemon) {
+                    selectedPokemon.value = exactPokemon;
+                    pokemonName.value = exactPokemon.name;
+                }
+            }
+        };
+        loadData();
+
+        const queryParams = computed(function() {
             const queryParams = [];
 
-            if (this.selectedPokemon !== null) {
-                queryParams.push(`pokemon=${this.selectedPokemon.identifier}`);
+            if (selectedPokemon.value !== null) {
+                queryParams.push(`pokemon=${selectedPokemon.value.identifier}`);
             }
 
             return queryParams.length > 0
                 ? '?' + queryParams.join('&')
                 : '';
-        },
-        filteredPokemons() {
-            if (!this.pokemonName) {
-                return this.pokemons;
-            }
-
-            return this.pokemons.filter(p => p.name.toLowerCase().includes(this.pokemonName.toLowerCase()));
-        },
-        filteredNatures() {
-            if (!this.natureName) {
-                return this.natures;
-            }
-
-            return this.natures.filter(n => n.expandedName.toLowerCase().includes(this.natureName.toLowerCase()));
-        },
-        disableCalculate() {
-            if (this.selectedPokemon === null) {
-                return true;
-            }
-            return false;
-        },
-    },
-    async created() {
-        const url = new URL(window.location);
-
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
-        });
-        const json = await response.json();
-
-        this.isFirstLoadComplete = true;
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.versionGroups = data.versionGroups;
-        this.pokemons = data.pokemons;
-        this.natures = data.natures;
-        this.stats = data.stats;
-
-        this.stats.forEach(s => {
-            this.ivs[s.identifier] = this.versionGroup.maxIv;
-            this.evs[s.identifier] = 0;
-            this.avs[s.identifier] = 0;
-            this.effortLevels[s.identifier] = 0;
-            this.statPoints[s.identifier] = 0;
-            this.finalStats[s.identifier] = '???';
         });
 
-        const queryPokemonIdentifier = url.searchParams.get('pokemon');
-        if (queryPokemonIdentifier) {
-            const exactPokemon = this.pokemons.find(p => p.identifier === queryPokemonIdentifier);
-            if (exactPokemon) {
-                this.selectedPokemon = exactPokemon;
-                this.pokemonName = exactPokemon.name;
-            }
-        }
-    },
-    methods: {
-        onChangePokemonName() {
-            if (this.pokemonName === '') {
-                this.selectedPokemon = null;
-                return;
-            }
-
-            const exactPokemon = this.filteredPokemons.find(p => p.name.toLowerCase() === this.pokemonName.toLowerCase());
-            if (exactPokemon) {
-                this.selectedPokemon = exactPokemon;
-                return;
-            }
-
-            if (this.filteredPokemons.length === 1) {
-                this.selectedPokemon = this.filteredPokemons[0];
-                return;
-            }
-        },
-        onChangeNatureName() {
-            if (this.natureName === '') {
-                this.selectedNature = null;
-                return;
-            }
-
-            if (this.filteredNatures.length === 1) {
-                this.selectedNature = this.filteredNatures[0];
-                return;
-            }
-        },
-
-        clearPokemonName() {
-            this.pokemonName = '';
-            this.onChangePokemonName();
-        },
-        clearNatureName() {
-            this.natureName = '';
-            this.onChangeNatureName();
-        },
-
-        async calculate() {
-            if (this.disableCalculate) {
+        const isCalculateDisabled = computed(function() {
+            return selectedPokemon.value === null;
+        });
+        const calculate = async function() {
+            if (isCalculateDisabled.value) {
                 return;
             }
 
@@ -163,19 +165,19 @@ const app = createApp({
                     'Content-Type': 'application/json',
                 }),
                 body: JSON.stringify({
-                    pokemonIdentifier: this.selectedPokemon !== null
-                        ? this.selectedPokemon.identifier
+                    pokemonIdentifier: selectedPokemon.value !== null
+                        ? selectedPokemon.value.identifier
                         : '',
-                    natureIdentifier: this.selectedNature !== null
-                        ? this.selectedNature.identifier
+                    natureIdentifier: selectedNature.value !== null
+                        ? selectedNature.value.identifier
                         : '',
-                    level: this.level,
-                    friendship: this.friendship,
-                    ivs: this.ivs,
-                    evs: this.evs,
-                    avs: this.avs,
-                    effortLevels: this.effortLevels,
-                    statPoints: this.statPoints,
+                    level: level.value,
+                    friendship: friendship.value,
+                    ivs: ivs.value,
+                    evs: evs.value,
+                    avs: avs.value,
+                    effortLevels: effortLevels.value,
+                    statPoints: statPoints.value,
                 }),
             });
             const json = await response.json();
@@ -186,9 +188,39 @@ const app = createApp({
 
             const data = json.data;
 
-            this.finalStats = data.finalStats;
-            this.cp = data.cp;
-        },
+            finalStats.value = data.finalStats;
+            cp.value = data.cp;
+        };
+
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            versionGroups,
+            versionGroup,
+            pokemons,
+            natures,
+            stats,
+            pokemonName,
+            selectedPokemon,
+            onChangePokemonName,
+            clearPokemonName,
+            natureName,
+            selectedNature,
+            onChangeNatureName,
+            clearNatureName,
+            level,
+            friendship,
+            ivs,
+            evs,
+            avs,
+            effortLevels,
+            statPoints,
+            finalStats,
+            cp,
+            queryParams,
+            isCalculateDisabled,
+            calculate,
+        };
     },
 });
 

@@ -3,23 +3,25 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\EvCalculator;
 
-use Jp\Dex\Application\Models\IvCalculator\IvCalculatorPokemon;
 use Jp\Dex\Application\Models\IvCalculator\IvCalculatorQueriesInterface;
-use Jp\Dex\Application\Models\VersionGroupModel;
 use Jp\Dex\Domain\Languages\LanguageId;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class EvCalculatorIndexModel
 {
-    /** @var IvCalculatorPokemon[] $pokemons */ private(set) array $pokemons = [];
+    private(set) string $redirect = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
+    private(set) array $pokemons = [];
     private(set) array $natures = [];
     private(set) array $stats = [];
 
-
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly IvCalculatorQueriesInterface $queries,
     ) {}
-
 
     /**
      * Set data for the EV calculator page.
@@ -28,11 +30,44 @@ final class EvCalculatorIndexModel
         string $vgIdentifier,
         LanguageId $languageId,
     ): void {
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        $this->redirect = '';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
+        $this->pokemons = [];
+        $this->natures = [];
+        $this->stats = [];
 
-        $this->versionGroupModel->setWithStatFormulaType('gen3');
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
 
-        $this->pokemons = $this->queries->getPokemons($versionGroupId, $languageId);
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'text' => 'EV Calculator',
+        ]];
+
+        $versionGroups = $this->vgRepository->getWithStatFormulaType('gen3');
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+        ];
+
+        $pokemons = $this->queries->getPokemons($versionGroup->id, $languageId);
+        foreach ($pokemons as $pokemon) {
+            $this->pokemons[] = $pokemon->asArray;
+        }
 
         $natures = $this->queries->getNatures($languageId);
         foreach ($natures as $nature) {
@@ -49,6 +84,6 @@ final class EvCalculatorIndexModel
             ];
         }
 
-        $this->stats = $this->queries->getStats($versionGroupId, $languageId);
+        $this->stats = $this->queries->getStats($versionGroup->id, $languageId);
     }
 }

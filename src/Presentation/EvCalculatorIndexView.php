@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class EvCalculatorIndexView
 {
     public function __construct(
-        private EvCalculatorIndexModel $evCalculatorIndexModel,
-        private DexFormatter $dexFormatter,
+        private EvCalculatorIndexModel $model,
     ) {}
 
     /**
@@ -19,38 +18,16 @@ final readonly class EvCalculatorIndexView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->evCalculatorIndexModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $pokemons = $this->evCalculatorIndexModel->pokemons;
-        $pokemons = $this->dexFormatter->formatIvCalculatorPokemons($pokemons);
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        $natures = $this->evCalculatorIndexModel->natures;
-        $stats = $this->evCalculatorIndexModel->stats;
-
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'EV Calculator',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'pokemons' => $pokemons,
-                'natures' => $natures,
-                'stats' => $stats,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'pokemons' => $this->model->pokemons,
+            'natures' => $this->model->natures,
+            'stats' => $this->model->stats,
+        ]]);
     }
 }

@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class StatCalculatorIndexView
 {
     public function __construct(
-        private StatCalculatorIndexModel $statCalculatorIndexModel,
-        private DexFormatter $dexFormatter,
+        private StatCalculatorIndexModel $model,
     ) {}
 
     /**
@@ -19,42 +18,16 @@ final readonly class StatCalculatorIndexView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->statCalculatorIndexModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $pokemons = $this->statCalculatorIndexModel->pokemons;
-        $pokemons = $this->dexFormatter->formatIvCalculatorPokemons($pokemons);
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        $natures = $this->statCalculatorIndexModel->natures;
-        $stats = $this->statCalculatorIndexModel->stats;
-
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'Stat Calculator',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'hasNatures' => $versionGroup->hasNatures,
-                    'statFormulaType' => $versionGroup->statFormulaType,
-                    'maxIv' => $versionGroup->maxIv,
-                    'maxEvsPerStat' => $versionGroup->maxEvsPerStat,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'pokemons' => $pokemons,
-                'natures' => $natures,
-                'stats' => $stats,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'pokemons' => $this->model->pokemons,
+            'natures' => $this->model->natures,
+            'stats' => $this->model->stats,
+        ]]);
     }
 }

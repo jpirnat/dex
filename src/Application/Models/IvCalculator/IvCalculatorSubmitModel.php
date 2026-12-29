@@ -23,7 +23,6 @@ final class IvCalculatorSubmitModel
 {
     private(set) array $ivs = [];
 
-
     public function __construct(
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly PokemonRepositoryInterface $pokemonRepository,
@@ -35,7 +34,6 @@ final class IvCalculatorSubmitModel
         private readonly StatCalculator $statCalculator,
         private readonly HiddenPowerCalculator $hiddenPowerCalculator,
     ) {}
-
 
     public function setData(
         string $vgIdentifier,
@@ -49,20 +47,35 @@ final class IvCalculatorSubmitModel
 
         try {
             $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            return;
+        }
+
+        try {
             $pokemon = $this->pokemonRepository->getByIdentifier($pokemonIdentifier);
+        } catch (PokemonNotFoundException) {
+            return;
+        }
+
+        try {
             $nature = $this->natureRepository->getByIdentifier($natureIdentifier);
+        } catch (NatureNotFoundException) {
+            return;
+        }
+
+        try {
             $characteristic = $characteristicIdentifier !== ''
                 ? $this->characteristicRepository->getByIdentifier($characteristicIdentifier)
                 : null;
+        } catch (CharacteristicNotFoundException) {
+            return;
+        }
+
+        try {
             $hpType = $hpTypeIdentifier !== ''
                 ? $this->typeRepository->getByIdentifier($hpTypeIdentifier)
                 : null;
-        } catch (VersionGroupNotFoundException
-            | PokemonNotFoundException
-            | NatureNotFoundException
-            | CharacteristicNotFoundException
-            | TypeNotFoundException
-        ) {
+        } catch (TypeNotFoundException) {
             return;
         }
 

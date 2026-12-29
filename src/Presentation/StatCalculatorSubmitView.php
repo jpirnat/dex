@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class StatCalculatorSubmitView
 {
     public function __construct(
-        private StatCalculatorSubmitModel $statCalculatorSubmitModel,
+        private StatCalculatorSubmitModel $model,
     ) {}
 
     /**
@@ -18,14 +18,9 @@ final readonly class StatCalculatorSubmitView
      */
     public function getData(): ResponseInterface
     {
-        $finalStats = $this->statCalculatorSubmitModel->finalStats;
-        $cp = $this->statCalculatorSubmitModel->cp;
-
-        return new JsonResponse([
-            'data' => [
-                'finalStats' => $finalStats,
-                'cp' => $cp,
-            ]
-        ]);
+        return new JsonResponse(['data' => [
+            'finalStats' => $this->model->finalStats,
+            'cp' => $this->model->cp,
+        ]]);
     }
 }

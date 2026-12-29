@@ -3,11 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Application\Models\IvCalculator\IvCalculatorPokemon;
-use Jp\Dex\Domain\Abilities\DexPokemonAbility;
 use Jp\Dex\Domain\EggGroups\DexEggGroup;
-use Jp\Dex\Domain\Moves\DexMove;
-use Jp\Dex\Domain\Pokemon\DexPokemon;
 use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Versions\DexVersion;
 use Jp\Dex\Domain\Versions\DexVersionGroup;
@@ -91,22 +87,6 @@ final readonly class DexFormatter
     }
 
     /**
-     * Transform an array of dex Pokémon objects into a renderable data array.
-     *
-     * @param DexPokemon[] $dexPokemons
-     */
-    public function formatDexPokemon(array $dexPokemons): array
-    {
-        $pokemon = [];
-
-        foreach ($dexPokemons as $dexPokemon) {
-            $pokemon[] = $dexPokemon->asArray;
-        }
-
-        return $pokemon;
-    }
-
-    /**
      * Transform an array of dex type objects into a renderable data array.
      *
      * @param DexType[] $dexTypes
@@ -123,36 +103,6 @@ final readonly class DexFormatter
     }
 
     /**
-     * Transform a dex category object into a renderable data array.
-     */
-    public function formatDexCategories(array $dexCategories): array
-    {
-        $categories = [];
-
-        foreach ($dexCategories as $dexCategory) {
-            $categories[] = $dexCategory->asArray;
-        }
-
-        return $categories;
-    }
-
-    /**
-     * Transform an array of dex Pokémon ability objects into a renderable data array.
-     *
-     * @param DexPokemonAbility[] $dexPokemonAbilities
-     */
-    public function formatDexPokemonAbilities(array $dexPokemonAbilities): array
-    {
-        $abilities = [];
-
-        foreach ($dexPokemonAbilities as $dexPokemonAbility) {
-            $abilities[] = $dexPokemonAbility->asArray;
-        }
-
-        return $abilities;
-    }
-
-    /**
      * Transform an array of dex egg group objects into a renderable data array.
      *
      * @param DexEggGroup[] $dexEggGroups
@@ -166,52 +116,5 @@ final readonly class DexFormatter
         }
 
         return $eggGroups;
-    }
-
-    /**
-     * Transform an array of dex move objects into a renderable data array.
-     *
-     * @param DexMove[] $dexMoves
-     */
-    public function formatDexMoves(array $dexMoves): array
-    {
-        $moves = [];
-
-        foreach ($dexMoves as $dexMove) {
-            $moves[] = $dexMove->asArray;
-        }
-
-        return $moves;
-    }
-
-    /**
-     * Transform an array of IV calculator Pokémon objects into a renderable data array.
-     *
-     * @param IvCalculatorPokemon[] $ivCalculatorPokemons
-     */
-    public function formatIvCalculatorPokemons(array $ivCalculatorPokemons): array
-    {
-        $pokemon = [];
-
-        foreach ($ivCalculatorPokemons as $ivCalculatorPokemon) {
-            $pokemon[] = $this->formatIvCalculatorPokemon($ivCalculatorPokemon);
-        }
-
-        return $pokemon;
-    }
-
-    /**
-     * Transform an IV calculator Pokémon object into a renderable data array.
-     */
-    private function formatIvCalculatorPokemon(IvCalculatorPokemon $ivCalculatorPokemon): array
-    {
-        return [
-            'identifier' => $ivCalculatorPokemon->getIdentifier(),
-            'name' => $ivCalculatorPokemon->getName(),
-            'sprite' => $ivCalculatorPokemon->getSprite(),
-            'types' => $this->formatDexTypes($ivCalculatorPokemon->getTypes()),
-            'baseStats' => $ivCalculatorPokemon->getBaseStats(),
-            'bst' => $ivCalculatorPokemon->getBst(),
-        ];
     }
 }

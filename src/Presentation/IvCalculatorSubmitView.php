@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class IvCalculatorSubmitView
 {
     public function __construct(
-        private IvCalculatorSubmitModel $ivCalculatorSubmitModel,
+        private IvCalculatorSubmitModel $model,
     ) {}
 
     /**
@@ -18,12 +18,8 @@ final readonly class IvCalculatorSubmitView
      */
     public function getData(): ResponseInterface
     {
-        $ivs = $this->ivCalculatorSubmitModel->ivs;
-
-        return new JsonResponse([
-            'data' => [
-                'ivs' => $ivs,
-            ]
-        ]);
+        return new JsonResponse(['data' => [
+            'ivs' => $this->model->ivs,
+        ]]);
     }
 }

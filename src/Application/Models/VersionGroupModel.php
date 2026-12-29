@@ -50,30 +50,6 @@ final class VersionGroupModel
     }
 
     /**
-     * Set the navigable version groups to those that have this Pokémon.
-     */
-    public function setWithPokemon(PokemonId $pokemonId): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithPokemon($pokemonId);
-    }
-
-    /**
-     * Set the navigable version groups to those that have this move.
-     */
-    public function setWithMove(MoveId $moveId): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithMove($moveId);
-    }
-
-    /**
-     * Set the navigable version groups to those that have this type.
-     */
-    public function setWithType(TypeId $typeId): void
-    {
-        $this->versionGroups = $this->vgRepository->getWithType($typeId);
-    }
-
-    /**
      * Set the navigable version groups to those that use these stat formulas.
      */
     public function setWithStatFormulaType(string $statFormulaType): void

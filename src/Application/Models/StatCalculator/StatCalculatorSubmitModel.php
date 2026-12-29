@@ -22,7 +22,6 @@ final class StatCalculatorSubmitModel
     private(set) array $finalStats = [];
     private(set) int $cp = 0;
 
-
     public function __construct(
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly PokemonRepositoryInterface $pokemonRepository,
@@ -31,7 +30,6 @@ final class StatCalculatorSubmitModel
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
         private readonly StatCalculator $calculator,
     ) {}
-
 
     public function setData(
         string $vgIdentifier,
@@ -50,12 +48,19 @@ final class StatCalculatorSubmitModel
 
         try {
             $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            return;
+        }
+
+        try {
             $pokemon = $this->pokemonRepository->getByIdentifier($pokemonIdentifier);
+        } catch (PokemonNotFoundException) {
+            return;
+        }
+
+        try {
             $nature = $this->natureRepository->getByIdentifier($natureIdentifier);
-        } catch (VersionGroupNotFoundException
-            | PokemonNotFoundException
-            | NatureNotFoundException
-        ) {
+        } catch (NatureNotFoundException) {
             return;
         }
 

@@ -3,23 +3,26 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\IvCalculator;
 
-use Jp\Dex\Application\Models\VersionGroupModel;
 use Jp\Dex\Domain\Languages\LanguageId;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
+use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
 final class IvCalculatorIndexModel
 {
-    /** @var IvCalculatorPokemon[] $pokemons */ private(set) array $pokemons = [];
+    private(set) string $redirect = '';
+    private(set) array $breadcrumbs = [];
+    private(set) array $versionGroups = [];
+    private(set) array $versionGroup = [];
+    private(set) array $pokemons = [];
     private(set) array $natures = [];
     private(set) array $characteristics = [];
     private(set) array $types = [];
     private(set) array $stats = [];
 
-
     public function __construct(
-        private(set) readonly VersionGroupModel $versionGroupModel,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly IvCalculatorQueriesInterface $queries,
     ) {}
-
 
     /**
      * Set data for the IV calculator page.
@@ -28,17 +31,47 @@ final class IvCalculatorIndexModel
         string $vgIdentifier,
         LanguageId $languageId,
     ): void {
+        $this->redirect = '';
+        $this->breadcrumbs = [];
+        $this->versionGroups = [];
+        $this->versionGroup = [];
         $this->pokemons = [];
         $this->natures = [];
         $this->characteristics = [];
         $this->types = [];
         $this->stats = [];
 
-        $versionGroupId = $this->versionGroupModel->setByIdentifier($vgIdentifier);
+        try {
+            $versionGroup = $this->vgRepository->getByIdentifier($vgIdentifier);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = '/';
+            return;
+        }
 
-        $this->versionGroupModel->setWithStatFormulaType('gen3');
+        $this->breadcrumbs = [[
+            'url' => "/dex/$versionGroup->identifier",
+            'text' => 'Dex',
+        ], [
+            'text' => 'IV Calculator',
+        ]];
 
-        $this->pokemons = $this->queries->getPokemons($versionGroupId, $languageId);
+        $versionGroups = $this->vgRepository->getWithStatFormulaType('gen3');
+        foreach ($versionGroups as $vg) {
+            $this->versionGroups[] = [
+                'identifier' => $vg->identifier,
+                'name' => $vg->abbreviation,
+            ];
+        }
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+            'maxEvsPerStat' => $versionGroup->maxEvsPerStat,
+        ];
+
+        $pokemons = $this->queries->getPokemons($versionGroup->id, $languageId);
+        foreach ($pokemons as $pokemon) {
+            $this->pokemons[] = $pokemon->asArray;
+        }
 
         $natures = $this->queries->getNatures($languageId);
         foreach ($natures as $nature) {
@@ -56,18 +89,17 @@ final class IvCalculatorIndexModel
         }
 
         $this->characteristics = $this->queries->getCharacteristics(
-            $versionGroupId,
+            $versionGroup->id,
             $languageId,
         );
 
-        $versionGroup = $this->versionGroupModel->versionGroup;
         if ($versionGroup->hasIvBasedHiddenPower) {
             $this->types = $this->queries->getTypes(
-                $versionGroupId,
+                $versionGroup->id,
                 $languageId,
             );
         }
 
-        $this->stats = $this->queries->getStats($versionGroupId, $languageId);
+        $this->stats = $this->queries->getStats($versionGroup->id, $languageId);
     }
 }

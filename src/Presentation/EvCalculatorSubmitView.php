@@ -10,7 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class EvCalculatorSubmitView
 {
     public function __construct(
-        private EvCalculatorSubmitModel $evCalculatorSubmitModel,
+        private EvCalculatorSubmitModel $model,
     ) {}
 
     /**
@@ -18,12 +18,8 @@ final readonly class EvCalculatorSubmitView
      */
     public function getData(): ResponseInterface
     {
-        $evs = $this->evCalculatorSubmitModel->evs;
-
-        return new JsonResponse([
-            'data' => [
-                'evs' => $evs,
-            ]
-        ]);
+        return new JsonResponse(['data' => [
+            'evs' => $this->model->evs,
+        ]]);
     }
 }

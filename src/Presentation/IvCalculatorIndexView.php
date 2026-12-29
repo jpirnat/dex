@@ -10,8 +10,7 @@ use Psr\Http\Message\ResponseInterface;
 final readonly class IvCalculatorIndexView
 {
     public function __construct(
-        private IvCalculatorIndexModel $ivCalculatorIndexModel,
-        private DexFormatter $dexFormatter,
+        private IvCalculatorIndexModel $model,
     ) {}
 
     /**
@@ -19,43 +18,18 @@ final readonly class IvCalculatorIndexView
      */
     public function getData(): ResponseInterface
     {
-        $versionGroupModel = $this->ivCalculatorIndexModel->versionGroupModel;
-        $versionGroup = $versionGroupModel->versionGroup;
-        $versionGroups = $versionGroupModel->versionGroups;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $pokemons = $this->ivCalculatorIndexModel->pokemons;
-        $pokemons = $this->dexFormatter->formatIvCalculatorPokemons($pokemons);
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'versionGroups' => $this->model->versionGroups,
 
-        $natures = $this->ivCalculatorIndexModel->natures;
-        $characteristics = $this->ivCalculatorIndexModel->characteristics;
-        $types = $this->ivCalculatorIndexModel->types;
-        $stats = $this->ivCalculatorIndexModel->stats;
-
-        // Navigational breadcrumbs.
-        $vgIdentifier = $versionGroup->identifier;
-        $breadcrumbs = [[
-            'url' => "/dex/$vgIdentifier",
-            'text' => 'Dex',
-        ], [
-            'text' => 'IV Calculator',
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                    'maxEvsPerStat' => $versionGroup->maxEvsPerStat,
-                ],
-
-                'breadcrumbs' => $breadcrumbs,
-                'versionGroups' => $this->dexFormatter->formatVersionGroups($versionGroups),
-
-                'pokemons' => $pokemons,
-                'natures' => $natures,
-                'characteristics' => $characteristics,
-                'types' => $types,
-                'stats' => $stats,
-            ]
-        ]);
+            'versionGroup' => $this->model->versionGroup,
+            'pokemons' => $this->model->pokemons,
+            'natures' => $this->model->natures,
+            'characteristics' => $this->model->characteristics,
+            'types' => $this->model->types,
+            'stats' => $this->model->stats,
+        ]]);
     }
 }
