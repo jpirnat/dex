@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Items;
 
+use Jp\Dex\Presentation\IntlFormatter;
+
 final readonly class StatsPokemonItem
 {
     public function __construct(
@@ -12,4 +14,17 @@ final readonly class StatsPokemonItem
         private(set) float $percent,
         private(set) float $change,
     ) {}
+
+    public function toArray(IntlFormatter $formatter): array
+    {
+        return [
+            'icon' => $this->icon,
+            'identifier' => $this->identifier,
+            'name' => $this->name,
+            'percent' => $this->percent,
+            'percentText' => $formatter->formatPercent($this->percent),
+            'change' => $this->change,
+            'changeText' => $formatter->formatChange($this->change),
+        ];
+    }
 }

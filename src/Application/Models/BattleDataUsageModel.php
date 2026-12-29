@@ -31,7 +31,7 @@ final class BattleDataUsageModel
     private(set) string $speedName = '';
 
     /** @var StatsUsagePokemon[] $pokemon */
-    private(set) array $pokemon = [];
+    private(set) array $pokemons = [];
 
     /** @var DateTimeInterface[] $months */
     private(set) array $months = [];
@@ -96,7 +96,7 @@ final class BattleDataUsageModel
         $this->speedName = $speedName->name;
 
         // Get the Pokémon usage data.
-        $this->pokemon = $this->statsUsagePokemonRepository->getByMonth(
+        $this->pokemons = $this->statsUsagePokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,
             $this->format->id,

@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace Jp\Dex\Presentation;
 
 use Jp\Dex\Application\Models\BattleDataPokemon\BattleDataPokemonModel;
-use Jp\Dex\Domain\Versions\VersionGroupId;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
@@ -64,32 +63,15 @@ final readonly class BattleDataPokemonView
         $versionGroup = $this->model->versionGroup;
 
         // Get abilities.
-        $abilitiesData = $this->model->abilities;
         $abilities = [];
-        foreach ($abilitiesData as $ability) {
-            $abilities[] = [
-                'identifier' => $ability->identifier,
-                'name' => $ability->name,
-                'percent' => $ability->percent,
-                'percentText' => $formatter->formatPercent($ability->percent),
-                'change' => $ability->change,
-                'changeText' => $formatter->formatChange($ability->change),
-            ];
+        foreach ($this->model->abilities as $ability) {
+            $abilities[] = $ability->toArray($formatter);
         }
 
         // Get items.
-        $itemsData = $this->model->items;
         $items = [];
-        foreach ($itemsData as $item) {
-            $items[] = [
-                'icon' => $item->icon,
-                'identifier' => $item->identifier,
-                'name' => $item->name,
-                'percent' => $item->percent,
-                'percentText' => $formatter->formatPercent($item->percent),
-                'change' => $item->change,
-                'changeText' => $formatter->formatChange($item->change),
-            ];
+        foreach ($this->model->items as $item) {
+            $items[] = $item->toArray($formatter);
         }
 
         // Get spreads and sort by percent.
@@ -101,75 +83,27 @@ final readonly class BattleDataPokemonView
         }
 
         // Get moves.
-        $movesData = $this->model->moves;
         $moves = [];
-        foreach ($movesData as $move) {
-            $moves[] = [
-                'identifier' => $move->identifier,
-                'name' => $move->name,
-                'percent' => $move->percent,
-                'percentText' => $formatter->formatPercent($move->percent),
-                'change' => $move->change,
-                'changeText' => $formatter->formatChange($move->change),
-                'type' => $move->type->asArray,
-                'category' => $move->category->asArray,
-                'pp' => $move->pp * ($versionGroup->id->value !== VersionGroupId::CHAMPIONS ? 1.6 : 1),
-                'power' => $move->power,
-                'accuracy' => $move->accuracy,
-                'priority' => $move->priority,
-                'hitsMultiplePokemon' => $move->targetId->hitsMultiplePokemon(),
-            ];
+        foreach ($this->model->moves as $move) {
+            $moves[] = $move->toArray($formatter, $versionGroup->id);
         }
 
         // Get Tera types.
-        $teraTypesData = $this->model->teraTypes;
         $teraTypes = [];
-        foreach ($teraTypesData as $teraType) {
-            $teraTypes[] = [
-                'icon' => $teraType->icon,
-                'identifier' => $teraType->identifier,
-                'name' => $teraType->name,
-                'percent' => $teraType->percent,
-                'percentText' => $formatter->formatPercent($teraType->percent),
-                'change' => $teraType->change,
-                'changeText' => $formatter->formatChange($teraType->change),
-            ];
+        foreach ($this->model->teraTypes as $teraType) {
+            $teraTypes[] = $teraType->toArray($formatter);
         }
 
         // Get teammates.
-        $teammatesData = $this->model->teammates;
         $teammates = [];
-        foreach ($teammatesData as $teammate) {
-            $teammates[] = [
-                'icon' => $teammate->icon,
-                'showMovesetLink' => true, // TODO
-                'identifier' => $teammate->identifier,
-                'name' => $teammate->name,
-                'percent' => $teammate->percent,
-                'percentText' => $formatter->formatPercent($teammate->percent),
-            ];
+        foreach ($this->model->teammates as $teammate) {
+            $teammates[] = $teammate->toArray($formatter);
         }
 
         // Get counters.
-        $countersData = $this->model->counters;
         $counters = [];
-        foreach ($countersData as $counter) {
-            $counters[] = [
-                'icon' => $counter->icon,
-                'showMovesetLink' => true, // TODO
-                'identifier' => $counter->identifier,
-                'name' => $counter->name,
-                'score' => $counter->score,
-                'scoreText' => $formatter->formatNumber($counter->score),
-                'percent' => $counter->percent,
-                'percentText' => $formatter->formatPercent($counter->percent),
-                'standardDeviation' => $counter->standardDeviation,
-                'standardDeviationText' => $formatter->formatNumber($counter->standardDeviation),
-                'percentKnockedOut' => $counter->percentKnockedOut,
-                'percentKnockedOutText' => $formatter->formatPercent($counter->percentKnockedOut),
-                'percentSwitchedOut' => $counter->percentSwitchedOut,
-                'percentSwitchedOutText' => $formatter->formatPercent($counter->percentSwitchedOut),
-            ];
+        foreach ($this->model->counters as $counter) {
+            $counters[] = $counter->toArray($formatter);
         }
 
         // Navigation breadcrumbs.
@@ -187,59 +121,57 @@ final readonly class BattleDataPokemonView
             'text' => $dexPokemon->name,
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
-                    . $format->name . ' - ' . $dexPokemon->name,
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
+                . $format->name . ' - ' . $dexPokemon->name,
 
-                'format' => [
-                    'identifier' => $format->identifier,
-                    'smogonGenerationIdentifier' => $format->smogonGenerationIdentifier,
-                    'smogonFormatIdentifier' => $format->smogonFormatIdentifier,
-                    'fieldSize' => $format->fieldSize,
-                ],
-                'rating' => $rating,
-                'pokemon' => [
-                    'identifier' => $dexPokemon->identifier,
-                    'name' => $dexPokemon->name,
-                    'sprite' => $dexPokemon->sprite,
-                    'types' => $this->dexFormatter->formatDexTypes($dexPokemon->types),
-                    'baseStats' => $dexPokemon->baseStats,
-                    'bst' => $dexPokemon->bst,
-                    'smogonDexIdentifier' => $pokemon->smogonDexIdentifier,
-                ],
-                'stats' => $stats,
+            'format' => [
+                'identifier' => $format->identifier,
+                'smogonGenerationIdentifier' => $format->smogonGenerationIdentifier,
+                'smogonFormatIdentifier' => $format->smogonFormatIdentifier,
+                'fieldSize' => $format->fieldSize,
+            ],
+            'rating' => $rating,
+            'pokemon' => [
+                'identifier' => $dexPokemon->identifier,
+                'name' => $dexPokemon->name,
+                'sprite' => $dexPokemon->sprite,
+                'types' => $this->dexFormatter->formatDexTypes($dexPokemon->types),
+                'baseStats' => $dexPokemon->baseStats,
+                'bst' => $dexPokemon->bst,
+                'smogonDexIdentifier' => $pokemon->smogonDexIdentifier,
+            ],
+            'stats' => $stats,
 
-                'breadcrumbs' => $breadcrumbs,
-                'prevMonth' => $prevMonth,
-                'thisMonth' => $thisMonth,
-                'nextMonth' => $nextMonth,
-                'ratings' => $this->model->ratings,
-                'prevRank' => $prevRank,
-                'thisRank' => $thisRank,
-                'nextRank' => $nextRank,
+            'breadcrumbs' => $breadcrumbs,
+            'prevMonth' => $prevMonth,
+            'thisMonth' => $thisMonth,
+            'nextMonth' => $nextMonth,
+            'ratings' => $this->model->ratings,
+            'prevRank' => $prevRank,
+            'thisRank' => $thisRank,
+            'nextRank' => $nextRank,
 
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-                'rawCount' => $rawCount,
-                'averageWeight' => $averageWeight,
-                'viabilityCeiling' => $viabilityCeiling,
+            'versionGroup' => [
+                'identifier' => $versionGroup->identifier,
+            ],
+            'rawCount' => $rawCount,
+            'averageWeight' => $averageWeight,
+            'viabilityCeiling' => $viabilityCeiling,
 
-                // The main data.
-                'showAbilities' => $versionGroup->hasAbilities,
-                'showItems' => $versionGroup->id->hasHeldItems(),
-                'showTeraTypes' => $versionGroup->id->hasTeraTypes(),
-                'abilities' => $abilities,
-                'items' => $items,
-                'spreads' => $spreads,
-                'moves' => $moves,
-                'teraTypes' => $teraTypes,
-                'teammates' => $teammates,
-                'counters' => $counters,
+            // The main data.
+            'showAbilities' => $versionGroup->hasAbilities,
+            'showItems' => $versionGroup->id->hasHeldItems(),
+            'showTeraTypes' => $versionGroup->id->hasTeraTypes(),
+            'abilities' => $abilities,
+            'items' => $items,
+            'spreads' => $spreads,
+            'moves' => $moves,
+            'teraTypes' => $teraTypes,
+            'teammates' => $teammates,
+            'counters' => $counters,
 
-                'months' => $months,
-            ]
-        ]);
+            'months' => $months,
+        ]]);
     }
 }

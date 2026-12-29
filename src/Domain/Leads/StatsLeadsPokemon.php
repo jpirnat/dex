@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Leads;
 
+use Jp\Dex\Presentation\IntlFormatter;
+
 final readonly class StatsLeadsPokemon
 {
     public function __construct(
@@ -16,4 +18,23 @@ final readonly class StatsLeadsPokemon
         private(set) float $rawPercent,
         private(set) int $baseSpeed,
     ) {}
+
+    public function toArray(IntlFormatter $formatter): array
+    {
+        return [
+            'rank' => $this->rank,
+            'icon' => $this->icon,
+            'identifier' => $this->identifier,
+            'name' => $this->name,
+            'usagePercent' => $this->usagePercent,
+            'usagePercentText' => $formatter->formatPercent($this->usagePercent),
+            'usageChange' => $this->usageChange,
+            'usageChangeText' => $formatter->formatChange($this->usageChange),
+            'raw' => $this->raw,
+            'rawText' => $formatter->formatNumber($this->raw),
+            'rawPercent' => $this->rawPercent,
+            'rawPercentText' => $formatter->formatPercent($this->rawPercent),
+            'baseSpeed' => $this->baseSpeed,
+        ];
+    }
 }

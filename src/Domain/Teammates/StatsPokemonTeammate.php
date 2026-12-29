@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Teammates;
 
+use Jp\Dex\Presentation\IntlFormatter;
+
 final readonly class StatsPokemonTeammate
 {
     public function __construct(
@@ -11,4 +13,16 @@ final readonly class StatsPokemonTeammate
         private(set) string $name,
         private(set) float $percent,
     ) {}
+
+    public function toArray(IntlFormatter $formatter): array
+    {
+        return [
+            'icon' => $this->icon,
+            'showMovesetLink' => true, // TODO
+            'identifier' => $this->identifier,
+            'name' => $this->name,
+            'percent' => $this->percent,
+            'percentText' => $formatter->formatPercent($this->percent),
+        ];
+    }
 }

@@ -44,24 +44,9 @@ final readonly class BattleDataLeadsView
         }
 
         // Get the Pokémon usage data.
-        $pokemonData = $this->model->pokemon;
         $pokemons = [];
-        foreach ($pokemonData as $pokemon) {
-            $pokemons[] = [
-                'rank' => $pokemon->rank,
-                'icon' => $pokemon->icon,
-                'identifier' => $pokemon->identifier,
-                'name' => $pokemon->name,
-                'usagePercent' => $pokemon->usagePercent,
-                'usagePercentText' => $formatter->formatPercent($pokemon->usagePercent),
-                'usageChange' => $pokemon->usageChange,
-                'usageChangeText' => $formatter->formatChange($pokemon->usageChange),
-                'raw' => $pokemon->raw,
-                'rawText' => $formatter->formatNumber($pokemon->raw),
-                'rawPercent' => $pokemon->rawPercent,
-                'rawPercentText' => $formatter->formatPercent($pokemon->rawPercent),
-                'baseSpeed' => $pokemon->baseSpeed,
-            ];
+        foreach ($this->model->pokemons as $pokemon) {
+            $pokemons[] = $pokemon->toArray($formatter);
         }
 
         // Navigation breadcrumbs.

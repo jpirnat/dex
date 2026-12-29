@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Counters;
 
+use Jp\Dex\Presentation\IntlFormatter;
+
 final readonly class StatsPokemonCounter
 {
     public function __construct(
@@ -15,4 +17,24 @@ final readonly class StatsPokemonCounter
         private(set) float $percentKnockedOut,
         private(set) float $percentSwitchedOut,
     ) {}
+
+    public function toArray(IntlFormatter $formatter): array
+    {
+        return [
+            'icon' => $this->icon,
+            'showMovesetLink' => true, // TODO
+            'identifier' => $this->identifier,
+            'name' => $this->name,
+            'score' => $this->score,
+            'scoreText' => $formatter->formatNumber($this->score),
+            'percent' => $this->percent,
+            'percentText' => $formatter->formatPercent($this->percent),
+            'standardDeviation' => $this->standardDeviation,
+            'standardDeviationText' => $formatter->formatNumber($this->standardDeviation),
+            'percentKnockedOut' => $this->percentKnockedOut,
+            'percentKnockedOutText' => $formatter->formatPercent($this->percentKnockedOut),
+            'percentSwitchedOut' => $this->percentSwitchedOut,
+            'percentSwitchedOutText' => $formatter->formatPercent($this->percentSwitchedOut),
+        ];
+    }
 }
