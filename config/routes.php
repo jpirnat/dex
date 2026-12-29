@@ -481,9 +481,9 @@ return [
     ]],
 
     ['GET', "/data/battle-data/$month/$formatIdentifier/$rating", [
-        'controllerClass' => \Jp\Dex\Application\Controllers\StatsUsageController::class,
+        'controllerClass' => \Jp\Dex\Application\Controllers\BattleDataUsageController::class,
         'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Dex\Presentation\StatsUsageView::class,
+        'viewClass' => \Jp\Dex\Presentation\BattleDataUsageView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::JSON,
     ]],
@@ -497,9 +497,9 @@ return [
     ]],
 
     ['GET', '/data/battle-data/current', [
-        'controllerClass' => \Jp\Dex\Application\Controllers\StatsUsageController::class,
+        'controllerClass' => \Jp\Dex\Application\Controllers\BattleDataUsageController::class,
         'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Dex\Presentation\StatsUsageView::class,
+        'viewClass' => \Jp\Dex\Presentation\BattleDataUsageView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::CURRENT_STATS,
     ]],

@@ -3,33 +3,33 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Application\Models\StatsUsageModel;
+use Jp\Dex\Application\Models\BattleDataUsageModel;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
-final readonly class StatsUsageView
+final readonly class BattleDataUsageView
 {
     public function __construct(
-        private StatsUsageModel $statsUsageModel,
+        private BattleDataUsageModel $model,
         private IntlFormatterFactory $formatterFactory,
         private MonthControlFormatter $monthControlFormatter,
     ) {}
 
     /**
-     * Get data for the stats usage page.
+     * Get data for the battle data usage page.
      */
     public function getData(): ResponseInterface
     {
-        $month = $this->statsUsageModel->month;
-        $format = $this->statsUsageModel->format;
-        $rating = $this->statsUsageModel->rating;
+        $month = $this->model->month;
+        $format = $this->model->format;
+        $rating = $this->model->rating;
 
         $formatter = $this->formatterFactory->createFor(
-            $this->statsUsageModel->languageId
+            $this->model->languageId
         );
 
         // Get the previous month and the next month.
-        $dateModel = $this->statsUsageModel->dateModel;
+        $dateModel = $this->model->dateModel;
         $prevMonth = $dateModel->prevMonth;
         $thisMonth = $dateModel->thisMonth;
         $nextMonth = $dateModel->nextMonth;
@@ -38,13 +38,13 @@ final readonly class StatsUsageView
         $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
 
         $months = [];
-        $allMonths = $this->statsUsageModel->months;
+        $allMonths = $this->model->months;
         foreach ($allMonths as $m) {
             $months[] = $this->monthControlFormatter->format($m, $formatter);
         }
 
         // Get the Pokémon usage data.
-        $pokemonData = $this->statsUsageModel->pokemon;
+        $pokemonData = $this->model->pokemon;
         $pokemons = [];
         foreach ($pokemonData as $pokemon) {
             $pokemons[] = [
@@ -79,27 +79,25 @@ final readonly class StatsUsageView
             'text' => $format->name,
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
-                    . $format->name,
-                'format' => [
-                    'identifier' => $format->identifier,
-                    'name' => $format->name,
-                ],
-                'rating' => $rating,
-                'breadcrumbs' => $breadcrumbs,
-                'prevMonth' => $prevMonth,
-                'thisMonth' => $thisMonth,
-                'nextMonth' => $nextMonth,
-                'ratings' => $this->statsUsageModel->ratings,
-                'showLeadsLink' => $this->statsUsageModel->showLeadsLink,
-                'myFormat' => $this->statsUsageModel->myFormat,
-                'myRating' => $this->statsUsageModel->myRating,
-                'speedName' => $this->statsUsageModel->speedName,
-                'pokemons' => $pokemons,
-                'months' => $months,
-            ]
-        ]);
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
+                . $format->name,
+            'format' => [
+                'identifier' => $format->identifier,
+                'name' => $format->name,
+            ],
+            'rating' => $rating,
+            'breadcrumbs' => $breadcrumbs,
+            'prevMonth' => $prevMonth,
+            'thisMonth' => $thisMonth,
+            'nextMonth' => $nextMonth,
+            'ratings' => $this->model->ratings,
+            'showLeadsLink' => $this->model->showLeadsLink,
+            'myFormat' => $this->model->myFormat,
+            'myRating' => $this->model->myRating,
+            'speedName' => $this->model->speedName,
+            'pokemons' => $pokemons,
+            'months' => $months,
+        ]]);
     }
 }

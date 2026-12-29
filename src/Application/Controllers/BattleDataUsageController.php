@@ -4,19 +4,19 @@ declare(strict_types=1);
 namespace Jp\Dex\Application\Controllers;
 
 use Jp\Dex\Application\CookieNames;
-use Jp\Dex\Application\Models\StatsUsageModel;
+use Jp\Dex\Application\Models\BattleDataUsageModel;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Psr\Http\Message\ServerRequestInterface;
 
-final readonly class StatsUsageController
+final readonly class BattleDataUsageController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsUsageModel $model,
+        private BattleDataUsageModel $model,
     ) {}
 
     /**
-     * Set data for the stats usage page.
+     * Set data for the battle data usage page.
      */
     public function setData(ServerRequestInterface $request): void
     {

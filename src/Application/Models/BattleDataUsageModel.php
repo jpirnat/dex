@@ -15,7 +15,7 @@ use Jp\Dex\Domain\Stats\StatNameRepositoryInterface;
 use Jp\Dex\Domain\Usage\StatsUsagePokemon;
 use Jp\Dex\Domain\Usage\StatsUsagePokemonRepositoryInterface;
 
-final class StatsUsageModel
+final class BattleDataUsageModel
 {
     private(set) string $month;
     private(set) Format $format;
@@ -49,8 +49,7 @@ final class StatsUsageModel
 
 
     /**
-     * Get usage data to recreate a stats usage file, such as
-     * https://www.smogon.com/stats/2014-11/ou-1695.txt.
+     * Set data for the battle data usage page.
      */
     public function setData(
         string $month,
