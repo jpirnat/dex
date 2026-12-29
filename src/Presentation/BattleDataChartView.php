@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Application\Models\StatsChartModel;
+use Jp\Dex\Application\Models\BattleDataChartModel;
 use Jp\Dex\Domain\BattleData\Trends\Lines\LeadUsageTrendLine;
 use Jp\Dex\Domain\BattleData\Trends\Lines\MovesetAbilityTrendLine;
 use Jp\Dex\Domain\BattleData\Trends\Lines\MovesetItemTrendLine;
@@ -16,18 +16,18 @@ use Jp\Dex\Domain\BattleData\Trends\Lines\UsageMoveTrendLine;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
-final readonly class StatsChartView
+final readonly class BattleDataChartView
 {
     public function __construct(
-        private StatsChartModel $statsChartModel,
+        private BattleDataChartModel $model,
     ) {}
 
     /**
-     * Get data for the stats chart page.
+     * Get data for the battle data chart page.
      */
     public function getData(): ResponseInterface
     {
-        $trendLines = $this->statsChartModel->trendLines;
+        $trendLines = $this->model->trendLines;
 
         $lines = [];
         $index = 0;
@@ -53,7 +53,7 @@ final readonly class StatsChartView
             'data' => [
                 'chartTitle' => $this->getChartTitle(),
                 'lines' => $lines,
-                'locale' => $this->statsChartModel->language->locale,
+                'locale' => $this->model->language->locale,
             ]
         ]);
     }
@@ -63,15 +63,15 @@ final readonly class StatsChartView
      */
     private function getChartTitle(): string
     {
-        $trendLines = $this->statsChartModel->trendLines;
+        $trendLines = $this->model->trendLines;
         if (count($trendLines) === 1) {
             // Use the trend line's own chart title rather than generating one ourselves.
             return $trendLines[0]->getChartTitle();
         }
 
-        $similarities = $this->statsChartModel->similarities;
+        $similarities = $this->model->similarities;
 
-        $trendLine = $this->statsChartModel->trendLines[0];
+        $trendLine = $this->model->trendLines[0];
         $formatName = $trendLine->formatName;
         $rating = $trendLine->rating;
         $pokemonName = $trendLine->pokemonName;
@@ -128,13 +128,13 @@ final readonly class StatsChartView
      */
     private function getLineLabel(TrendLine $trendLine): string
     {
-        $trendLines = $this->statsChartModel->trendLines;
+        $trendLines = $this->model->trendLines;
         if (count($trendLines) === 1) {
             // Use the trend line's own label rather than generating one ourselves.
             return $trendLine->getLineLabel();
         }
 
-        $differences = $this->statsChartModel->differences;
+        $differences = $this->model->differences;
 
         $formatName = $trendLine->formatName;
         $rating = $trendLine->rating;
@@ -192,7 +192,7 @@ final readonly class StatsChartView
      */
     private function getLineColor(TrendLine $trendLine, int $index): string
     {
-        $differences = $this->statsChartModel->differences;
+        $differences = $this->model->differences;
         if ($differences === ['rating']) {
             // Special case: For charts where we're looking at the same thing
             // across different rating levels, each rating has a specific color.

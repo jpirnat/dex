@@ -643,9 +643,9 @@ return [
     ]],
 
     ['POST', '/battle-data/chart', [
-        'controllerClass' => \Jp\Dex\Application\Controllers\StatsChartController::class,
+        'controllerClass' => \Jp\Dex\Application\Controllers\BattleDataChartController::class,
         'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Dex\Presentation\StatsChartView::class,
+        'viewClass' => \Jp\Dex\Presentation\BattleDataChartView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::JSON,
     ]],

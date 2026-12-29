@@ -23,7 +23,7 @@ use Jp\Dex\Domain\Moves\MoveRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\PokemonRepositoryInterface;
 use Jp\Dex\Domain\Types\TypeRepositoryInterface;
 
-final class StatsChartModel
+final class BattleDataChartModel
 {
     /** @var TrendLine[] $trendLines */
     private(set) array $trendLines = [];
@@ -58,7 +58,7 @@ final class StatsChartModel
 
 
     /**
-     * Set the data for the requested lines to chart.
+     * Set data for the battle data chart page.
      */
     public function setData(array $lines, LanguageId $languageId): void
     {

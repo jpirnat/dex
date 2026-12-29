@@ -3,18 +3,18 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Controllers;
 
-use Jp\Dex\Application\Models\StatsChartModel;
+use Jp\Dex\Application\Models\BattleDataChartModel;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Psr\Http\Message\ServerRequestInterface;
 
-final readonly class StatsChartController
+final readonly class BattleDataChartController
 {
     public function __construct(
-        private StatsChartModel $model,
+        private BattleDataChartModel $model,
     ) {}
 
     /**
-     * Set data for the stats chart page.
+     * Set data for the battle data chart page.
      */
     public function setData(ServerRequestInterface $request): void
     {
