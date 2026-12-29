@@ -6,20 +6,20 @@ namespace Jp\Dex\Infrastructure;
 use DateTimeInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Leads\StatsLeadsPokemon;
-use Jp\Dex\Domain\Leads\StatsLeadsPokemonRepositoryInterface;
+use Jp\Dex\Domain\Leads\BattleDataLeadsPokemon;
+use Jp\Dex\Domain\Leads\BattleDataLeadsPokemonRepositoryInterface;
 use PDO;
 
-final readonly class DatabaseStatsLeadsPokemonRepository implements StatsLeadsPokemonRepositoryInterface
+final readonly class DatabaseBattleDataLeadsPokemonRepository implements BattleDataLeadsPokemonRepositoryInterface
 {
     public function __construct(
         private PDO $db,
     ) {}
 
     /**
-     * Get stats leads Pokémon by month, format, and rating.
+     * Get battle data leads Pokémon by month, format, and rating.
      *
-     * @return StatsLeadsPokemon[] Ordered by rank ascending.
+     * @return BattleDataLeadsPokemon[] Ordered by rank ascending.
      */
     public function getByMonth(
         DateTimeInterface $month,
@@ -78,7 +78,7 @@ final readonly class DatabaseStatsLeadsPokemonRepository implements StatsLeadsPo
         $pokemons = [];
 
         while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $pokemon = new StatsLeadsPokemon(
+            $pokemon = new BattleDataLeadsPokemon(
                 $result['rank'],
                 $result['icon'] ?? '',
                 $result['identifier'],

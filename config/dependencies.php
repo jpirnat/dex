@@ -192,6 +192,10 @@ $services->alias(
     \Jp\Dex\Infrastructure\DatabaseAdvancedPokemonSearchQueries::class
 );
 $services->alias(
+    \Jp\Dex\Domain\Leads\BattleDataLeadsPokemonRepositoryInterface::class,
+    \Jp\Dex\Infrastructure\DatabaseBattleDataLeadsPokemonRepository::class
+);
+$services->alias(
     \Jp\Dex\Domain\Usage\BattleDataUsagePokemonRepositoryInterface::class,
     \Jp\Dex\Infrastructure\DatabaseBattleDataUsagePokemonRepository::class
 );
@@ -450,10 +454,6 @@ $services->alias(
 $services->alias(
     \Jp\Dex\Domain\Usage\StatsItemPokemonRepositoryInterface::class,
     \Jp\Dex\Infrastructure\DatabaseStatsItemPokemonRepository::class
-);
-$services->alias(
-    \Jp\Dex\Domain\Leads\StatsLeadsPokemonRepositoryInterface::class,
-    \Jp\Dex\Infrastructure\DatabaseStatsLeadsPokemonRepository::class
 );
 $services->alias(
     \Jp\Dex\Domain\Usage\StatsMovePokemonRepositoryInterface::class,

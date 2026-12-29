@@ -5,7 +5,7 @@ namespace Jp\Dex\Domain\Leads;
 
 use Jp\Dex\Presentation\IntlFormatter;
 
-final readonly class StatsLeadsPokemon
+final readonly class BattleDataLeadsPokemon
 {
     public function __construct(
         private(set) int $rank,

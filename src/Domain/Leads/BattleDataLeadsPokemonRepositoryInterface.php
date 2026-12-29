@@ -7,12 +7,12 @@ use DateTimeInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 
-interface StatsLeadsPokemonRepositoryInterface
+interface BattleDataLeadsPokemonRepositoryInterface
 {
     /**
-     * Get stats leads Pokémon by month, format, and rating.
+     * Get battle data leads Pokémon by month, format, and rating.
      *
-     * @return StatsLeadsPokemon[] Ordered by rank ascending.
+     * @return BattleDataLeadsPokemon[] Ordered by rank ascending.
      */
     public function getByMonth(
         DateTimeInterface $month,
