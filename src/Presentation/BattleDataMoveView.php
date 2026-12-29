@@ -3,36 +3,36 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Application\Models\StatsMoveModel;
+use Jp\Dex\Application\Models\BattleDataMoveModel;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
-final readonly class StatsMoveView
+final readonly class BattleDataMoveView
 {
     public function __construct(
-        private StatsMoveModel $statsMoveModel,
+        private BattleDataMoveModel $model,
         private IntlFormatterFactory $formatterFactory,
         private MonthControlFormatter $monthControlFormatter,
     ) {}
 
     /**
-     * Get data for the stats move page.
+     * Get data for the battle data move page.
      */
     public function getData(): ResponseInterface
     {
-        $month = $this->statsMoveModel->month;
-        $format = $this->statsMoveModel->format;
-        $rating = $this->statsMoveModel->rating;
-        $move = $this->statsMoveModel->move;
+        $month = $this->model->month;
+        $format = $this->model->format;
+        $rating = $this->model->rating;
+        $move = $this->model->move;
 
-        $versionGroup = $this->statsMoveModel->versionGroup;
+        $versionGroup = $this->model->versionGroup;
 
         $formatter = $this->formatterFactory->createFor(
-            $this->statsMoveModel->languageId
+            $this->model->languageId
         );
 
         // Get the previous month and the next month.
-        $dateModel = $this->statsMoveModel->dateModel;
+        $dateModel = $this->model->dateModel;
         $prevMonth = $dateModel->prevMonth;
         $thisMonth = $dateModel->thisMonth;
         $nextMonth = $dateModel->nextMonth;
@@ -41,7 +41,7 @@ final readonly class StatsMoveView
         $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
 
         // Get the Pokémon usage data.
-        $pokemonData = $this->statsMoveModel->pokemon;
+        $pokemonData = $this->model->pokemon;
         $pokemons = [];
         foreach ($pokemonData as $pokemon) {
             $pokemons[] = [
@@ -75,34 +75,32 @@ final readonly class StatsMoveView
             'text' => $move['name'],
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
-                    . $format->name . ' - ' . $move['name'],
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
+                . $format->name . ' - ' . $move['name'],
 
-                'format' => [
-                    'identifier' => $format->identifier,
-                    'name' => $format->name,
-                ],
-                'rating' => $rating,
+            'format' => [
+                'identifier' => $format->identifier,
+                'name' => $format->name,
+            ],
+            'rating' => $rating,
 
-                'breadcrumbs' => $breadcrumbs,
-                'prevMonth' => $prevMonth,
-                'thisMonth' => $thisMonth,
-                'nextMonth' => $nextMonth,
-                'ratings' => $this->statsMoveModel->ratings,
+            'breadcrumbs' => $breadcrumbs,
+            'prevMonth' => $prevMonth,
+            'thisMonth' => $thisMonth,
+            'nextMonth' => $nextMonth,
+            'ratings' => $this->model->ratings,
 
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-                'move' => [
-                    'identifier' => $move['identifier'],
-                    'name' => $move['name'],
-                    'description' => $move['description'],
-                ],
-                'speedName' => $this->statsMoveModel->speedName,
-                'pokemons' => $pokemons,
-            ]
-        ]);
+            'versionGroup' => [
+                'identifier' => $versionGroup->identifier,
+            ],
+            'move' => [
+                'identifier' => $move['identifier'],
+                'name' => $move['name'],
+                'description' => $move['description'],
+            ],
+            'speedName' => $this->model->speedName,
+            'pokemons' => $pokemons,
+        ]]);
     }
 }

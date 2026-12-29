@@ -577,9 +577,9 @@ return [
     ]],
 
     ['GET', "/data/battle-data/$month/$formatIdentifier/$rating/moves/$moveIdentifier", [
-        'controllerClass' => \Jp\Dex\Application\Controllers\StatsMoveController::class,
+        'controllerClass' => \Jp\Dex\Application\Controllers\BattleDataMoveController::class,
         'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Dex\Presentation\StatsMoveView::class,
+        'viewClass' => \Jp\Dex\Presentation\BattleDataMoveView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::JSON,
     ]],

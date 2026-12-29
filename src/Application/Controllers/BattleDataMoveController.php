@@ -3,19 +3,19 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Controllers;
 
-use Jp\Dex\Application\Models\StatsMoveModel;
+use Jp\Dex\Application\Models\BattleDataMoveModel;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Psr\Http\Message\ServerRequestInterface;
 
-final readonly class StatsMoveController
+final readonly class BattleDataMoveController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsMoveModel $model,
+        private BattleDataMoveModel $model,
     ) {}
 
     /**
-     * Set data for the stats move page.
+     * Set data for the battle data move page.
      */
     public function setData(ServerRequestInterface $request): void
     {
