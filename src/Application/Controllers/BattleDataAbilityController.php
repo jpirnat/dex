@@ -3,19 +3,19 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Controllers;
 
-use Jp\Dex\Application\Models\StatsAbilityModel;
+use Jp\Dex\Application\Models\BattleDataAbilityModel;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Psr\Http\Message\ServerRequestInterface;
 
-final readonly class StatsAbilityController
+final readonly class BattleDataAbilityController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsAbilityModel $model,
+        private BattleDataAbilityModel $model,
     ) {}
 
     /**
-     * Set data for the stats ability page.
+     * Set data for the battle data ability page.
      */
     public function setData(ServerRequestInterface $request): void
     {

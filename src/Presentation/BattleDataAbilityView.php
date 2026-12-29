@@ -3,36 +3,36 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Application\Models\StatsAbilityModel;
+use Jp\Dex\Application\Models\BattleDataAbilityModel;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
-final readonly class StatsAbilityView
+final readonly class BattleDataAbilityView
 {
     public function __construct(
-        private StatsAbilityModel $statsAbilityModel,
+        private BattleDataAbilityModel $model,
         private IntlFormatterFactory $formatterFactory,
         private MonthControlFormatter $monthControlFormatter,
     ) {}
 
     /**
-     * Get data for the stats ability page.
+     * Get data for the battle data ability page.
      */
     public function getData(): ResponseInterface
     {
-        $month = $this->statsAbilityModel->month;
-        $format = $this->statsAbilityModel->format;
-        $rating = $this->statsAbilityModel->rating;
-        $ability = $this->statsAbilityModel->ability;
+        $month = $this->model->month;
+        $format = $this->model->format;
+        $rating = $this->model->rating;
+        $ability = $this->model->ability;
 
-        $versionGroup = $this->statsAbilityModel->versionGroup;
+        $versionGroup = $this->model->versionGroup;
 
         $formatter = $this->formatterFactory->createFor(
-            $this->statsAbilityModel->languageId
+            $this->model->languageId
         );
 
         // Get the previous month and the next month.
-        $dateModel = $this->statsAbilityModel->dateModel;
+        $dateModel = $this->model->dateModel;
         $prevMonth = $dateModel->prevMonth;
         $thisMonth = $dateModel->thisMonth;
         $nextMonth = $dateModel->nextMonth;
@@ -41,7 +41,7 @@ final readonly class StatsAbilityView
         $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
 
         // Get the Pokémon usage data.
-        $pokemonData = $this->statsAbilityModel->pokemon;
+        $pokemonData = $this->model->pokemon;
         $pokemons = [];
         foreach ($pokemonData as $pokemon) {
             $pokemons[] = [
@@ -75,34 +75,32 @@ final readonly class StatsAbilityView
             'text' => $ability['name'],
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
-                    . $format->name . ' - ' . $ability['name'],
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
+                . $format->name . ' - ' . $ability['name'],
 
-                'format' => [
-                    'identifier' => $format->identifier,
-                    'name' => $format->name,
-                ],
-                'rating' => $rating,
+            'format' => [
+                'identifier' => $format->identifier,
+                'name' => $format->name,
+            ],
+            'rating' => $rating,
 
-                'breadcrumbs' => $breadcrumbs,
-                'prevMonth' => $prevMonth,
-                'thisMonth' => $thisMonth,
-                'nextMonth' => $nextMonth,
-                'ratings' => $this->statsAbilityModel->ratings,
+            'breadcrumbs' => $breadcrumbs,
+            'prevMonth' => $prevMonth,
+            'thisMonth' => $thisMonth,
+            'nextMonth' => $nextMonth,
+            'ratings' => $this->model->ratings,
 
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-                'ability' => [
-                    'identifier' => $ability['identifier'],
-                    'name' => $ability['name'],
-                    'description' => $ability['description'],
-                ],
-                'speedName' => $this->statsAbilityModel->speedName,
-                'pokemons' => $pokemons,
-            ]
-        ]);
+            'versionGroup' => [
+                'identifier' => $versionGroup->identifier,
+            ],
+            'ability' => [
+                'identifier' => $ability['identifier'],
+                'name' => $ability['name'],
+                'description' => $ability['description'],
+            ],
+            'speedName' => $this->model->speedName,
+            'pokemons' => $pokemons,
+        ]]);
     }
 }
