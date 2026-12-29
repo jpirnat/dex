@@ -14,7 +14,7 @@ use Jp\Dex\Domain\Leads\StatsLeadsPokemonRepositoryInterface;
 use Jp\Dex\Domain\Stats\StatId;
 use Jp\Dex\Domain\Stats\StatNameRepositoryInterface;
 
-final class StatsLeadsModel
+final class BattleDataLeadsModel
 {
     private(set) string $month;
     private(set) Format $format;
@@ -44,8 +44,7 @@ final class StatsLeadsModel
 
 
     /**
-     * Get leads data to recreate a stats leads file, such as
-     * https://www.smogon.com/stats/leads/2014-11/ou-1695.txt.
+     * Set data for the battle data leads page.
      */
     public function setData(
         string $month,

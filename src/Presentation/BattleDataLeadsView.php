@@ -3,33 +3,33 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Application\Models\StatsLeadsModel;
+use Jp\Dex\Application\Models\BattleDataLeadsModel;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
-final readonly class StatsLeadsView
+final readonly class BattleDataLeadsView
 {
     public function __construct(
-        private StatsLeadsModel $statsLeadsModel,
+        private BattleDataLeadsModel $model,
         private IntlFormatterFactory $formatterFactory,
         private MonthControlFormatter $monthControlFormatter,
     ) {}
 
     /**
-     * Set data for the stats leads page.
+     * Get data for the battle data leads page.
      */
     public function getData(): ResponseInterface
     {
-        $month = $this->statsLeadsModel->month;
-        $format = $this->statsLeadsModel->format;
-        $rating = $this->statsLeadsModel->rating;
+        $month = $this->model->month;
+        $format = $this->model->format;
+        $rating = $this->model->rating;
 
         $formatter = $this->formatterFactory->createFor(
-            $this->statsLeadsModel->languageId
+            $this->model->languageId
         );
 
         // Get the previous month and the next month.
-        $dateModel = $this->statsLeadsModel->dateModel;
+        $dateModel = $this->model->dateModel;
         $prevMonth = $dateModel->prevMonth;
         $thisMonth = $dateModel->thisMonth;
         $nextMonth = $dateModel->nextMonth;
@@ -38,13 +38,13 @@ final readonly class StatsLeadsView
         $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
 
         $months = [];
-        $allMonths = $this->statsLeadsModel->months;
+        $allMonths = $this->model->months;
         foreach ($allMonths as $m) {
             $months[] = $this->monthControlFormatter->format($m, $formatter);
         }
 
         // Get the Pokémon usage data.
-        $pokemonData = $this->statsLeadsModel->pokemon;
+        $pokemonData = $this->model->pokemon;
         $pokemons = [];
         foreach ($pokemonData as $pokemon) {
             $pokemons[] = [
@@ -79,25 +79,23 @@ final readonly class StatsLeadsView
             'text' => 'Leads',
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
-                    . $format->name . ' - Leads',
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
+                . $format->name . ' - Leads',
 
-                'format' => [
-                    'identifier' => $format->identifier,
-                    'name' => $format->name,
-                ],
-                'rating' => $rating,
-                'breadcrumbs' => $breadcrumbs,
-                'prevMonth' => $prevMonth,
-                'thisMonth' => $thisMonth,
-                'nextMonth' => $nextMonth,
-                'ratings' => $this->statsLeadsModel->ratings,
-                'speedName' => $this->statsLeadsModel->speedName,
-                'pokemons' => $pokemons,
-                'months' => $months,
-            ]
-        ]);
+            'format' => [
+                'identifier' => $format->identifier,
+                'name' => $format->name,
+            ],
+            'rating' => $rating,
+            'breadcrumbs' => $breadcrumbs,
+            'prevMonth' => $prevMonth,
+            'thisMonth' => $thisMonth,
+            'nextMonth' => $nextMonth,
+            'ratings' => $this->model->ratings,
+            'speedName' => $this->model->speedName,
+            'pokemons' => $pokemons,
+            'months' => $months,
+        ]]);
     }
 }

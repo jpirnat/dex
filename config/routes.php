@@ -513,9 +513,9 @@ return [
     ]],
 
     ['GET', "/data/battle-data/$month/$formatIdentifier/$rating/leads", [
-        'controllerClass' => \Jp\Dex\Application\Controllers\StatsLeadsController::class,
+        'controllerClass' => \Jp\Dex\Application\Controllers\BattleDataLeadsController::class,
         'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Dex\Presentation\StatsLeadsView::class,
+        'viewClass' => \Jp\Dex\Presentation\BattleDataLeadsView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::JSON,
     ]],

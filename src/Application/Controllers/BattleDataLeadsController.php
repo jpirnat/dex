@@ -3,19 +3,19 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Controllers;
 
-use Jp\Dex\Application\Models\StatsLeadsModel;
+use Jp\Dex\Application\Models\BattleDataLeadsModel;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Psr\Http\Message\ServerRequestInterface;
 
-final readonly class StatsLeadsController
+final readonly class BattleDataLeadsController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsLeadsModel $model,
+        private BattleDataLeadsModel $model,
     ) {}
 
     /**
-     * Set data for the stats leads page.
+     * Set data for the battle data leads page.
      */
     public function setData(ServerRequestInterface $request): void
     {
