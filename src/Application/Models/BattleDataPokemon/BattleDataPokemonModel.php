@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Application\Models\StatsPokemon;
+namespace Jp\Dex\Application\Models\BattleDataPokemon;
 
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -35,7 +35,7 @@ use Jp\Dex\Domain\Usage\StatsUsagePokemonRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroup;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
-final class StatsPokemonModel
+final class BattleDataPokemonModel
 {
     private(set) string $month;
     private(set) Format $format;
@@ -98,9 +98,7 @@ final class StatsPokemonModel
 
 
     /**
-     * Get moveset data to recreate a stats moveset file, such as
-     * https://www.smogon.com/stats/2014-11/moveset/ou-1695.txt, for a single
-     * Pokémon.
+     * Set data for the battle data Pokémon page.
      */
     public function setData(
         string $month,

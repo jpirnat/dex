@@ -3,19 +3,19 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Controllers;
 
-use Jp\Dex\Application\Models\StatsPokemon\StatsPokemonModel;
+use Jp\Dex\Application\Models\BattleDataPokemon\BattleDataPokemonModel;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Psr\Http\Message\ServerRequestInterface;
 
-final readonly class StatsPokemonController
+final readonly class BattleDataPokemonController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsPokemonModel $model,
+        private BattleDataPokemonModel $model,
     ) {}
 
     /**
-     * Set data for the stats Pokémon page.
+     * Set data for the battle data Pokémon page.
      */
     public function setData(ServerRequestInterface $request): void
     {

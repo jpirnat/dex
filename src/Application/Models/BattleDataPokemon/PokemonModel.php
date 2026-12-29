@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Application\Models\StatsPokemon;
+namespace Jp\Dex\Application\Models\BattleDataPokemon;
 
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\ExpandedDexPokemon;

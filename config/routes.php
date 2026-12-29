@@ -529,9 +529,9 @@ return [
     ]],
 
     ['GET', "/data/battle-data/$month/$formatIdentifier/$rating/pokemon/$pokemonIdentifier", [
-        'controllerClass' => \Jp\Dex\Application\Controllers\StatsPokemonController::class,
+        'controllerClass' => \Jp\Dex\Application\Controllers\BattleDataPokemonController::class,
         'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Dex\Presentation\StatsPokemonView::class,
+        'viewClass' => \Jp\Dex\Presentation\BattleDataPokemonView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::JSON,
     ]],

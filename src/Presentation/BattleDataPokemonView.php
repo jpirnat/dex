@@ -3,36 +3,36 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Application\Models\StatsPokemon\StatsPokemonModel;
+use Jp\Dex\Application\Models\BattleDataPokemon\BattleDataPokemonModel;
 use Jp\Dex\Domain\Versions\VersionGroupId;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
-final readonly class StatsPokemonView
+final readonly class BattleDataPokemonView
 {
     public function __construct(
-        private StatsPokemonModel $statsPokemonModel,
+        private BattleDataPokemonModel $model,
         private IntlFormatterFactory $formatterFactory,
         private MonthControlFormatter $monthControlFormatter,
         private DexFormatter $dexFormatter,
     ) {}
 
     /**
-     * Get data for the stats Pokémon page.
+     * Get data for the battle data Pokémon page.
      */
     public function getData(): ResponseInterface
     {
-        $month = $this->statsPokemonModel->month;
-        $format = $this->statsPokemonModel->format;
-        $rating = $this->statsPokemonModel->rating;
-        $pokemon = $this->statsPokemonModel->pokemon;
+        $month = $this->model->month;
+        $format = $this->model->format;
+        $rating = $this->model->rating;
+        $pokemon = $this->model->pokemon;
 
         $formatter = $this->formatterFactory->createFor(
-            $this->statsPokemonModel->languageId
+            $this->model->languageId
         );
 
         // Get the previous month and the next month.
-        $dateModel = $this->statsPokemonModel->dateModel;
+        $dateModel = $this->model->dateModel;
         $prevMonth = $dateModel->prevMonth;
         $thisMonth = $dateModel->thisMonth;
         $nextMonth = $dateModel->nextMonth;
@@ -41,30 +41,30 @@ final readonly class StatsPokemonView
         $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
 
         $months = [];
-        $allMonths = $this->statsPokemonModel->months;
+        $allMonths = $this->model->months;
         foreach ($allMonths as $m) {
             $months[] = $this->monthControlFormatter->format($m, $formatter);
         }
 
-        $prevRank = $this->statsPokemonModel->prevRank;
-        $thisRank = $this->statsPokemonModel->thisRank;
-        $nextRank = $this->statsPokemonModel->nextRank;
+        $prevRank = $this->model->prevRank;
+        $thisRank = $this->model->thisRank;
+        $nextRank = $this->model->nextRank;
 
-        $movesetPokemon = $this->statsPokemonModel->movesetPokemon;
-        $movesetRatedPokemon = $this->statsPokemonModel->movesetRatedPokemon;
+        $movesetPokemon = $this->model->movesetPokemon;
+        $movesetRatedPokemon = $this->model->movesetRatedPokemon;
 
         $rawCount = $movesetPokemon?->rawCount;
         $averageWeight = $movesetRatedPokemon?->averageWeight;
         $viabilityCeiling = $movesetPokemon?->viabilityCeiling;
 
         // Get miscellaneous Pokémon data.
-        $pokemonModel = $this->statsPokemonModel->pokemonModel;
+        $pokemonModel = $this->model->pokemonModel;
         $dexPokemon = $pokemonModel->pokemon;
         $stats = $pokemonModel->stats;
-        $versionGroup = $this->statsPokemonModel->versionGroup;
+        $versionGroup = $this->model->versionGroup;
 
         // Get abilities.
-        $abilitiesData = $this->statsPokemonModel->abilities;
+        $abilitiesData = $this->model->abilities;
         $abilities = [];
         foreach ($abilitiesData as $ability) {
             $abilities[] = [
@@ -78,7 +78,7 @@ final readonly class StatsPokemonView
         }
 
         // Get items.
-        $itemsData = $this->statsPokemonModel->items;
+        $itemsData = $this->model->items;
         $items = [];
         foreach ($itemsData as $item) {
             $items[] = [
@@ -93,7 +93,7 @@ final readonly class StatsPokemonView
         }
 
         // Get spreads and sort by percent.
-        $spreadModel = $this->statsPokemonModel->spreadModel;
+        $spreadModel = $this->model->spreadModel;
         $spreads = $spreadModel->spreads;
         foreach ($spreads as $i => $spread) {
             $percent = $formatter->formatPercent($spread['percent']);
@@ -101,7 +101,7 @@ final readonly class StatsPokemonView
         }
 
         // Get moves.
-        $movesData = $this->statsPokemonModel->moves;
+        $movesData = $this->model->moves;
         $moves = [];
         foreach ($movesData as $move) {
             $moves[] = [
@@ -122,7 +122,7 @@ final readonly class StatsPokemonView
         }
 
         // Get Tera types.
-        $teraTypesData = $this->statsPokemonModel->teraTypes;
+        $teraTypesData = $this->model->teraTypes;
         $teraTypes = [];
         foreach ($teraTypesData as $teraType) {
             $teraTypes[] = [
@@ -137,7 +137,7 @@ final readonly class StatsPokemonView
         }
 
         // Get teammates.
-        $teammatesData = $this->statsPokemonModel->teammates;
+        $teammatesData = $this->model->teammates;
         $teammates = [];
         foreach ($teammatesData as $teammate) {
             $teammates[] = [
@@ -151,7 +151,7 @@ final readonly class StatsPokemonView
         }
 
         // Get counters.
-        $countersData = $this->statsPokemonModel->counters;
+        $countersData = $this->model->counters;
         $counters = [];
         foreach ($countersData as $counter) {
             $counters[] = [
@@ -214,7 +214,7 @@ final readonly class StatsPokemonView
                 'prevMonth' => $prevMonth,
                 'thisMonth' => $thisMonth,
                 'nextMonth' => $nextMonth,
-                'ratings' => $this->statsPokemonModel->ratings,
+                'ratings' => $this->model->ratings,
                 'prevRank' => $prevRank,
                 'thisRank' => $thisRank,
                 'nextRank' => $nextRank,

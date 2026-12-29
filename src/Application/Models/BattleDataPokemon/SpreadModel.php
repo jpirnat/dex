@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Application\Models\StatsPokemon;
+namespace Jp\Dex\Application\Models\BattleDataPokemon;
 
 use DateTimeImmutable;
 use Jp\Dex\Domain\Calculators\StatCalculator;
