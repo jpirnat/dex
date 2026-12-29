@@ -12,8 +12,8 @@ use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Stats\StatId;
 use Jp\Dex\Domain\Stats\StatNameRepositoryInterface;
-use Jp\Dex\Domain\Usage\StatsUsagePokemon;
-use Jp\Dex\Domain\Usage\StatsUsagePokemonRepositoryInterface;
+use Jp\Dex\Domain\Usage\BattleDataUsagePokemon;
+use Jp\Dex\Domain\Usage\BattleDataUsagePokemonRepositoryInterface;
 
 final class BattleDataUsageModel
 {
@@ -30,7 +30,7 @@ final class BattleDataUsageModel
     private(set) bool $showLeadsLink = false;
     private(set) string $speedName = '';
 
-    /** @var StatsUsagePokemon[] $pokemon */
+    /** @var BattleDataUsagePokemon[] $pokemon */
     private(set) array $pokemons = [];
 
     /** @var DateTimeInterface[] $months */
@@ -43,7 +43,7 @@ final class BattleDataUsageModel
         private readonly RatingQueriesInterface $ratingQueries,
         private readonly LeadsRatedPokemonRepositoryInterface $leadsRatedPokemonRepository,
         private readonly StatNameRepositoryInterface $statNameRepository,
-        private readonly StatsUsagePokemonRepositoryInterface $statsUsagePokemonRepository,
+        private readonly BattleDataUsagePokemonRepositoryInterface $pokemonRepository,
         private readonly UsageRatedQueriesInterface $usageRatedQueries,
     ) {}
 
@@ -96,7 +96,7 @@ final class BattleDataUsageModel
         $this->speedName = $speedName->name;
 
         // Get the Pokémon usage data.
-        $this->pokemons = $this->statsUsagePokemonRepository->getByMonth(
+        $this->pokemons = $this->pokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,
             $this->format->id,

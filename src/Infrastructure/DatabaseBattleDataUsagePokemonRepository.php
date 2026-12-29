@@ -7,20 +7,20 @@ use DateTimeInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
-use Jp\Dex\Domain\Usage\StatsUsagePokemon;
-use Jp\Dex\Domain\Usage\StatsUsagePokemonRepositoryInterface;
+use Jp\Dex\Domain\Usage\BattleDataUsagePokemon;
+use Jp\Dex\Domain\Usage\BattleDataUsagePokemonRepositoryInterface;
 use PDO;
 
-final readonly class DatabaseStatsUsagePokemonRepository implements StatsUsagePokemonRepositoryInterface
+final readonly class DatabaseBattleDataUsagePokemonRepository implements BattleDataUsagePokemonRepositoryInterface
 {
     public function __construct(
         private PDO $db,
     ) {}
 
     /**
-     * Get stats usage Pokémon by month, format, and rating.
+     * Get battle data usage Pokémon by month, format, and rating.
      *
-     * @return StatsUsagePokemon[] Ordered by rank ascending.
+     * @return BattleDataUsagePokemon[] Ordered by rank ascending.
      */
     public function getByMonth(
         DateTimeInterface $month,
@@ -77,7 +77,7 @@ final readonly class DatabaseStatsUsagePokemonRepository implements StatsUsagePo
         $pokemons = [];
 
         while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $pokemon = new StatsUsagePokemon(
+            $pokemon = new BattleDataUsagePokemon(
                 $result['rank'],
                 $result['icon'] ?? '',
                 $result['identifier'],
@@ -98,7 +98,7 @@ final readonly class DatabaseStatsUsagePokemonRepository implements StatsUsagePo
     }
 
     /**
-     * Get a stats usage Pokémon by month, format, rating, and Pokémon id.
+     * Get a battle data usage Pokémon by month, format, rating, and Pokémon id.
      */
     public function getByPokemon(
         DateTimeInterface $month,
@@ -152,7 +152,7 @@ final readonly class DatabaseStatsUsagePokemonRepository implements StatsUsagePo
     }
 
     /**
-     * Get a stats usage Pokémon by month, format, rating, and rank.
+     * Get a battle data usage Pokémon by month, format, rating, and rank.
      */
     public function getByRank(
         DateTimeInterface $month,

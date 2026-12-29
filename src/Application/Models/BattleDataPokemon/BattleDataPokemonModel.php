@@ -31,7 +31,7 @@ use Jp\Dex\Domain\Teammates\StatsPokemonTeammate;
 use Jp\Dex\Domain\Teammates\StatsPokemonTeammateRepositoryInterface;
 use Jp\Dex\Domain\Types\StatsPokemonTeraType;
 use Jp\Dex\Domain\Types\StatsPokemonTeraTypeRepositoryInterface;
-use Jp\Dex\Domain\Usage\StatsUsagePokemonRepositoryInterface;
+use Jp\Dex\Domain\Usage\BattleDataUsagePokemonRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroup;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
@@ -81,7 +81,7 @@ final class BattleDataPokemonModel
         private readonly FormatRepositoryInterface $formatRepository,
         private readonly PokemonRepositoryInterface $pokemonRepository,
         private readonly RatingQueriesInterface $ratingQueries,
-        private readonly StatsUsagePokemonRepositoryInterface $statsUsagePokemonRepository,
+        private readonly BattleDataUsagePokemonRepositoryInterface $battleDataUsagePokemonRepository,
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly MovesetPokemonRepositoryInterface $movesetPokemonRepository,
         private readonly MovesetRatedPokemonRepositoryInterface $movesetRatedPokemonRepository,
@@ -140,21 +140,21 @@ final class BattleDataPokemonModel
         );
 
         // Get the previous and next ranked Pokémon.
-        $this->thisRank = $this->statsUsagePokemonRepository->getByPokemon(
+        $this->thisRank = $this->battleDataUsagePokemonRepository->getByPokemon(
             $thisMonth,
             $this->format->id,
             $rating,
             $this->pokemon->id,
             $languageId,
         );
-        $this->prevRank = $this->statsUsagePokemonRepository->getByRank(
+        $this->prevRank = $this->battleDataUsagePokemonRepository->getByRank(
             $thisMonth,
             $this->format->id,
             $rating,
             $this->thisRank['rank'] - 1,
             $languageId,
         );
-        $this->nextRank = $this->statsUsagePokemonRepository->getByRank(
+        $this->nextRank = $this->battleDataUsagePokemonRepository->getByRank(
             $thisMonth,
             $this->format->id,
             $rating,
