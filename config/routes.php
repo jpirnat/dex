@@ -465,9 +465,9 @@ return [
     ]],
 
     ['GET', "/data/battle-data/$month", [
-        'controllerClass' => \Jp\Dex\Application\Controllers\StatsMonthController::class,
+        'controllerClass' => \Jp\Dex\Application\Controllers\BattleDataMonthController::class,
         'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Dex\Presentation\StatsMonthView::class,
+        'viewClass' => \Jp\Dex\Presentation\BattleDataMonthView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::JSON,
     ]],

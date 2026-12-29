@@ -3,19 +3,19 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Controllers;
 
-use Jp\Dex\Application\Models\StatsMonthModel;
+use Jp\Dex\Application\Models\BattleDataMonthModel;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Psr\Http\Message\ServerRequestInterface;
 
-final readonly class StatsMonthController
+final readonly class BattleDataMonthController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsMonthModel $model,
+        private BattleDataMonthModel $model,
     ) {}
 
     /**
-     * Set data for the stats month page.
+     * Set data for the battle data month page.
      */
     public function setData(ServerRequestInterface $request): void
     {

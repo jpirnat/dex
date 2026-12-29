@@ -8,7 +8,7 @@ use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 
-final class StatsMonthModel
+final class BattleDataMonthModel
 {
     private(set) LanguageId $languageId;
 
@@ -24,8 +24,7 @@ final class StatsMonthModel
 
 
     /**
-     * Get the formats list to recreate a stats month directory, such as
-     * https://www.smogon.com/stats/2014-11.
+     * Set data for the battle data month page.
      */
     public function setData(
         string $month,
