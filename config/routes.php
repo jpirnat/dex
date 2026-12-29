@@ -449,9 +449,9 @@ return [
     ]],
 
     ['GET', '/data/battle-data', [
-        'controllerClass' => \Jp\Dex\Application\Controllers\StatsIndexController::class,
+        'controllerClass' => \Jp\Dex\Application\Controllers\BattleDataIndexController::class,
         'controllerMethod' => 'setData',
-        'viewClass' => \Jp\Dex\Presentation\StatsIndexView::class,
+        'viewClass' => \Jp\Dex\Presentation\BattleDataIndexView::class,
         'viewMethod' => 'getData',
         'middlewareClasses' => MiddlewareGroups::JSON,
     ]],

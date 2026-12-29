@@ -3,18 +3,18 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Controllers;
 
-use Jp\Dex\Application\Models\StatsIndexModel;
+use Jp\Dex\Application\Models\BattleDataIndexModel;
 use Psr\Http\Message\ServerRequestInterface;
 
-final readonly class StatsIndexController
+final readonly class BattleDataIndexController
 {
     public function __construct(
         private BaseController $baseController,
-        private StatsIndexModel $model,
+        private BattleDataIndexModel $model,
     ) {}
 
     /**
-     * Set data for the stats index page.
+     * Set data for the battle data index page.
      */
     public function setData(ServerRequestInterface $request): void
     {
