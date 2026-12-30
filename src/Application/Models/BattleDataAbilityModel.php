@@ -3,44 +3,49 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models;
 
-use Jp\Dex\Domain\Abilities\AbilityDescriptionRepositoryInterface;
-use Jp\Dex\Domain\Abilities\AbilityNameRepositoryInterface;
+use Jp\Dex\Domain\Abilities\AbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\AbilityRepositoryInterface;
+use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Usage\RatingQueriesInterface;
-use Jp\Dex\Domain\Formats\Format;
+use Jp\Dex\Domain\Formats\FormatNotFoundException;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Stats\StatId;
+use Jp\Dex\Domain\Stats\StatNameNotFoundException;
 use Jp\Dex\Domain\Stats\StatNameRepositoryInterface;
-use Jp\Dex\Domain\Usage\BattleDataAbilityPokemon;
 use Jp\Dex\Domain\Usage\BattleDataAbilityPokemonRepositoryInterface;
-use Jp\Dex\Domain\Versions\VersionGroup;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
+use Jp\Dex\Presentation\IntlFormatterFactory;
+use Jp\Dex\Presentation\MonthControlFormatter;
 
 final class BattleDataAbilityModel
 {
-    private(set) string $month;
-    private(set) Format $format;
-    private(set) int $rating;
-    private(set) array $ability;
-    private(set) LanguageId $languageId;
-    private(set) VersionGroup $versionGroup;
-
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $format = [];
+    private(set) array $versionGroup = [];
+    private(set) array $breadcrumbs = [];
+    private(set) ?array $prevMonth = null;
+    private(set) array $thisMonth = [];
+    private(set) ?array $nextMonth = null;
     /** @var int[] $ratings */
     private(set) array $ratings = [];
-
+    private(set) int $rating = 0;
+    private(set) array $ability = [];
     private(set) string $speedName = '';
     private(set) array $pokemons = [];
 
 
     public function __construct(
-        private(set) readonly DateModel $dateModel,
         private readonly FormatRepositoryInterface $formatRepository,
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly AbilityRepositoryInterface $abilityRepository,
+        private readonly DateModel $dateModel,
+        private readonly IntlFormatterFactory $formatterFactory,
+        private readonly MonthControlFormatter $monthFormatter,
+        private readonly DexAbilityRepositoryInterface $dexAbilityRepository,
         private readonly RatingQueriesInterface $ratingQueries,
-        private readonly AbilityNameRepositoryInterface $abilityNameRepository,
-        private readonly AbilityDescriptionRepositoryInterface $abilityDescriptionRepository,
         private readonly StatNameRepositoryInterface $statNameRepository,
         private readonly BattleDataAbilityPokemonRepositoryInterface $pokemonRepository,
     ) {}
@@ -56,60 +61,111 @@ final class BattleDataAbilityModel
         string $abilityIdentifier,
         LanguageId $languageId,
     ): void {
-        $this->month = $month;
-        $this->rating = $rating;
-        $this->languageId = $languageId;
+        $this->redirect = '';
+        $this->title = '';
+        $this->format = [];
+        $this->versionGroup = [];
+        $this->breadcrumbs = [];
+        $this->prevMonth = null;
+        $this->thisMonth = [];
+        $this->nextMonth = null;
+        $this->ratings = [];
+        $this->rating = 0;
+        $this->ability = [];
+        $this->speedName = '';
+        $this->pokemons = [];
 
-        // Get the format.
-        $this->format = $this->formatRepository->getByIdentifier(
-            $formatIdentifier,
-            $languageId,
-        );
+        try {
+            $format = $this->formatRepository->getByIdentifier(
+                $formatIdentifier,
+                $languageId,
+            );
+        } catch (FormatNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return;
+        }
 
-        $this->versionGroup = $this->vgRepository->getById(
-            $this->format->versionGroupId
-        );
+        try {
+            $versionGroup = $this->vgRepository->getById($format->versionGroupId);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return; // This shouldn't happen.
+        }
 
-        // Get the previous month and the next month.
-        $this->dateModel->setMonthAndFormat($month, $this->format->id);
-        $thisMonth = $this->dateModel->thisMonth;
+        try {
+            $ability = $this->abilityRepository->getByIdentifier($abilityIdentifier);
+        } catch (AbilityNotFoundException) {
+            $this->redirect = "/battle-data/$month/$format->identifier/$rating";
+            return;
+        }
+
+        $this->dateModel->setMonthAndFormat($month, $format->id);
         $prevMonth = $this->dateModel->prevMonth;
+        $thisMonth = $this->dateModel->thisMonth;
+        $nextMonth = $this->dateModel->nextMonth;
 
-        // Get the ability.
-        $ability = $this->abilityRepository->getByIdentifier($abilityIdentifier);
+        $formatter = $this->formatterFactory->createFor($languageId);
+        $this->prevMonth = $this->monthFormatter->format($prevMonth, $formatter);
+        $this->thisMonth = $this->monthFormatter->format($thisMonth, $formatter);
+        $this->nextMonth = $this->monthFormatter->format($nextMonth, $formatter);
 
-        // Get the ratings for this month.
-        $this->ratings = $this->ratingQueries->getByMonthAndFormat(
-            $thisMonth,
-            $this->format->id,
-        );
-
-        $abilityName = $this->abilityNameRepository->getByLanguageAndAbility(
-            $languageId,
+        $dexAbility = $this->dexAbilityRepository->getById(
+            $versionGroup->id,
             $ability->id,
-        );
-        $abilityDescription = $this->abilityDescriptionRepository->getByAbility(
-            $this->format->versionGroupId,
             $languageId,
-            $ability->id,
         );
 
-        $this->ability = [
-            'identifier' => $abilityIdentifier,
-            'name' => $abilityName->name,
-            'description' => $abilityDescription->description,
+        $this->title = 'Porydex - Battle Data - ' . $this->thisMonth['name'] . ' '
+            . $format->name . ' - ' . $dexAbility['name'];
+
+        $this->format = [
+            'identifier' => $format->identifier,
+            'name' => $format->name,
+        ];
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
         ];
 
-        $speedName = $this->statNameRepository->getByLanguageAndStat(
-            $languageId,
-            new StatId(StatId::SPEED),
+        $this->breadcrumbs = [[
+            'url' => '/battle-data',
+            'text' => 'Battle Data',
+        ], [
+            'url' => "/battle-data/$month",
+            'text' => $this->thisMonth['name'],
+        ], [
+            'url' => "/battle-data/$month/$format->identifier/$rating",
+            'text' => $format->name,
+        ], [
+            'text' => $dexAbility['name'],
+        ]];
+
+        $this->ratings = $this->ratingQueries->getByMonthAndFormat(
+            $thisMonth,
+            $format->id,
         );
+        $this->rating = $rating;
+
+        $this->ability = [
+            'identifier' => $dexAbility['identifier'],
+            'name' => $dexAbility['name'],
+            'description' => $dexAbility['description'],
+        ];
+
+        try {
+            $speedName = $this->statNameRepository->getByLanguageAndStat(
+                $languageId,
+                new StatId(StatId::SPEED),
+            );
+        } catch (StatNameNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return; // This shouldn't happen.
+        }
         $this->speedName = $speedName->name;
 
         $pokemons = $this->pokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,
-            $this->format->id,
+            $format->id,
             $rating,
             $ability->id,
             $languageId,

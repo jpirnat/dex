@@ -39,10 +39,10 @@ final class BattleDataItemModel
     public function __construct(
         private readonly FormatRepositoryInterface $formatRepository,
         private readonly VersionGroupRepositoryInterface $vgRepository,
+        private readonly ItemRepositoryInterface $itemRepository,
         private readonly DateModel $dateModel,
         private readonly IntlFormatterFactory $formatterFactory,
         private readonly MonthControlFormatter $monthFormatter,
-        private readonly ItemRepositoryInterface $itemRepository,
         private readonly RatingQueriesInterface $ratingQueries,
         private readonly DexItemRepositoryInterface $dexItemRepository,
         private readonly StatNameRepositoryInterface $statNameRepository,
@@ -93,11 +93,10 @@ final class BattleDataItemModel
         try {
             $item = $this->itemRepository->getByIdentifier($itemIdentifier);
         } catch (ItemNotFoundException) {
-            $this->redirect = "/battle-data/$month";
+            $this->redirect = "/battle-data/$month/$format->identifier/$rating";
             return;
         }
 
-        // Get the previous month and the next month.
         $this->dateModel->setMonthAndFormat($month, $format->id);
         $prevMonth = $this->dateModel->prevMonth;
         $thisMonth = $this->dateModel->thisMonth;
