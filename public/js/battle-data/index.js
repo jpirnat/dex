@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 
@@ -6,31 +6,36 @@ const app = createApp({
     components: {
         DexBreadcrumbs,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            breadcrumbs: [],
+        const breadcrumbs = ref([]);
+        const years = ref([]);
 
-            years: [],
+        const loadData = async function() {
+            const response = await fetch('/data/battle-data', {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            isFirstLoadComplete.value = true;
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            breadcrumbs.value = data.breadcrumbs;
+            years.value = data.years;
         };
-    },
-    async created() {
-        const response = await fetch('/data/battle-data', {
-            credentials: 'same-origin',
-        });
-        const json = await response.json();
+        loadData();
 
-        this.isFirstLoadComplete = true;
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        this.breadcrumbs = data.breadcrumbs;
-        this.years = data.years;
+        return {
+            isFirstLoadComplete,
+            breadcrumbs,
+            years,
+        };
     },
 });
 

@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexTypeLink from '../components/dex-type-link.js';
@@ -14,60 +14,76 @@ const app = createApp({
         AveragedPokemonItems,
         AveragedPokemonMoves,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            format: {},
-            versionGroup: {},
-            breadcrumbs: [],
-            ratings: [],
-            rating: 0,
-            startMonth: {},
-            endMonth: {},
+        const format = ref({});
+        const versionGroup = ref({});
+        const breadcrumbs = ref([]);
+        const ratings = ref([]);
+        const rating = ref(0);
+        const startMonth = ref({});
+        const endMonth = ref({});
 
-            pokemon: {},
-            stats: [],
-            abilities: [],
-            items: [],
-            moves: [],
+        const pokemon = ref({});
+        const stats = ref([]);
+        const abilities = ref([]);
+        const items = ref([]);
+        const moves = ref([]);
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            document.title = data.title;
+            format.value = data.format;
+            versionGroup.value = data.versionGroup;
+            breadcrumbs.value = data.breadcrumbs;
+            ratings.value = data.ratings;
+            rating.value = data.rating;
+            startMonth.value = data.startMonth;
+            endMonth.value = data.endMonth;
+
+            pokemon.value = data.pokemon;
+            stats.value = data.stats;
+            abilities.value = data.abilities;
+            items.value = data.items;
+            moves.value = data.moves;
         };
-    },
-    async created() {
-        const url = new URL(window.location);
+        loadData();
 
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
-        });
-        const json = await response.json();
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        if (data.redirect) {
-            window.location.assign(data.redirect);
-            return;
-        }
-
-        this.isFirstLoadComplete = true;
-
-        document.title = data.title;
-        this.format = data.format;
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.ratings = data.ratings;
-        this.rating = data.rating;
-        this.startMonth = data.startMonth;
-        this.endMonth = data.endMonth;
-
-        this.pokemon = data.pokemon;
-        this.stats = data.stats;
-        this.abilities = data.abilities;
-        this.items = data.items;
-        this.moves = data.moves;
+        return {
+            isFirstLoadComplete,
+            format,
+            versionGroup,
+            breadcrumbs,
+            ratings,
+            rating,
+            startMonth,
+            endMonth,
+            pokemon,
+            stats,
+            abilities,
+            items,
+            moves,
+        };
     },
 });
 
