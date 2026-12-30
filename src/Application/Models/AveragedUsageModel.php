@@ -31,10 +31,7 @@ final class AveragedUsageModel
     private(set) array $startMonth = [];
     private(set) array $endMonth = [];
     private(set) bool $showLeadsLink = false;
-
-    /** @var AveragedUsagePokemon[] $pokemon */
     private(set) array $pokemons = [];
-
 
     public function __construct(
         private readonly FormatRepositoryInterface $formatRepository,
@@ -47,7 +44,6 @@ final class AveragedUsageModel
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
         private readonly MonthsCounter $monthsCounter,
     ) {}
-
 
     /**
      * Get usage data averaged over multiple months.
