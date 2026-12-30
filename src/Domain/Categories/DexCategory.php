@@ -18,4 +18,18 @@ final class DexCategory
             'name' => $this->name,
         ];
     }
+
+    /**
+     * @param self[] $categories
+     */
+    public static function asArray(array $categories): array
+    {
+        $c = [];
+
+        foreach ($categories as $category) {
+            $c[] = $category->asArray;
+        }
+
+        return $c;
+    }
 }

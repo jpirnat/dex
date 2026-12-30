@@ -5,6 +5,7 @@ namespace Jp\Dex\Presentation;
 
 use DateTimeImmutable;
 use Jp\Dex\Application\Models\AveragedPokemonModel;
+use Jp\Dex\Domain\Types\DexType;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
@@ -13,7 +14,6 @@ final readonly class AveragedPokemonView
     public function __construct(
         private AveragedPokemonModel $averagedPokemonModel,
         private IntlFormatterFactory $formatterFactory,
-        private DexFormatter $dexFormatter,
         private MonthControlFormatter $monthControlFormatter,
     ) {}
 
@@ -117,7 +117,7 @@ final readonly class AveragedPokemonView
                     'identifier' => $dexPokemon->identifier,
                     'name' => $dexPokemon->name,
                     'sprite' => $dexPokemon->sprite,
-                    'types' => $this->dexFormatter->formatDexTypes($dexPokemon->types),
+                    'types' => DexType::asArray($dexPokemon->types),
                     'baseStats' => $dexPokemon->baseStats,
                     'bst' => $dexPokemon->bst,
                     'smogonDexIdentifier' => $pokemon->smogonDexIdentifier,

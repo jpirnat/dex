@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use Jp\Dex\Domain\EggGroups\DexEggGroup;
-use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Versions\DexVersion;
 use Jp\Dex\Domain\Versions\DexVersionGroup;
 use Jp\Dex\Domain\Versions\VersionGroup;
@@ -84,37 +82,5 @@ final readonly class DexFormatter
         return [
             'abbreviation' => $version->abbreviation,
         ];
-    }
-
-    /**
-     * Transform an array of dex type objects into a renderable data array.
-     *
-     * @param DexType[] $dexTypes
-     */
-    public function formatDexTypes(array $dexTypes): array
-    {
-        $types = [];
-
-        foreach ($dexTypes as $dexType) {
-            $types[] = $dexType->asArray;
-        }
-
-        return $types;
-    }
-
-    /**
-     * Transform an array of dex egg group objects into a renderable data array.
-     *
-     * @param DexEggGroup[] $dexEggGroups
-     */
-    public function formatDexEggGroups(array $dexEggGroups): array
-    {
-        $eggGroups = [];
-
-        foreach ($dexEggGroups as $dexEggGroup) {
-            $eggGroups[] = $dexEggGroup->asArray;
-        }
-
-        return $eggGroups;
     }
 }

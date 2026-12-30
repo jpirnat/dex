@@ -20,4 +20,18 @@ final class ExpandedDexPokemonAbility
             'isHiddenAbility' => $this->isHiddenAbility,
         ];
     }
+
+    /**
+     * @param self[] $abilities
+     */
+    public static function asArray(array $abilities): array
+    {
+        $a = [];
+
+        foreach ($abilities as $ability) {
+            $a[] = $ability->asArray;
+        }
+
+        return $a;
+    }
 }

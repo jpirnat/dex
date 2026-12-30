@@ -14,6 +14,7 @@ use Jp\Dex\Domain\Moves\MoveRepositoryInterface;
 use Jp\Dex\Domain\Moves\MoveType;
 use Jp\Dex\Domain\Moves\VgMoveNotFoundException;
 use Jp\Dex\Domain\Moves\VgMoveRepositoryInterface;
+use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Types\DexTypeRepositoryInterface;
 use Jp\Dex\Domain\Types\TypeId;
 use Jp\Dex\Domain\Types\TypeIdentifier;
@@ -247,9 +248,7 @@ final class DexMoveModel
             $versionGroup->id,
             $languageId,
         );
-        foreach ($dexTypes as $dexType) {
-            $this->types[] = $dexType->asArray;
-        }
+        $this->types = DexType::asArray($dexTypes);
 
         $attackingMatchups = $this->typeMatchupRepository->getByAttackingType(
             $versionGroup->generationId,

@@ -22,16 +22,11 @@ final class IvCalculatorPokemon
 
     public array $asArray {
         get {
-            $types = [];
-            foreach ($this->types as $type) {
-                $types[] = $type->asArray;
-            }
-
             return [
                 'identifier' => $this->identifier,
                 'name' => $this->name,
                 'sprite' => $this->sprite,
-                'types' => $types,
+                'types' => DexType::asArray($this->types),
                 'baseStats' => $this->baseStats,
                 'bst' => $this->bst,
             ];

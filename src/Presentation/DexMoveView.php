@@ -48,26 +48,9 @@ final readonly class DexMoveView
             'damageDealt' => $this->model->damageDealt,
             'flags' => $this->model->flags,
 
-            'methods' => $this->formatDexMovePokemonMethods($methods),
+            'methods' => DexMovePokemonMethod::asArray($methods),
             'learnsetVgs' => $this->dexFormatter->formatDexVersionGroups($learnsetVgs),
             'stats' => $stats,
         ]]);
-    }
-
-    /**
-     * Transform an array of dex move Pokémon method objects into a renderable
-     * data array.
-     *
-     * @param DexMovePokemonMethod[] $dexMovePokemonMethods
-     */
-    private function formatDexMovePokemonMethods(array $dexMovePokemonMethods): array
-    {
-        $methods = [];
-
-        foreach ($dexMovePokemonMethods as $method) {
-            $methods[] = $method->asArray;
-        }
-
-        return $methods;
     }
 }

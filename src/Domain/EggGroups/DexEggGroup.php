@@ -16,4 +16,18 @@ final class DexEggGroup
             'name' => $this->name,
         ];
     }
+
+    /**
+     * @param self[] $eggGroups
+     */
+    public static function asArray(array $eggGroups): array
+    {
+        $e = [];
+
+        foreach ($eggGroups as $eggGroup) {
+            $e[] = $eggGroup->asArray;
+        }
+
+        return $e;
+    }
 }

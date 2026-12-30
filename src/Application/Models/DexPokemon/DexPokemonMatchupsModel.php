@@ -9,6 +9,7 @@ use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 use Jp\Dex\Domain\Pokemon\VgPokemonNotFoundException;
 use Jp\Dex\Domain\Pokemon\VgPokemonRepositoryInterface;
+use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Types\DexTypeRepositoryInterface;
 use Jp\Dex\Domain\Types\TypeMatchupRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroup;
@@ -51,9 +52,8 @@ final class DexPokemonMatchupsModel
             $versionGroup->id,
             $languageId,
         );
+        $this->types = DexType::asArray($allTypes);
         foreach ($allTypes as $type) {
-            $this->types[] = $type->asArray;
-
             $this->damageTaken[self::NO_ABILITY][$type->identifier] = 1;
         }
 

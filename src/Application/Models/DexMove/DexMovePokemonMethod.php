@@ -37,17 +37,26 @@ final class DexMovePokemonMethod
 
     public array $asArray {
         get {
-            $pokemons = [];
-            foreach ($this->pokemon as $pokemon) {
-                $pokemons[] = $pokemon->asArray;
-            }
-
             return [
                 'identifier' => $this->identifier,
                 'name' => $this->name,
                 'description' => $this->description,
-                'pokemon' => $pokemons,
+                'pokemon' => DexMovePokemon::asArray($this->pokemon),
             ];
         }
+    }
+
+    /**
+     * @param self[] $methods
+     */
+    public static function asArray(array $methods): array
+    {
+        $m = [];
+
+        foreach ($methods as $method) {
+            $m[] = $method->asArray;
+        }
+
+        return $m;
     }
 }

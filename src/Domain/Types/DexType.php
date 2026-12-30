@@ -18,4 +18,18 @@ final class DexType
             'icon' => $this->icon,
         ];
     }
+
+    /**
+     * @param self[] $types
+     */
+    public static function asArray(array $types): array
+    {
+        $t = [];
+
+        foreach ($types as $type) {
+            $t[] = $type->asArray;
+        }
+
+        return $t;
+    }
 }

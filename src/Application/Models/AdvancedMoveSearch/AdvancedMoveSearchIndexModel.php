@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\AdvancedMoveSearch;
 
+use Jp\Dex\Domain\Categories\DexCategory;
 use Jp\Dex\Domain\Categories\DexCategoryRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Moves\Flags\MoveFlagRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
+use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Types\DexTypeRepositoryInterface;
 use Jp\Dex\Domain\Versions\GenerationId;
 use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
@@ -82,15 +84,10 @@ final class AdvancedMoveSearchIndexModel
             $versionGroup->id,
             $languageId,
         );
-        foreach ($dexTypes as $dexType) {
-            $this->types[] = $dexType->asArray;
-        }
-        $dexCategories = $this->dexCategoryRepository->getByLanguage(
-            $languageId,
-        );
-        foreach ($dexCategories as $dexCategory) {
-            $this->categories[] = $dexCategory->asArray;
-        }
+        $this->types = DexType::asArray($dexTypes);
+
+        $dexCategories = $this->dexCategoryRepository->getByLanguage($languageId);
+        $this->categories = DexCategory::asArray($dexCategories);
 
         $flags = $this->flagRepository->getByVersionGroupPlural(
             $versionGroup->id,

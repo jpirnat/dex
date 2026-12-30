@@ -29,27 +29,31 @@ final class DexMovePokemon
 
     public array $asArray {
         get {
-            $types = [];
-            foreach ($this->types as $type) {
-                $types[] = $type->asArray;
-            }
-
-            $abilities = [];
-            foreach ($this->abilities as $ability) {
-                $abilities[] = $ability->asArray;
-            }
-
             return [
                 'vgData' => $this->versionGroupData,
                 'icon' => $this->icon,
                 'identifier' => $this->identifier,
                 'name' => $this->name,
-                'types' => $types,
-                'abilities' => $abilities,
+                'types' => DexType::asArray($this->types),
+                'abilities' => DexPokemonAbility::asArray($this->abilities),
                 'baseStats' => $this->baseStats,
                 'bst' => $this->baseStatTotal,
                 'sort' => $this->sort,
             ];
         }
+    }
+
+    /**
+     * @param self[] $pokemons
+     */
+    public static function asArray(array $pokemons): array
+    {
+        $p = [];
+
+        foreach ($pokemons as $pokemon) {
+            $p[] = $pokemon->asArray;
+        }
+
+        return $p;
     }
 }

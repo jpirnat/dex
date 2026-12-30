@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models\DexPokemon;
 
+use Jp\Dex\Domain\Categories\DexCategory;
 use Jp\Dex\Domain\Categories\DexCategoryRepositoryInterface;
 use Jp\Dex\Domain\Items\ItemDescriptionRepositoryInterface;
 use Jp\Dex\Domain\Items\TechnicalMachine;
@@ -56,9 +57,7 @@ final class DexPokemonMovesModel
         $dexCategories = $this->dexCategoryRepository->getByLanguage(
             $languageId,
         );
-        foreach ($dexCategories as $dexCategory) {
-            $this->categories[] = $dexCategory->asArray;
-        }
+        $this->categories = DexCategory::asArray($dexCategories);
 
         $this->learnsetVgs = $this->dexVgRepository->getByIntoVgWithPokemon(
             $versionGroupId,

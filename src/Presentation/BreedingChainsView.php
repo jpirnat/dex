@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Jp\Dex\Presentation;
 
 use Jp\Dex\Application\Models\BreedingChains\BreedingChainsModel;
+use Jp\Dex\Domain\EggGroups\DexEggGroup;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
@@ -31,9 +32,7 @@ final readonly class BreedingChainsView
                     'versionGroup' => $this->dexFormatter->formatDexVersionGroup(
                         $record->versionGroup
                     ),
-                    'eggGroups' => $this->dexFormatter->formatDexEggGroups(
-                        $record->eggGroups,
-                    ),
+                    'eggGroups' => DexEggGroup::asArray($record->eggGroups),
                     'genderRatio' => [
                         'icon' => $record->genderRatio->icon,
                         'description' => $record->genderRatio->description,

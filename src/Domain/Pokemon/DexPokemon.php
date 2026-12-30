@@ -32,30 +32,15 @@ final class DexPokemon
 
     public array $asArray {
         get {
-            $types = [];
-            foreach ($this->types as $type) {
-                $types[] = $type->asArray;
-            }
-
-            $abilities = [];
-            foreach ($this->abilities as $ability) {
-                $abilities[] = $ability->asArray;
-            }
-
-            $eggGroups = [];
-            foreach ($this->eggGroups as $eggGroup) {
-                $eggGroups[] = $eggGroup->asArray;
-            }
-
             return [
                 'icon' => $this->icon,
                 'identifier' => $this->identifier,
                 'name' => $this->name,
-                'types' => $types,
-                'abilities' => $abilities,
+                'types' => DexType::asArray($this->types),
+                'abilities' => DexPokemonAbility::asArray($this->abilities),
                 'baseStats' => $this->baseStats,
                 'bst' => $this->bst,
-                'eggGroups' => $eggGroups,
+                'eggGroups' => DexEggGroup::asArray($this->eggGroups),
                 'genderRatio' => [
                     'icon' => $this->genderRatio->icon,
                     'description' => $this->genderRatio->description,

@@ -7,6 +7,7 @@ use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
+use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Types\DexTypeRepositoryInterface;
 use Jp\Dex\Domain\Types\TypeMatchupRepositoryInterface;
 use Jp\Dex\Domain\Types\TypeNotFoundException;
@@ -122,9 +123,7 @@ final class DexTypeModel
             $versionGroup->id,
             $languageId,
         );
-        foreach ($dexTypes as $dexType) {
-            $this->types[] = $dexType->asArray;
-        }
+        $this->types = DexType::asArray($dexTypes);
 
         $this->damageDealt = [];
         $this->damageTaken = [];
