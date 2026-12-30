@@ -11,8 +11,6 @@ final readonly class BattleDataMonthView
 {
     public function __construct(
         private BattleDataMonthModel $model,
-        private IntlFormatterFactory $formatterFactory,
-        private MonthControlFormatter $monthControlFormatter,
     ) {}
 
     /**
@@ -20,36 +18,12 @@ final readonly class BattleDataMonthView
      */
     public function getData(): ResponseInterface
     {
-        $formatter = $this->formatterFactory->createFor(
-            $this->model->languageId
-        );
-
-        // Get the previous month and the next month.
-        $dateModel = $this->model->dateModel;
-        $prevMonth = $dateModel->prevMonth;
-        $thisMonth = $dateModel->thisMonth;
-        $nextMonth = $dateModel->nextMonth;
-        $prevMonth = $this->monthControlFormatter->format($prevMonth, $formatter);
-        $thisMonth = $this->monthControlFormatter->format($thisMonth, $formatter);
-        $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
-
-        // Navigation breadcrumbs.
-        $breadcrumbs = [[
-            'url' => '/battle-data',
-            'text' => 'Battle Data',
-        ],[
-            'text' => $thisMonth['name'],
-        ]];
-
         return new JsonResponse(['data' => [
-            'title' => 'Porydex - Battle Data - ' . $thisMonth['name'],
-
-            'breadcrumbs' => $breadcrumbs,
-            'prevMonth' => $prevMonth,
-            'thisMonth' => $thisMonth,
-            'nextMonth' => $nextMonth,
-
-            // The main data.
+            'title' => $this->model->title,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'prevMonth' => $this->model->prevMonth,
+            'thisMonth' => $this->model->thisMonth,
+            'nextMonth' => $this->model->nextMonth,
             'generations' => $this->model->generations,
         ]]);
     }

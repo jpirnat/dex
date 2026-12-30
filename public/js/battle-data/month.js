@@ -14,7 +14,6 @@ const app = createApp({
             prevMonth: {},
             thisMonth: {},
             nextMonth: {},
-
             generations: [],
         };
     },
@@ -26,21 +25,20 @@ const app = createApp({
         });
         const json = await response.json();
 
-        this.isFirstLoadComplete = true;
-
         if (!json.data) {
             return;
         }
 
         const data = json.data;
 
+        this.isFirstLoadComplete = true;
+
+        document.title = data.title;
         this.breadcrumbs = data.breadcrumbs;
         this.prevMonth = data.prevMonth;
         this.thisMonth = data.thisMonth;
         this.nextMonth = data.nextMonth;
         this.generations = data.generations;
-
-        document.title = data.title;
     },
 });
 

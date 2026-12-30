@@ -7,17 +7,23 @@ use Jp\Dex\Domain\BattleData\Usage\UsageRatedQueriesInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
+use Jp\Dex\Presentation\IntlFormatterFactory;
+use Jp\Dex\Presentation\MonthControlFormatter;
 
 final class BattleDataMonthModel
 {
-    private(set) LanguageId $languageId;
-
-    /** @var array $generations[] */
+    private(set) string $title = '';
+    private(set) array $breadcrumbs = [];
+    private(set) ?array $prevMonth = null;
+    private(set) array $thisMonth = [];
+    private(set) ?array $nextMonth = null;
     private(set) array $generations = [];
 
 
     public function __construct(
-        private(set) readonly DateModel $dateModel,
+        private readonly DateModel $dateModel,
+        private readonly IntlFormatterFactory $formatterFactory,
+        private readonly MonthControlFormatter $monthFormatter,
         private readonly UsageRatedQueriesInterface $usageRatedQueries,
         private readonly FormatRepositoryInterface $formatRepository,
     ) {}
@@ -30,11 +36,31 @@ final class BattleDataMonthModel
         string $month,
         LanguageId $languageId,
     ): void {
-        $this->languageId = $languageId;
+        $this->title = '';
+        $this->breadcrumbs = [];
+        $this->prevMonth = null;
+        $this->thisMonth = [];
+        $this->nextMonth = null;
+        $this->generations = [];
 
-        // Get the previous month and the next month.
         $this->dateModel->setMonth($month);
+        $prevMonth = $this->dateModel->prevMonth;
         $thisMonth = $this->dateModel->thisMonth;
+        $nextMonth = $this->dateModel->nextMonth;
+
+        $formatter = $this->formatterFactory->createFor($languageId);
+        $this->prevMonth = $this->monthFormatter->format($prevMonth, $formatter);
+        $this->thisMonth = $this->monthFormatter->format($thisMonth, $formatter);
+        $this->nextMonth = $this->monthFormatter->format($nextMonth, $formatter);
+
+        $this->title = 'Porydex - Battle Data - ' . $this->thisMonth['name'];
+
+        $this->breadcrumbs = [[
+            'url' => '/battle-data',
+            'text' => 'Battle Data',
+        ],[
+            'text' => $this->thisMonth['name'],
+        ]];
 
         // Get the formats/ratings for this month.
         $formatRatings = $this->usageRatedQueries->getFormatRatings($thisMonth);

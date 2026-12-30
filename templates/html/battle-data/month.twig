@@ -28,16 +28,16 @@
             <thead>
                 <tr>
                     <th>Format</th>
-                    <th>Rating 1</th>
-                    <th>Rating 2</th>
-                    <th>Rating 3</th>
-                    <th>Rating 4</th>
+                    <th class="dex-table--number">Rating 1</th>
+                    <th class="dex-table--number">Rating 2</th>
+                    <th class="dex-table--number">Rating 3</th>
+                    <th class="dex-table--number">Rating 4</th>
                 </tr>
             </thead>
             <tbody>
                 <tr v-for="format in generation.formats" :key="format.identifier">
                     <td>{{ format.name }}</td>
-                    <td v-for="rating in format.ratings" :key="rating">
+                    <td class="dex-table--number" v-for="rating in format.ratings" :key="rating">
                         <a :href="'/battle-data/' + thisMonth.value + '/' + format.identifier + '/' + rating">
                             {{ rating }}
                         </a>
