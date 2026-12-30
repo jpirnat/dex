@@ -31,8 +31,6 @@ const app = createApp({
 
         this.breadcrumbs = data.breadcrumbs;
         this.years = data.years;
-
-        document.title = data.title;
     },
 });
 

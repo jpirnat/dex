@@ -99,9 +99,9 @@ final class BattleDataPokemonModel
         $this->format = [];
         $this->versionGroup = [];
         $this->breadcrumbs = [];
-        $this->prevMonth = [];
+        $this->prevMonth = null;
         $this->thisMonth = [];
-        $this->nextMonth = [];
+        $this->nextMonth = null;
         $this->ratings = [];
         $this->rating = 0;
 
