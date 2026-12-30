@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, computed, watch, useTemplateRef } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexPagination from '../components/dex-pagination.js';
@@ -10,170 +10,196 @@ const app = createApp({
         DexPagination,
         DexChartDrawer,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            format: {},
-            breadcrumbs: [],
-            prevMonth: {},
-            thisMonth: {},
-            nextMonth: {},
-            ratings: [],
-            rating: 0,
-            showLeadsLink: false,
-            myFormat: '',
-            myRating: 0,
-            speedName: '',
-            pokemons: [],
-            months: [],
+        const format = ref({});
+        const breadcrumbs = ref([]);
+        const prevMonth = ref(null);
+        const thisMonth = ref({});
+        const nextMonth = ref(null);
+        const ratings = ref([]);
+        const rating = ref(0);
+        const showLeadsLink = ref(false);
+        const myFormat = ref('');
+        const myRating = ref(0);
+        const speedName = ref('');
+        const pokemons = ref([]);
+        const months = ref([]);
 
-            filterName: '',
-
-            currentPage: 1,
-            itemsPerPage: 20,
-
-            sortColumn: '',
-            sortDirection: '',
-
-            start: '',
-            end: '',
-        };
-    },
-    computed: {
-        queryParams() {
-            if (this.filterName) {
-                return `?name=${encodeURIComponent(this.filterName)}`;
-            }
-
-            return '';
-        },
-        showSaveAsDefaultFormat() {
-            return this.format.identifier !== this.myFormat
-                || this.rating !== this.myRating;
-        },
-        filteredPokemons() {
-            let filteredPokemons = this.pokemons;
-
-            if (this.filterName) {
-                filteredPokemons = filteredPokemons.filter(p => p.name.toLowerCase().includes(
-                    this.filterName.toLowerCase()
-                ));
-            }
-
-            return filteredPokemons;
-        },
-        paginatedPokemons() {
-            const start = (this.currentPage - 1) * this.itemsPerPage;
-            const end = start + this.itemsPerPage;
-            return this.filteredPokemons.slice(start, end);
-        },
-    },
-    async created() {
-        const url = new URL(window.location);
-
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
+        const showSaveAsDefaultFormat = computed(function() {
+            return format.value.identifier !== myFormat.value
+                || rating.value !== myRating.value;
         });
-        const json = await response.json();
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        if (data.redirect) {
-            window.location.assign(data.redirect);
-            return;
-        }
-
-        this.isFirstLoadComplete = true;
-
-        document.title = data.title;
-        this.format = data.format;
-        this.breadcrumbs = data.breadcrumbs;
-        this.prevMonth = data.prevMonth;
-        this.thisMonth = data.thisMonth;
-        this.nextMonth = data.nextMonth;
-        this.ratings = data.ratings;
-        this.rating = data.rating;
-        this.showLeadsLink = data.showLeadsLink;
-        this.myFormat = data.myFormat;
-        this.myRating = parseInt(data.myRating);
-        this.speedName = data.speedName;
-        this.pokemons = data.pokemons;
-        this.months = data.months;
-
-        this.start = data.thisMonth.value;
-        this.end = data.thisMonth.value;
-
-        const filterName = url.searchParams.get('name');
-        if (filterName) {
-            this.filterName = filterName;
-        }
-    },
-    methods: {
-        showMovesetLink(pokemon) {
-            return pokemon.usagePercent >= .01;
-        },
-        saveAsDefaultFormat() {
-            const formatIdentifier = this.format.identifier;
-            const formatName = this.format.name;
-            const rating = this.rating;
+        const saveAsDefaultFormat = function() {
+            const formatIdentifier = format.value.identifier;
+            const formatName = format.value.name;
 
             const date = new Date();
             date.setFullYear(date.getFullYear() + 5);
             const expires = date.toUTCString();
 
             document.cookie = `format=${formatIdentifier}; path=/; expires=${expires}`;
-            document.cookie = `rating=${rating}; path=/; expires=${expires}`;
+            document.cookie = `rating=${rating.value}; path=/; expires=${expires}`;
 
             Swal.fire({
                 icon: 'success',
-                html: `${formatName} [${rating}] has been saved as your default format. `
+                html: `${formatName} [${rating.value}] has been saved as your default format. `
                     + '<a href="/battle-data/current" target="_blank">Current Battle Data</a> will '
-                    + `now always lead to the latest data for ${formatName} [${rating}].`
+                    + `now always lead to the latest data for ${formatName} [${rating.value}].`
             });
 
-            this.myFormat = formatIdentifier;
-            this.myRating = rating;
-        },
-        sortBy(column, defaultDirection) {
-            if (this.sortColumn !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
+            myFormat.value = formatIdentifier;
+            myRating.value = rating.value;
+        };
+
+        const filterName = ref('');
+        const queryParams = computed(function() {
+            if (filterName.value) {
+                return `?name=${encodeURIComponent(filterName.value)}`;
             }
 
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
+            return '';
+        });
+        const filteredPokemons = computed(function() {
+            let results = pokemons.value;
+
+            const name = filterName.value.toLowerCase();
+            if (name) {
+                results = results.filter(p => p.name.toLowerCase().includes(name));
+            }
+
+            return results;
+        });
+
+        const currentPage = ref(1);
+        const itemsPerPage = 20;
+        const paginatedPokemons = computed(function() {
+            const start = (currentPage.value - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            return filteredPokemons.value.slice(start, end);
+        });
+        watch(filterName, function() {
+            currentPage.value = 1;
+        });
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(column, defaultDirection) {
+            if (sortColumn.value !== column) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
             // Do the sort.
-            this.pokemons.sort((a, b) => {
+            pokemons.value.sort((a, b) => {
                 if (a[column] < b[column]) { return -1 * modifier; }
                 if (a[column] > b[column]) { return +1 * modifier; }
                 return 0;
             });
-        },
-        addChartLine(pokemon) {
-            this.$refs.chart.addLine({
+        };
+
+        const showMovesetLink = function(pokemon) {
+            return pokemon.usagePercent >= .01;
+        };
+
+        const chart = useTemplateRef('chart');
+        const addChartLine = function(pokemon) {
+            chart.value.addLine({
                 type: 'usage',
-                format: this.format.identifier,
-                rating: this.rating,
+                format: format.value.identifier,
+                rating: rating.value,
                 pokemon: pokemon.identifier,
             });
-        },
-        goToAveraged() {
-            window.location.assign(`/battle-data/${this.start}-to-${this.end}/${this.format.identifier}/${this.rating}${this.queryParams}`);
-        },
-    },
-    watch: {
-        filterName() {
-            this.currentPage = 1;
-        },
+        };
+
+        const start = ref('');
+        const end = ref('');
+        const goToAveraged = function() {
+            window.location.assign(`/battle-data/${start.value}-to-${end.value}/${format.value.identifier}/${rating.value}${queryParams.value}`);
+        };
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
+
+            isFirstLoadComplete.value = true;
+
+            document.title = data.title;
+            format.value = data.format;
+            breadcrumbs.value = data.breadcrumbs;
+            prevMonth.value = data.prevMonth;
+            thisMonth.value = data.thisMonth;
+            nextMonth.value = data.nextMonth;
+            ratings.value = data.ratings;
+            rating.value = data.rating;
+            showLeadsLink.value = data.showLeadsLink;
+            myFormat.value = data.myFormat;
+            myRating.value = parseInt(data.myRating);
+            speedName.value = data.speedName;
+            pokemons.value = data.pokemons;
+            months.value = data.months;
+
+            const name = url.searchParams.get('name');
+            if (name) {
+                filterName.value = name;
+            }
+
+            start.value = data.thisMonth.value;
+            end.value = data.thisMonth.value;
+        };
+        loadData();
+
+        return {
+            isFirstLoadComplete,
+            format,
+            breadcrumbs,
+            prevMonth,
+            thisMonth,
+            nextMonth,
+            ratings,
+            rating,
+            showLeadsLink,
+            speedName,
+            months,
+            showSaveAsDefaultFormat,
+            saveAsDefaultFormat,
+            filterName,
+            queryParams,
+            filteredPokemons,
+            currentPage,
+            itemsPerPage,
+            paginatedPokemons,
+            sortColumn,
+            sortDirection,
+            sortBy,
+            showMovesetLink,
+            addChartLine,
+            start,
+            end,
+            goToAveraged,
+        };
     },
 });
 

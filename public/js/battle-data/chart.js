@@ -1,19 +1,16 @@
-const { createApp } = Vue;
+const { createApp, ref, computed, nextTick } = Vue;
 
 const app = createApp({
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            chartTitle: '',
-            responseLines: [],
-            locale: '',
-        };
-    },
-    computed: {
-        chartData() {
+        const chartTitle = ref('');
+        const responseLines = ref([]);
+        const locale = ref('');
+
+        const chartData = computed(function() {
             return {
-                datasets: this.responseLines.map(l => {
+                datasets: responseLines.value.map(l => {
                     return {
                         label: l.label,
                         data: l.data, // This is already in {x: 'YYYY-MM', y: Number} format.
@@ -23,8 +20,9 @@ const app = createApp({
                     }
                 }),
             };
-        },
-        chartOptions() {
+        });
+
+        const chartOptions = computed(function() {
             return {
                 scales: {
                     x: {
@@ -41,7 +39,7 @@ const app = createApp({
                 plugins: {
                     title: {
                         display: true,
-                        text: this.chartTitle,
+                        text: chartTitle.value,
                         font: {
                             size: 16,
                         }
@@ -52,51 +50,57 @@ const app = createApp({
                     },
                 },
             };
-        },
-    },
-    async mounted() {
-        const url = new URL(window.location);
-        const encoded = url.searchParams.get('lines');
-        const lines = JSON.parse(decodeURIComponent(encoded));
-
-        const response = await fetch('/battle-data/chart', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: new Headers({
-                'Content-Type': 'application/json'
-            }),
-            body: JSON.stringify({
-                lines: lines,
-            }),
         });
-        const json = await response.json();
 
-        this.isFirstLoadComplete = true;
-
-        if (!json.data) {
-            return;
-        }
-
-        const data = json.data;
-
-        this.chartTitle = data.chartTitle;
-        this.responseLines = data.lines;
-        this.locale = data.locale;
-
-        document.title = `Porydex - Battle Data - ${this.chartTitle}`;
-
-        await this.$nextTick();
-        this.renderChart();
-    },
-    methods: {
-        renderChart() {
+        const chart = ref(null);
+        const renderChart = function() {
             let ctx = document.getElementById('dex-chart__canvas').getContext('2d');
-            this.chart = new Chart(ctx, {
+            chart.value = new Chart(ctx, {
                 type: 'line',
-                data: this.chartData,
-                options: this.chartOptions,
+                data: chartData.value,
+                options: chartOptions.value,
             });
-        },
+        };
+
+        const loadData = async function() {
+            const url = new URL(window.location);
+            const encoded = url.searchParams.get('lines');
+            const lines = JSON.parse(decodeURIComponent(encoded));
+
+            const response = await fetch('/battle-data/chart', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: new Headers({
+                    'Content-Type': 'application/json'
+                }),
+                body: JSON.stringify({
+                    lines: lines,
+                }),
+            });
+            const json = await response.json();
+
+            isFirstLoadComplete.value = true;
+
+            if (!json.data) {
+                return;
+            }
+
+            const data = json.data;
+
+            chartTitle.value = data.chartTitle;
+            responseLines.value = data.lines;
+            locale.value = data.locale;
+
+            document.title = `Porydex - Battle Data - ${chartTitle.value}`;
+
+            await nextTick();
+            renderChart();
+        };
+        loadData();
+
+        return {
+            isFirstLoadComplete,
+        };
     },
 });
 

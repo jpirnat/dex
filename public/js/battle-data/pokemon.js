@@ -1,4 +1,4 @@
-const { createApp } = Vue;
+const { createApp, ref, useTemplateRef } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexTypeLink from '../components/dex-type-link.js';
@@ -31,96 +31,126 @@ const app = createApp({
     directives: {
         tooltip: vTooltip,
     },
-    data() {
-        return {
-            isFirstLoadComplete: false,
+    setup() {
+        const isFirstLoadComplete = ref(false);
 
-            format: {},
-            versionGroup: {},
-            breadcrumbs: [],
-            prevMonth: {},
-            thisMonth: {},
-            nextMonth: {},
-            ratings: [],
-            rating: 0,
-            prevRank: {},
-            nextRank: {},
+        const format = ref({});
+        const versionGroup = ref({});
+        const breadcrumbs = ref([]);
+        const prevMonth = ref(null);
+        const thisMonth = ref({});
+        const nextMonth = ref(null);
+        const ratings = ref([]);
+        const rating = ref(0);
+        const prevRank = ref(null);
+        const nextRank = ref(null);
+        const pokemon = ref({});
+        const stats = ref([]);
+        const rawCount = ref(null);
+        const averageWeight = ref(null);
+        const viabilityCeiling = ref(null);
+        const abilities = ref([]);
+        const items = ref([]);
+        const spreads = ref([]);
+        const moves = ref([]);
+        const teraTypes = ref([]);
+        const teammates = ref([]);
+        const counters = ref([]);
+        const months = ref([]);
 
-            pokemon: {},
-            stats: [],
-            rawCount: null,
-            averageWeight: null,
-            viabilityCeiling: null,
-            abilities: [],
-            items: [],
-            spreads: [],
-            moves: [],
-            teraTypes: [],
-            teammates: [],
-            counters: [],
-            months: [],
-
-            start: '',
-            end: '',
+        const chart = useTemplateRef('chart');
+        const addChartLine = function(line) {
+            chart.value.addLine(line);
         };
-    },
-    async created() {
-        const url = new URL(window.location);
 
-        const response = await fetch('/data' + url.pathname, {
-            credentials: 'same-origin',
-        });
-        const json = await response.json();
+        const start = ref('');
+        const end = ref('');
+        const goToAveraged = function() {
+            window.location.assign(`/battle-data/${start.value}-to-${end.value}/${format.value.identifier}/${rating.value}/pokemon/${pokemon.value.identifier}`);
+        };
 
-        if (!json.data) {
-            return;
-        }
+        const loadData = async function() {
+            const url = new URL(window.location);
 
-        const data = json.data;
+            const response = await fetch('/data' + url.pathname, {
+                credentials: 'same-origin',
+            });
+            const json = await response.json();
 
-        if (data.redirect) {
-            window.location.assign(data.redirect);
-            return;
-        }
+            if (!json.data) {
+                return;
+            }
 
-        this.isFirstLoadComplete = true;
+            const data = json.data;
 
-        document.title = data.title;
-        this.format = data.format;
-        this.versionGroup = data.versionGroup;
-        this.breadcrumbs = data.breadcrumbs;
-        this.prevMonth = data.prevMonth;
-        this.thisMonth = data.thisMonth;
-        this.nextMonth = data.nextMonth;
-        this.ratings = data.ratings;
-        this.rating = data.rating;
-        this.prevRank = data.prevRank;
-        this.nextRank = data.nextRank;
+            if (data.redirect) {
+                window.location.assign(data.redirect);
+                return;
+            }
 
-        this.pokemon = data.pokemon;
-        this.stats = data.stats;
-        this.rawCount = data.rawCount;
-        this.averageWeight = data.averageWeight;
-        this.viabilityCeiling = data.viabilityCeiling;
-        this.abilities = data.abilities;
-        this.items = data.items;
-        this.spreads = data.spreads;
-        this.moves = data.moves;
-        this.teraTypes = data.teraTypes;
-        this.teammates = data.teammates;
-        this.counters = data.counters;
-        this.months = data.months;
+            isFirstLoadComplete.value = true;
 
-        this.start = data.thisMonth.value;
-        this.end = data.thisMonth.value;
-    },
-    methods: {
-        addChartLine(line) {
-            this.$refs.chart.addLine(line);
-        },
-        goToAveraged() {
-            window.location.assign(`/battle-data/${this.start}-to-${this.end}/${this.format.identifier}/${this.rating}/pokemon/${this.pokemon.identifier}`);
-        },
+            document.title = data.title;
+            format.value = data.format;
+            versionGroup.value = data.versionGroup;
+            breadcrumbs.value = data.breadcrumbs;
+            prevMonth.value = data.prevMonth;
+            thisMonth.value = data.thisMonth;
+            nextMonth.value = data.nextMonth;
+            ratings.value = data.ratings;
+            rating.value = data.rating;
+            prevRank.value = data.prevRank;
+            nextRank.value = data.nextRank;
+
+            pokemon.value = data.pokemon;
+            stats.value = data.stats;
+            rawCount.value = data.rawCount;
+            averageWeight.value = data.averageWeight;
+            viabilityCeiling.value = data.viabilityCeiling;
+            abilities.value = data.abilities;
+            items.value = data.items;
+            spreads.value = data.spreads;
+            moves.value = data.moves;
+            teraTypes.value = data.teraTypes;
+            teammates.value = data.teammates;
+            counters.value = data.counters;
+            months.value = data.months;
+
+            start.value = data.thisMonth.value;
+            end.value = data.thisMonth.value;
+        };
+        loadData();
+
+        return {
+            isFirstLoadComplete,
+            format,
+            versionGroup,
+            breadcrumbs,
+            prevMonth,
+            thisMonth,
+            nextMonth,
+            ratings,
+            rating,
+            prevRank,
+            nextRank,
+            pokemon,
+            stats,
+            rawCount,
+            averageWeight,
+            viabilityCeiling,
+            abilities,
+            items,
+            spreads,
+            moves,
+            teraTypes,
+            teammates,
+            counters,
+            months,
+            addChartLine,
+            start,
+            end,
+            goToAveraged,
+        };
     },
 });
 
