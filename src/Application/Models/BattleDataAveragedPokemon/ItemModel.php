@@ -1,22 +1,21 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Application\Models\StatsAveragedPokemon;
+namespace Jp\Dex\Application\Models\BattleDataAveragedPokemon;
 
 use DateTimeImmutable;
 use Jp\Dex\Domain\BattleData\Moveset\Averaged\MovesetRatedAveragedItemRepositoryInterface;
-use Jp\Dex\Domain\Formats\FormatId;
-use Jp\Dex\Domain\Items\ItemNameRepositoryInterface;
-use Jp\Dex\Domain\Items\ItemRepositoryInterface;
+use Jp\Dex\Domain\Formats\Format;
+use Jp\Dex\Domain\Items\DexItemRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
+use Jp\Dex\Presentation\IntlFormatter;
 
 final readonly class ItemModel
 {
     public function __construct(
         private MovesetRatedAveragedItemRepositoryInterface $movesetRatedAveragedItemRepository,
-        private ItemNameRepositoryInterface $itemNameRepository,
-        private ItemRepositoryInterface $itemRepository,
+        private DexItemRepositoryInterface $dexItemRepository,
     ) {}
 
     /**
@@ -25,16 +24,17 @@ final readonly class ItemModel
     public function setData(
         DateTimeImmutable $start,
         DateTimeImmutable $end,
-        FormatId $formatId,
+        Format $format,
         int $rating,
         PokemonId $pokemonId,
         LanguageId $languageId,
+        IntlFormatter $formatter,
     ): array {
         // Get moveset rated averaged item records for these months.
         $movesetRatedAveragedItems = $this->movesetRatedAveragedItemRepository->getByMonthsAndFormatAndRatingAndPokemon(
             $start,
             $end,
-            $formatId,
+            $format->id,
             $rating,
             $pokemonId,
         );
@@ -45,21 +45,23 @@ final readonly class ItemModel
         foreach ($movesetRatedAveragedItems as $movesetRatedAveragedItem) {
             $itemId = $movesetRatedAveragedItem->itemId;
 
-            // Get this item's name.
-            $itemName = $this->itemNameRepository->getByLanguageAndItem(
-                $languageId,
+            $item = $this->dexItemRepository->getById(
+                $format->versionGroupId,
                 $itemId,
+                $languageId,
             );
-
-            // Get this item.
-            $item = $this->itemRepository->getById($itemId);
 
             $items[] = [
                 'identifier' => $item->identifier,
-                'name' => $itemName->name,
+                'name' => $item->name,
                 'percent' => $movesetRatedAveragedItem->percent,
+                'percentText' => $formatter->formatPercent($movesetRatedAveragedItem->percent),
             ];
         }
+
+        usort($items, function (array $a, array $b): int {
+            return $b['percent'] <=> $a['percent'];
+        });
 
         return $items;
     }

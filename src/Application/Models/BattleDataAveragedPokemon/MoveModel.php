@@ -1,22 +1,21 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Application\Models\StatsAveragedPokemon;
+namespace Jp\Dex\Application\Models\BattleDataAveragedPokemon;
 
 use DateTimeImmutable;
 use Jp\Dex\Domain\BattleData\Moveset\Averaged\MovesetRatedAveragedMoveRepositoryInterface;
-use Jp\Dex\Domain\Formats\FormatId;
+use Jp\Dex\Domain\Formats\Format;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Moves\MoveNameRepositoryInterface;
-use Jp\Dex\Domain\Moves\MoveRepositoryInterface;
+use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\PokemonId;
+use Jp\Dex\Presentation\IntlFormatter;
 
 final readonly class MoveModel
 {
     public function __construct(
         private MovesetRatedAveragedMoveRepositoryInterface $movesetRatedAveragedMoveRepository,
-        private MoveNameRepositoryInterface $moveNameRepository,
-        private MoveRepositoryInterface $moveRepository,
+        private DexMoveRepositoryInterface $dexMoveRepository,
     ) {}
 
     /**
@@ -25,16 +24,17 @@ final readonly class MoveModel
     public function setData(
         DateTimeImmutable $start,
         DateTimeImmutable $end,
-        FormatId $formatId,
+        Format $format,
         int $rating,
         PokemonId $pokemonId,
         LanguageId $languageId,
+        IntlFormatter $formatter,
     ): array {
         // Get moveset rated averaged move records for these months.
         $movesetRatedAveragedMoves = $this->movesetRatedAveragedMoveRepository->getByMonthsAndFormatAndRatingAndPokemon(
             $start,
             $end,
-            $formatId,
+            $format->id,
             $rating,
             $pokemonId,
         );
@@ -45,21 +45,23 @@ final readonly class MoveModel
         foreach ($movesetRatedAveragedMoves as $movesetRatedAveragedMove) {
             $moveId = $movesetRatedAveragedMove->moveId;
 
-            // Get this move's name.
-            $moveName = $this->moveNameRepository->getByLanguageAndMove(
-                $languageId,
+            $move = $this->dexMoveRepository->getById(
+                $format->versionGroupId,
                 $moveId,
+                $languageId,
             );
-
-            // Get this move.
-            $move = $this->moveRepository->getById($moveId);
 
             $moves[] = [
                 'identifier' => $move->identifier,
-                'name' => $moveName->name,
+                'name' => $move->name,
                 'percent' => $movesetRatedAveragedMove->percent,
+                'percentText' => $formatter->formatPercent($movesetRatedAveragedMove->percent),
             ];
         }
+
+        usort($moves, function (array $a, array $b): int {
+            return $b['percent'] <=> $a['percent'];
+        });
 
         return $moves;
     }

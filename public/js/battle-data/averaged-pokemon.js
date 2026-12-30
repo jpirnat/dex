@@ -19,20 +19,15 @@ const app = createApp({
             isFirstLoadComplete: false,
 
             format: {},
-            rating: 0,
-            pokemon: {},
-
+            versionGroup: {},
             breadcrumbs: [],
+            ratings: [],
+            rating: 0,
             startMonth: {},
             endMonth: {},
-            ratings: [],
 
-            versionGroup: {},
-            generation: {},
+            pokemon: {},
             stats: [],
-
-            showAbilities: true,
-            showItems: true,
             abilities: [],
             items: [],
             moves: [],
@@ -46,34 +41,33 @@ const app = createApp({
         });
         const json = await response.json();
 
-        this.isFirstLoadComplete = true;
-
         if (!json.data) {
             return;
         }
 
         const data = json.data;
 
-        this.format = data.format;
-        this.rating = data.rating;
-        this.pokemon = data.pokemon;
+        if (data.redirect) {
+            window.location.assign(data.redirect);
+            return;
+        }
 
+        this.isFirstLoadComplete = true;
+
+        document.title = data.title;
+        this.format = data.format;
+        this.versionGroup = data.versionGroup;
         this.breadcrumbs = data.breadcrumbs;
+        this.ratings = data.ratings;
+        this.rating = data.rating;
         this.startMonth = data.startMonth;
         this.endMonth = data.endMonth;
-        this.ratings = data.ratings;
 
-        this.versionGroup = data.versionGroup;
-        this.generation = data.generation;
+        this.pokemon = data.pokemon;
         this.stats = data.stats;
-
-        this.showAbilities = data.showAbilities;
-        this.showItems = data.showItems;
         this.abilities = data.abilities;
         this.items = data.items;
         this.moves = data.moves;
-
-        document.title = data.title;
     },
 });
 

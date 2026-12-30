@@ -1,22 +1,21 @@
 <?php
 declare(strict_types=1);
 
-namespace Jp\Dex\Application\Models\StatsAveragedPokemon;
+namespace Jp\Dex\Application\Models\BattleDataAveragedPokemon;
 
 use DateTimeImmutable;
-use Jp\Dex\Domain\Abilities\AbilityNameRepositoryInterface;
-use Jp\Dex\Domain\Abilities\AbilityRepositoryInterface;
+use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Moveset\Averaged\MovesetRatedAveragedAbilityRepositoryInterface;
-use Jp\Dex\Domain\Formats\FormatId;
+use Jp\Dex\Domain\Formats\Format;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
+use Jp\Dex\Presentation\IntlFormatter;
 
 final readonly class AbilityModel
 {
     public function __construct(
         private MovesetRatedAveragedAbilityRepositoryInterface $movesetRatedAveragedAbilityRepository,
-        private AbilityNameRepositoryInterface $abilityNameRepository,
-        private AbilityRepositoryInterface $abilityRepository,
+        private DexAbilityRepositoryInterface $dexAbilityRepository,
     ) {}
 
     /**
@@ -25,16 +24,17 @@ final readonly class AbilityModel
     public function setData(
         DateTimeImmutable $start,
         DateTimeImmutable $end,
-        FormatId $formatId,
+        Format $format,
         int $rating,
         PokemonId $pokemonId,
         LanguageId $languageId,
+        IntlFormatter $formatter,
     ): array {
         // Get moveset rated averaged ability records for these months.
         $movesetRatedAveragedAbilities = $this->movesetRatedAveragedAbilityRepository->getByMonthsAndFormatAndRatingAndPokemon(
             $start,
             $end,
-            $formatId,
+            $format->id,
             $rating,
             $pokemonId,
         );
@@ -45,21 +45,23 @@ final readonly class AbilityModel
         foreach ($movesetRatedAveragedAbilities as $movesetRatedAveragedAbility) {
             $abilityId = $movesetRatedAveragedAbility->abilityId;
 
-            // Get this ability's name.
-            $abilityName = $this->abilityNameRepository->getByLanguageAndAbility(
-                $languageId,
+            $ability = $this->dexAbilityRepository->getById(
+                $format->versionGroupId,
                 $abilityId,
+                $languageId,
             );
 
-            // Get this ability.
-            $ability = $this->abilityRepository->getById($abilityId);
-
             $abilities[] = [
-                'identifier' => $ability->identifier,
-                'name' => $abilityName->name,
+                'identifier' => $ability['identifier'],
+                'name' => $ability['name'],
                 'percent' => $movesetRatedAveragedAbility->percent,
+                'percentText' => $formatter->formatPercent($movesetRatedAveragedAbility->percent),
             ];
         }
+
+        usort($abilities, function (array $a, array $b): int {
+            return $b['percent'] <=> $a['percent'];
+        });
 
         return $abilities;
     }

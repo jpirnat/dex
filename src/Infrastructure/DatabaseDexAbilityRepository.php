@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Infrastructure;
 
+use Jp\Dex\Domain\Abilities\AbilityId;
 use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\Abilities\Flags\AbilityFlagId;
 use Jp\Dex\Domain\Languages\LanguageId;
@@ -14,6 +15,47 @@ final readonly class DatabaseDexAbilityRepository implements DexAbilityRepositor
     public function __construct(
         private PDO $db,
     ) {}
+
+    /**
+     * Get a dex ability by its id.
+     * This method is used to get data for the dex ability page.
+     */
+    public function getById(
+        VersionGroupId $versionGroupId,
+        AbilityId $abilityId,
+        LanguageId $languageId,
+    ): array {
+        $stmt = $this->db->prepare(
+            'SELECT
+                `a`.`identifier`,
+                COALESCE(`ad`.`name`, `an`.`name`) AS `name`,
+                `ad`.`description`
+            FROM `vg_abilities` AS `va`
+            INNER JOIN `abilities` AS `a`
+                ON `va`.`ability_id` = `a`.`id`
+            INNER JOIN `ability_names` AS `an`
+                ON `va`.`ability_id` = `an`.`ability_id`
+            LEFT JOIN `ability_descriptions` AS `ad`
+                ON `va`.`version_group_id` = `ad`.`version_group_id`
+                AND `va`.`ability_id` = `ad`.`ability_id`
+                AND `an`.`language_id` = `ad`.`language_id`
+            WHERE `va`.`version_group_id` = :version_group_id
+                AND `a`.`id` = :ability_id
+                AND `an`.`language_id` = :language_id
+            LIMIT 1'
+        );
+        $stmt->bindValue(':version_group_id', $versionGroupId->value, PDO::PARAM_INT);
+        $stmt->bindValue(':ability_id', $abilityId->value, PDO::PARAM_INT);
+        $stmt->bindValue(':language_id', $languageId->value, PDO::PARAM_INT);
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return [
+            'identifier' => $result['identifier'],
+            'name' => $result['name'],
+            'description' => $result['description'] ?? '-',
+        ];
+    }
 
     /**
      * Get the dex abilities available in this version group.

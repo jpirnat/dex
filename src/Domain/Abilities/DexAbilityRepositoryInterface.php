@@ -10,6 +10,16 @@ use Jp\Dex\Domain\Versions\VersionGroupId;
 interface DexAbilityRepositoryInterface
 {
     /**
+     * Get a dex ability by its id.
+     * This method is used to get data for the dex ability page.
+     */
+    public function getById(
+        VersionGroupId $versionGroupId,
+        AbilityId $abilityId,
+        LanguageId $languageId,
+    ): array;
+
+    /**
      * Get the dex abilities available in this version group.
      * This method is used to get data for the dex abilities page.
      *

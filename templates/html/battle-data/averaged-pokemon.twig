@@ -29,7 +29,7 @@
         <div class="dex-pokemon__sprite-and-base-stats">
             <div class="dex-pokemon__sprite-and-types">
                 <img v-if="pokemon.sprite" :src="'/images/pokemon/sprites/' + pokemon.sprite"
-                    class="dex-pokemon__sprite"
+                    class="dex-pokemon__sprite" :alt="pokemon.name"
                 />
                 <div>
                     <dex-type-link v-for="t in pokemon.types" :key="t.identifier"
@@ -83,17 +83,17 @@
 
         <nav class="quick-links">
             <ul>
-                <li v-if="showAbilities"><a href="#abilities">Abilities</a></li>
-                <li v-if="showItems"><a href="#items">Items</a></li>
+                <li v-if="versionGroup.hasAbilities"><a href="#abilities">Abilities</a></li>
+                <li v-if="versionGroup.hasHeldItems"><a href="#items">Items</a></li>
                 <li><a href="#moves">Moves</a></li>
             </ul>
         </nav>
 
-        <averaged-pokemon-abilities v-if="showAbilities" id="abilities"
+        <averaged-pokemon-abilities v-if="versionGroup.hasAbilities" id="abilities"
             :abilities="abilities"
         ></averaged-pokemon-abilities>
 
-        <averaged-pokemon-items v-if="showItems" id="items"
+        <averaged-pokemon-items v-if="versionGroup.hasHeldItems" id="items"
             :items="items"
         ></averaged-pokemon-items>
 

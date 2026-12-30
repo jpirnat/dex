@@ -3,18 +3,14 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Presentation;
 
-use DateTimeImmutable;
 use Jp\Dex\Application\Models\AveragedPokemonModel;
-use Jp\Dex\Domain\Types\DexType;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 
 final readonly class AveragedPokemonView
 {
     public function __construct(
-        private AveragedPokemonModel $averagedPokemonModel,
-        private IntlFormatterFactory $formatterFactory,
-        private MonthControlFormatter $monthControlFormatter,
+        private AveragedPokemonModel $model,
     ) {}
 
     /**
@@ -22,124 +18,23 @@ final readonly class AveragedPokemonView
      */
     public function getData(): ResponseInterface
     {
-        $start = $this->averagedPokemonModel->start;
-        $end = $this->averagedPokemonModel->end;
-        $format = $this->averagedPokemonModel->format;
-        $rating = $this->averagedPokemonModel->rating;
-        $pokemon = $this->averagedPokemonModel->pokemon;
+        return new JsonResponse(['data' => [
+            'redirect' => $this->model->redirect,
 
-        $formatter = $this->formatterFactory->createFor(
-            $this->averagedPokemonModel->languageId
-        );
+            'title' => $this->model->title,
+            'format' => $this->model->format,
+            'versionGroup' => $this->model->versionGroup,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'ratings' => $this->model->ratings,
+            'rating' => $this->model->rating,
+            'startMonth' => $this->model->startMonth,
+            'endMonth' => $this->model->endMonth,
 
-        // Get the start and end months.
-        $startMonth = new DateTimeImmutable("$start-01");
-        $endMonth   = new DateTimeImmutable("$end-01");
-        $startMonth = $this->monthControlFormatter->format($startMonth, $formatter);
-        $endMonth   = $this->monthControlFormatter->format($endMonth,   $formatter);
-
-        // Get miscellaneous Pokémon data.
-        $pokemonModel = $this->averagedPokemonModel->pokemonModel;
-        $dexPokemon = $pokemonModel->pokemon;
-        $stats = $pokemonModel->stats;
-        $versionGroup = $this->averagedPokemonModel->versionGroup;
-
-        // Get abilities.
-        $abilitiesData = $this->averagedPokemonModel->abilities;
-        $abilities = [];
-        foreach ($abilitiesData as $ability) {
-            $abilities[] = [
-                'identifier' => $ability['identifier'],
-                'name' => $ability['name'],
-                'percent' => $ability['percent'],
-                'percentText' => $formatter->formatPercent($ability['percent']),
-            ];
-        }
-
-        // Get items.
-        $itemsData = $this->averagedPokemonModel->items;
-        $items = [];
-        foreach ($itemsData as $item) {
-            $items[] = [
-                'identifier' => $item['identifier'],
-                'name' => $item['name'],
-                'percent' => $item['percent'],
-                'percentText' => $formatter->formatPercent($item['percent']),
-            ];
-        }
-
-        // Get moves.
-        $movesData = $this->averagedPokemonModel->moves;
-        $moves = [];
-        foreach ($movesData as $move) {
-            $moves[] = [
-                'identifier' => $move['identifier'],
-                'name' => $move['name'],
-                'percent' => $move['percent'],
-                'percentText' => $formatter->formatPercent($move['percent']),
-            ];
-        }
-
-        $sortByPercent = function (array $a, array $b): int {
-            return $b['percent'] <=> $a['percent'];
-        };
-        usort($abilities, $sortByPercent);
-        usort($items, $sortByPercent);
-        usort($moves, $sortByPercent);
-
-
-        // Navigation breadcrumbs.
-        $formatIdentifier = $format->identifier;
-        $breadcrumbs = [[
-            'url' => '/battle-data',
-            'text' => 'Battle Data',
-        ], [
-            'text' => 'Formats',
-        ], [
-            'url' => "/battle-data/$start-to-$end/$formatIdentifier/$rating",
-            'text' => $format->name,
-        ], [
-            'text' => $dexPokemon->name,
-        ]];
-
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Battle Data - ' . $startMonth['name'] . ' through '
-                    . $endMonth['name'] . ' ' . $format->name . ' - ' . $dexPokemon->name,
-                'format' => [
-                    'identifier' => $format->identifier,
-                    'smogonGenerationIdentifier' => $format->smogonGenerationIdentifier,
-                    'smogonFormatIdentifier' => $format->smogonFormatIdentifier,
-                    'fieldSize' => $format->fieldSize,
-                ],
-                'rating' => $rating,
-                'pokemon' => [
-                    'identifier' => $dexPokemon->identifier,
-                    'name' => $dexPokemon->name,
-                    'sprite' => $dexPokemon->sprite,
-                    'types' => DexType::asArray($dexPokemon->types),
-                    'baseStats' => $dexPokemon->baseStats,
-                    'bst' => $dexPokemon->bst,
-                    'smogonDexIdentifier' => $pokemon->smogonDexIdentifier,
-                ],
-                'stats' => $stats,
-
-                'breadcrumbs' => $breadcrumbs,
-                'startMonth' => $startMonth,
-                'endMonth' => $endMonth,
-                'ratings' => $this->averagedPokemonModel->ratings,
-
-                'versionGroup' => [
-                    'identifier' => $versionGroup->identifier,
-                ],
-
-                // The main data.
-                'showAbilities' => $versionGroup->hasAbilities,
-                'showItems' => $versionGroup->id->hasHeldItems(),
-                'abilities' => $abilities,
-                'items' => $items,
-                'moves' => $moves,
-            ]
-        ]);
+            'pokemon' => $this->model->pokemon,
+            'stats' => $this->model->stats,
+            'abilities' => $this->model->abilities,
+            'items' => $this->model->items,
+            'moves' => $this->model->moves,
+        ]]);
     }
 }

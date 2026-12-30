@@ -38,9 +38,9 @@ final class BattleDataPokemonModel
     private(set) array $format = [];
     private(set) array $versionGroup = [];
     private(set) array $breadcrumbs = [];
-    private(set) array $prevMonth = [];
+    private(set) ?array $prevMonth = null;
     private(set) array $thisMonth = [];
-    private(set) array $nextMonth = [];
+    private(set) ?array $nextMonth = null;
     /** @var int[] $ratings */
     private(set) array $ratings = [];
     private(set) int $rating = 0;
@@ -63,12 +63,12 @@ final class BattleDataPokemonModel
 
     public function __construct(
         private readonly FormatRepositoryInterface $formatRepository,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly PokemonRepositoryInterface $pokemonRepository,
         private readonly ExpandedDexPokemonRepositoryInterface $expandedDexPokemonRepository,
         private readonly DateModel $dateModel,
         private readonly IntlFormatterFactory $formatterFactory,
         private readonly MonthControlFormatter $monthFormatter,
-        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly RatingQueriesInterface $ratingQueries,
         private readonly BattleDataUsagePokemonRepositoryInterface $battleDataUsagePokemonRepository,
         private readonly DexStatRepositoryInterface $dexStatRepository,
@@ -119,7 +119,6 @@ final class BattleDataPokemonModel
         $this->counters = [];
         $this->months = [];
 
-        // Get the format.
         try {
             $format = $this->formatRepository->getByIdentifier(
                 $formatIdentifier,
