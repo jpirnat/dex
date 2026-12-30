@@ -36,28 +36,21 @@ const app = createApp({
             isFirstLoadComplete: false,
 
             format: {},
-            rating: 0,
-            pokemon: {},
-
+            versionGroup: {},
             breadcrumbs: [],
             prevMonth: {},
             thisMonth: {},
             nextMonth: {},
             ratings: [],
+            rating: 0,
             prevRank: {},
-            thisRank: {},
             nextRank: {},
 
-            versionGroup: {},
-            generation: {},
+            pokemon: {},
             stats: [],
             rawCount: null,
             averageWeight: null,
             viabilityCeiling: null,
-
-            showAbilities: false,
-            showItems: false,
-            showTeraTypes: false,
             abilities: [],
             items: [],
             spreads: [],
@@ -65,7 +58,6 @@ const app = createApp({
             teraTypes: [],
             teammates: [],
             counters: [],
-
             months: [],
 
             start: '',
@@ -80,37 +72,36 @@ const app = createApp({
         });
         const json = await response.json();
 
-        this.isFirstLoadComplete = true;
-
         if (!json.data) {
             return;
         }
 
         const data = json.data;
 
-        this.format = data.format;
-        this.rating = data.rating;
-        this.pokemon = data.pokemon;
+        if (data.redirect) {
+            window.location.assign(data.redirect);
+            return;
+        }
 
+        this.isFirstLoadComplete = true;
+
+        document.title = data.title;
+        this.format = data.format;
+        this.versionGroup = data.versionGroup;
         this.breadcrumbs = data.breadcrumbs;
         this.prevMonth = data.prevMonth;
         this.thisMonth = data.thisMonth;
         this.nextMonth = data.nextMonth;
         this.ratings = data.ratings;
+        this.rating = data.rating;
         this.prevRank = data.prevRank;
-        this.thisRank = data.thisRank;
         this.nextRank = data.nextRank;
 
-        this.versionGroup = data.versionGroup;
-        this.generation = data.generation;
+        this.pokemon = data.pokemon;
         this.stats = data.stats;
         this.rawCount = data.rawCount;
         this.averageWeight = data.averageWeight;
         this.viabilityCeiling = data.viabilityCeiling;
-
-        this.showAbilities = data.showAbilities;
-        this.showItems = data.showItems;
-        this.showTeraTypes = data.showTeraTypes;
         this.abilities = data.abilities;
         this.items = data.items;
         this.spreads = data.spreads;
@@ -118,13 +109,10 @@ const app = createApp({
         this.teraTypes = data.teraTypes;
         this.teammates = data.teammates;
         this.counters = data.counters;
-
         this.months = data.months;
 
         this.start = data.thisMonth.value;
         this.end = data.thisMonth.value;
-
-        document.title = data.title;
     },
     methods: {
         addChartLine(line) {

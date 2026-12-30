@@ -4,98 +4,85 @@ declare(strict_types=1);
 namespace Jp\Dex\Application\Models\BattleDataPokemon;
 
 use DateTimeImmutable;
-use DateTimeInterface;
 use Jp\Dex\Application\Models\DateModel;
-use Jp\Dex\Domain\Abilities\BattleDataPokemonAbility;
 use Jp\Dex\Domain\Abilities\BattleDataPokemonAbilityRepositoryInterface;
-use Jp\Dex\Domain\BattleData\Moveset\MovesetPokemon;
 use Jp\Dex\Domain\BattleData\Moveset\MovesetPokemonRepositoryInterface;
-use Jp\Dex\Domain\BattleData\Moveset\MovesetRatedPokemon;
 use Jp\Dex\Domain\BattleData\Moveset\MovesetRatedPokemonRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Usage\RatingQueriesInterface;
 use Jp\Dex\Domain\BattleData\Usage\UsageRatedQueriesInterface;
-use Jp\Dex\Domain\Counters\BattleDataPokemonCounter;
 use Jp\Dex\Domain\Counters\BattleDataPokemonCounterRepositoryInterface;
-use Jp\Dex\Domain\Formats\Format;
 use Jp\Dex\Domain\Formats\FormatNotFoundException;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
-use Jp\Dex\Domain\Items\BattleDataPokemonItem;
 use Jp\Dex\Domain\Items\BattleDataPokemonItemRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Moves\BattleDataPokemonMove;
 use Jp\Dex\Domain\Moves\BattleDataPokemonMoveRepositoryInterface;
-use Jp\Dex\Domain\Pokemon\Pokemon;
+use Jp\Dex\Domain\Pokemon\ExpandedDexPokemonRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\PokemonNotFoundException;
 use Jp\Dex\Domain\Pokemon\PokemonRepositoryInterface;
-use Jp\Dex\Domain\Teammates\BattleDataPokemonTeammate;
+use Jp\Dex\Domain\Pokemon\VgPokemonNotFoundException;
+use Jp\Dex\Domain\Stats\DexStatRepositoryInterface;
 use Jp\Dex\Domain\Teammates\BattleDataPokemonTeammateRepositoryInterface;
-use Jp\Dex\Domain\Types\BattleDataPokemonTeraType;
 use Jp\Dex\Domain\Types\BattleDataPokemonTeraTypeRepositoryInterface;
+use Jp\Dex\Domain\Types\DexType;
 use Jp\Dex\Domain\Usage\BattleDataUsagePokemonRepositoryInterface;
-use Jp\Dex\Domain\Versions\VersionGroup;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
+use Jp\Dex\Presentation\IntlFormatterFactory;
+use Jp\Dex\Presentation\MonthControlFormatter;
 
 final class BattleDataPokemonModel
 {
-    private(set) string $month;
-    private(set) Format $format;
-    private(set) int $rating;
-    private(set) Pokemon $pokemon;
-    private(set) LanguageId $languageId;
+    private(set) string $redirect = '';
 
+    private(set) string $title = '';
+    private(set) array $format = [];
+    private(set) array $versionGroup = [];
+    private(set) array $breadcrumbs = [];
+    private(set) array $prevMonth = [];
+    private(set) array $thisMonth = [];
+    private(set) array $nextMonth = [];
     /** @var int[] $ratings */
     private(set) array $ratings = [];
-
+    private(set) int $rating = 0;
     private(set) ?array $prevRank = null;
-    private(set) ?array $thisRank = null;
     private(set) ?array $nextRank = null;
 
-    private(set) ?MovesetPokemon $movesetPokemon;
-    private(set) ?MovesetRatedPokemon $movesetRatedPokemon;
-    private(set) VersionGroup $versionGroup;
-
-    /** @var BattleDataPokemonAbility[] $abilities */
+    private(set) array $pokemon = [];
+    private(set) array $stats = [];
+    private(set) ?int $rawCount = null;
+    private(set) ?float $averageWeight = null;
+    private(set) ?int $viabilityCeiling = null;
     private(set) array $abilities = [];
-
-    /** @var BattleDataPokemonItem[] $items */
     private(set) array $items = [];
-
-    /** @var BattleDataPokemonMove[] $moves */
+    private(set) array $spreads = [];
     private(set) array $moves = [];
-
-    /** @var BattleDataPokemonTeraType[] $teraTypes */
     private(set) array $teraTypes = [];
-
-    /** @var BattleDataPokemonTeammate[] $teammates */
     private(set) array $teammates = [];
-
-    /** @var BattleDataPokemonCounter[] $counters */
     private(set) array $counters = [];
-
-    /** @var DateTimeInterface[] $months */
     private(set) array $months = [];
 
-
     public function __construct(
-        private(set) readonly DateModel $dateModel,
         private readonly FormatRepositoryInterface $formatRepository,
         private readonly PokemonRepositoryInterface $pokemonRepository,
+        private readonly ExpandedDexPokemonRepositoryInterface $expandedDexPokemonRepository,
+        private readonly DateModel $dateModel,
+        private readonly IntlFormatterFactory $formatterFactory,
+        private readonly MonthControlFormatter $monthFormatter,
+        private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly RatingQueriesInterface $ratingQueries,
         private readonly BattleDataUsagePokemonRepositoryInterface $battleDataUsagePokemonRepository,
-        private readonly VersionGroupRepositoryInterface $vgRepository,
+        private readonly DexStatRepositoryInterface $dexStatRepository,
         private readonly MovesetPokemonRepositoryInterface $movesetPokemonRepository,
         private readonly MovesetRatedPokemonRepositoryInterface $movesetRatedPokemonRepository,
-        private(set) readonly PokemonModel $pokemonModel,
         private readonly BattleDataPokemonAbilityRepositoryInterface $abilityRepository,
         private readonly BattleDataPokemonItemRepositoryInterface $itemRepository,
-        private(set) readonly SpreadModel $spreadModel,
+        private readonly SpreadModel $spreadModel,
         private readonly BattleDataPokemonMoveRepositoryInterface $moveRepository,
         private readonly BattleDataPokemonTeraTypeRepositoryInterface $teraTypeRepository,
         private readonly BattleDataPokemonTeammateRepositoryInterface $teammateRepository,
         private readonly BattleDataPokemonCounterRepositoryInterface $counterRepository,
         private readonly UsageRatedQueriesInterface $usageRatedQueries,
     ) {}
-
 
     /**
      * Set data for the battle data Pokémon page.
@@ -107,161 +94,259 @@ final class BattleDataPokemonModel
         string $pokemonIdentifier,
         LanguageId $languageId,
     ): void {
-        $this->month = $month;
-        $this->rating = $rating;
-        $this->languageId = $languageId;
+        $this->redirect = '';
+        $this->title = '';
+        $this->format = [];
+        $this->versionGroup = [];
+        $this->breadcrumbs = [];
+        $this->prevMonth = [];
+        $this->thisMonth = [];
+        $this->nextMonth = [];
+        $this->ratings = [];
+        $this->rating = 0;
+
+        $this->pokemon = [];
+        $this->stats = [];
+        $this->rawCount = null;
+        $this->averageWeight = null;
+        $this->viabilityCeiling = null;
+        $this->abilities = [];
+        $this->items = [];
+        $this->spreads = [];
+        $this->moves = [];
+        $this->teraTypes = [];
+        $this->teammates = [];
+        $this->counters = [];
+        $this->months = [];
 
         // Get the format.
         try {
-            $this->format = $this->formatRepository->getByIdentifier(
+            $format = $this->formatRepository->getByIdentifier(
                 $formatIdentifier,
                 $languageId,
             );
         } catch (FormatNotFoundException) {
+            $this->redirect = "/battle-data/$month";
             return;
         }
 
-        // Get the previous month and the next month.
-        $this->dateModel->setMonthAndFormat($month, $this->format->id);
-        $thisMonth = $this->dateModel->thisMonth;
-        $prevMonth = $this->dateModel->prevMonth;
-
-        // Get the Pokémon.
         try {
-            $this->pokemon = $this->pokemonRepository->getByIdentifier($pokemonIdentifier);
+            $versionGroup = $this->vgRepository->getById($format->versionGroupId);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return; // This shouldn't happen.
+        }
+
+        try {
+            $pokemon = $this->pokemonRepository->getByIdentifier($pokemonIdentifier);
         } catch (PokemonNotFoundException) {
+            $this->redirect = "/battle-data/$month/$format->identifier/$rating";
             return;
         }
 
-        // Get the ratings for this month.
+        try {
+            $expandedDexPokemon = $this->expandedDexPokemonRepository->getById(
+                $format->versionGroupId,
+                $pokemon->id,
+                $languageId,
+            );
+        } catch (VgPokemonNotFoundException) {
+            $this->redirect = "/battle-data/$month/$format->identifier/$rating";
+            return;
+        }
+
+        $this->dateModel->setMonthAndFormat($month, $format->id);
+        $prevMonth = $this->dateModel->prevMonth;
+        $thisMonth = $this->dateModel->thisMonth;
+        $nextMonth = $this->dateModel->nextMonth;
+
+        $formatter = $this->formatterFactory->createFor($languageId);
+        $this->prevMonth = $this->monthFormatter->format($prevMonth, $formatter);
+        $this->thisMonth = $this->monthFormatter->format($thisMonth, $formatter);
+        $this->nextMonth = $this->monthFormatter->format($nextMonth, $formatter);
+
+        $this->title = 'Porydex - Battle Data - ' . $this->thisMonth['name'] . ' '
+            . $format->name . ' - ' . $expandedDexPokemon->name;
+
+        $this->format = [
+            'identifier' => $format->identifier,
+            'smogonGenerationIdentifier' => $format->smogonGenerationIdentifier,
+            'smogonFormatIdentifier' => $format->smogonFormatIdentifier,
+            'fieldSize' => $format->fieldSize,
+        ];
+
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+            'hasAbilities' => $versionGroup->hasAbilities,
+            'hasHeldItems' => $versionGroup->id->hasHeldItems(),
+            'hasTeraTypes' => $versionGroup->id->hasTeraTypes(),
+        ];
+
+        $this->breadcrumbs = [[
+            'url' => '/battle-data',
+            'text' => 'Battle Data',
+        ], [
+            'url' => "/battle-data/$month",
+            'text' => $this->thisMonth['name'],
+        ], [
+            'url' => "/battle-data/$month/$format->identifier/$rating",
+            'text' => $format->name,
+        ], [
+            'text' => $expandedDexPokemon->name,
+        ]];
+
         $this->ratings = $this->ratingQueries->getByMonthAndFormat(
             $thisMonth,
-            $this->format->id,
+            $format->id,
         );
+        $this->rating = $rating;
 
-        // Get the previous and next ranked Pokémon.
-        $this->thisRank = $this->battleDataUsagePokemonRepository->getByPokemon(
+        $thisRank = $this->battleDataUsagePokemonRepository->getByPokemon(
             $thisMonth,
-            $this->format->id,
+            $format->id,
             $rating,
-            $this->pokemon->id,
+            $pokemon->id,
             $languageId,
         );
+        if (!$thisRank) {
+            $this->redirect = "/battle-data/$month/$format->identifier/$rating";
+            return;
+        }
         $this->prevRank = $this->battleDataUsagePokemonRepository->getByRank(
             $thisMonth,
-            $this->format->id,
+            $format->id,
             $rating,
-            $this->thisRank['rank'] - 1,
+            $thisRank['rank'] - 1,
             $languageId,
         );
         $this->nextRank = $this->battleDataUsagePokemonRepository->getByRank(
             $thisMonth,
-            $this->format->id,
+            $format->id,
             $rating,
-            $this->thisRank['rank'] + 1,
+            $thisRank['rank'] + 1,
             $languageId,
         );
 
+        $this->pokemon = [
+            'identifier' => $expandedDexPokemon->identifier,
+            'name' => $expandedDexPokemon->name,
+            'sprite' => $expandedDexPokemon->sprite,
+            'types' => DexType::asArray($expandedDexPokemon->types),
+            'baseStats' => $expandedDexPokemon->baseStats,
+            'bst' => $expandedDexPokemon->bst,
+            'smogonDexIdentifier' => $pokemon->smogonDexIdentifier,
+        ];
 
-        // Get Pokémon data.
-        $this->pokemonModel->setData(
-            $this->format->versionGroupId,
-            $this->pokemon->id,
+        $this->stats = $this->dexStatRepository->getByVersionGroup(
+            $versionGroup->id,
             $languageId,
         );
 
-        // Get the format's version group.
-        $this->versionGroup = $this->vgRepository->getById($this->format->versionGroupId);
-
-        // Get the moveset Pokémon record.
-        $this->movesetPokemon = $this->movesetPokemonRepository->getByMonthAndFormatAndPokemon(
+        $movesetPokemon = $this->movesetPokemonRepository->getByMonthAndFormatAndPokemon(
             $thisMonth,
-            $this->format->id,
-            $this->pokemon->id,
+            $format->id,
+            $pokemon->id,
         );
-
-        // Get moveset rated Pokémon record.
-        $this->movesetRatedPokemon = $this->movesetRatedPokemonRepository->getByMonthAndFormatAndRatingAndPokemon(
+        $movesetRatedPokemon = $this->movesetRatedPokemonRepository->getByMonthAndFormatAndRatingAndPokemon(
             $thisMonth,
-            $this->format->id,
+            $format->id,
             $rating,
-            $this->pokemon->id,
+            $pokemon->id,
         );
+        $this->rawCount = $movesetPokemon?->rawCount;
+        $this->averageWeight = $movesetRatedPokemon?->averageWeight;
+        $this->viabilityCeiling = $movesetPokemon?->viabilityCeiling;
 
-        // Get ability data.
-        $this->abilities = $this->abilityRepository->getByMonth(
-            $thisMonth,
-            $prevMonth,
-            $this->format->id,
-            $rating,
-            $this->pokemon->id,
-            $languageId,
-        );
-
-        // Get item data.
-        $this->items = $this->itemRepository->getByMonth(
+        $abilities = $this->abilityRepository->getByMonth(
             $thisMonth,
             $prevMonth,
-            $this->format->id,
+            $format->id,
             $rating,
-            $this->pokemon->id,
-            $this->format->versionGroupId,
+            $pokemon->id,
             $languageId,
         );
-
-        // Get spread data.
-        $this->spreadModel->setData(
-            DateTimeImmutable::createFromInterface($thisMonth),
-            $this->format,
-            $rating,
-            $this->pokemon->id,
-            $languageId,
-        );
-
-        // Get move data.
-        $this->moves = $this->moveRepository->getByMonth(
-            $thisMonth,
-            $prevMonth,
-            $this->format->id,
-            $rating,
-            $this->pokemon->id,
-            $this->format->versionGroupId,
-            $languageId,
-        );
-
-        // Get Tera type data.
-        if ($this->format->versionGroupId->hasTeraTypes()) {
-            $this->teraTypes = $this->teraTypeRepository->getByMonth(
-                $thisMonth,
-                $prevMonth,
-                $this->format->id,
-                $rating,
-                $this->pokemon->id,
-                $languageId,
-            );
+        foreach ($abilities as $ability) {
+            $this->abilities[] = $ability->toArray($formatter);
         }
 
-        // Get teammate data.
-        $this->teammates = $this->teammateRepository->getByMonth(
+        $items = $this->itemRepository->getByMonth(
             $thisMonth,
-            $this->format->id,
+            $prevMonth,
+            $format->id,
             $rating,
-            $this->pokemon->id,
+            $pokemon->id,
+            $format->versionGroupId,
             $languageId,
         );
+        foreach ($items as $item) {
+            $this->items[] = $item->toArray($formatter);
+        }
 
-        // Get counter data.
-        $this->counters = $this->counterRepository->getByMonth(
-            $thisMonth,
-            $this->format->id,
+        $this->spreads = $this->spreadModel->getSpreads(
+            DateTimeImmutable::createFromInterface($thisMonth),
+            $format,
             $rating,
-            $this->pokemon->id,
+            $pokemon->id,
+            $expandedDexPokemon,
+            $languageId,
+            $formatter,
+        );
+
+        $moves = $this->moveRepository->getByMonth(
+            $thisMonth,
+            $prevMonth,
+            $format->id,
+            $rating,
+            $pokemon->id,
+            $format->versionGroupId,
             $languageId,
         );
+        foreach ($moves as $move) {
+            $this->moves[] = $move->toArray($formatter, $versionGroup->id);
+        }
 
-        $this->months = $this->usageRatedQueries->getMonthsWithData(
-            $this->format->id,
+        if ($format->versionGroupId->hasTeraTypes()) {
+            $teraTypes = $this->teraTypeRepository->getByMonth(
+                $thisMonth,
+                $prevMonth,
+                $format->id,
+                $rating,
+                $pokemon->id,
+                $languageId,
+            );
+            foreach ($teraTypes as $teraType) {
+                $this->teraTypes[] = $teraType->toArray($formatter);
+            }
+        }
+
+        $teammates = $this->teammateRepository->getByMonth(
+            $thisMonth,
+            $format->id,
+            $rating,
+            $pokemon->id,
+            $languageId,
+        );
+        foreach ($teammates as $teammate) {
+            $this->teammates[] = $teammate->toArray($formatter);
+        }
+
+        $counters = $this->counterRepository->getByMonth(
+            $thisMonth,
+            $format->id,
+            $rating,
+            $pokemon->id,
+            $languageId,
+        );
+        foreach ($counters as $counter) {
+            $this->counters[] = $counter->toArray($formatter);
+        }
+
+        $months = $this->usageRatedQueries->getMonthsWithData(
+            $format->id,
             $rating,
         );
+        foreach ($months as $m) {
+            $this->months[] = $this->monthFormatter->format($m, $formatter);
+        }
     }
 }

@@ -7,37 +7,35 @@ use DateTimeImmutable;
 use Jp\Dex\Domain\Calculators\StatCalculator;
 use Jp\Dex\Domain\Formats\Format;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
+use Jp\Dex\Domain\Pokemon\ExpandedDexPokemon;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 use Jp\Dex\Domain\Spreads\BattleDataPokemonSpreadRepositoryInterface;
 use Jp\Dex\Domain\Stats\StatId;
 use Jp\Dex\Domain\Stats\StatRepositoryInterface;
 use Jp\Dex\Domain\Stats\StatValue;
 use Jp\Dex\Domain\Stats\StatValueContainer;
+use Jp\Dex\Presentation\IntlFormatter;
 
-final class SpreadModel
+final readonly class SpreadModel
 {
-    private(set) array $spreads = [];
-
-
     public function __construct(
-        private readonly BattleDataPokemonSpreadRepositoryInterface $spreadRepository,
-        private readonly StatRepositoryInterface $statRepository,
-        private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
-        private readonly StatCalculator $statCalculator,
+        private BattleDataPokemonSpreadRepositoryInterface $spreadRepository,
+        private StatRepositoryInterface $statRepository,
+        private StatCalculator $statCalculator,
     ) {}
 
-
     /**
-     * Get stat and spread data for the stats Pokémon page.
+     * Get spread data for the battle data Pokémon page.
      */
-    public function setData(
+    public function getSpreads(
         DateTimeImmutable $month,
         Format $format,
         int $rating,
         PokemonId $pokemonId,
+        ExpandedDexPokemon $pokemon,
         LanguageId $languageId,
-    ): void {
+        IntlFormatter $formatter,
+    ): array {
         $generationId = $format->generationId;
 
         $stats = $this->statRepository->getByVersionGroup(
@@ -49,13 +47,6 @@ final class SpreadModel
             $month,
             $format->id,
             $rating,
-            $pokemonId,
-            $languageId,
-        );
-
-        // Get the Pokémon's base stats.
-        $pokemon = $this->dexPokemonRepository->getById(
-            $format->versionGroupId,
             $pokemonId,
             $languageId,
         );
@@ -73,7 +64,7 @@ final class SpreadModel
         $speed = new StatId(StatId::SPEED);
 
         // Calculate the Pokémon's stats for each spread.
-        $this->spreads = [];
+        $returnSpreads = [];
         foreach ($spreads as $spread) {
             $evSpread = $spread->evs;
             $increasedStatId = $spread->increasedStatId;
@@ -144,14 +135,16 @@ final class SpreadModel
                 $finalStats[$identifier] = $statSpread->get($stat->id)->value;
             }
 
-            $this->spreads[] = [
+            $returnSpreads[] = [
                 'nature' => $spread->natureName,
                 'increasedStat' => $increasedStat,
                 'decreasedStat' => $decreasedStat,
                 'evs' => $evs,
-                'percent' => $spread->percent,
+                'percent' => $formatter->formatPercent($spread->percent),
                 'stats' => $finalStats,
             ];
         }
+
+        return $returnSpreads;
     }
 }

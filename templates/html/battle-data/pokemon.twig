@@ -108,8 +108,8 @@
             </table>
         </div>
 
-        <div v-if="format.smogonDexIdentifier && pokemon.smogonDexIdentifier">
-            <a :href="'https://www.smogon.com/dex/' + generation.smogonDexIdentifier + '/pokemon/' + pokemon.smogonDexIdentifier + '/' + format.smogonDexIdentifier + '/'"
+        <div v-if="format.smogonGenerationIdentifier && pokemon.smogonDexIdentifier && format.smogonFormatIdentifier">
+            <a :href="'https://www.smogon.com/dex/' + format.smogonGenerationIdentifier + '/pokemon/' + pokemon.smogonDexIdentifier + '/' + format.smogonFormatIdentifier + '/'"
                 target="_blank" rel="noopener"
             >
                 Smogon Analysis
@@ -128,17 +128,17 @@
 
         <nav class="quick-links">
             <ul>
-                <li v-if="showAbilities"><a href="#abilities">Abilities</a></li>
-                <li v-if="showItems"><a href="#items">Items</a></li>
+                <li v-if="versionGroup.hasAbilities"><a href="#abilities">Abilities</a></li>
+                <li v-if="versionGroup.hasHeldItems"><a href="#items">Items</a></li>
                 <li><a href="#spreads">Spreads</a></li>
                 <li><a href="#moves">Moves</a></li>
-                <li v-if="showTeraTypes && teraTypes.length > 0"><a href="#tera-types">Tera Types</a></li>
+                <li v-if="versionGroup.hasTeraTypes && teraTypes.length > 0"><a href="#tera-types">Tera Types</a></li>
                 <li><a href="#teammates">Teammates</a></li>
                 <li><a href="#counters">Counters</a></li>
             </ul>
         </nav>
 
-        <stats-pokemon-abilities v-if="showAbilities" id="abilities"
+        <stats-pokemon-abilities v-if="versionGroup.hasAbilities" id="abilities"
             :abilities="abilities"
             :month="thisMonth.value"
             :format="format.identifier"
@@ -147,7 +147,7 @@
             @add-chart-line="addChartLine($event)"
         ></stats-pokemon-abilities>
 
-        <stats-pokemon-items v-if="showItems" id="items"
+        <stats-pokemon-items v-if="versionGroup.hasHeldItems" id="items"
             :items="items"
             :month="thisMonth.value"
             :format="format.identifier"
@@ -172,7 +172,7 @@
             @add-chart-line="addChartLine($event)"
         ></stats-pokemon-moves>
 
-        <stats-pokemon-tera-types v-if="showTeraTypes && teraTypes.length > 0" id="tera-types"
+        <stats-pokemon-tera-types v-if="versionGroup.hasTeraTypes && teraTypes.length > 0" id="tera-types"
             :tera-types="teraTypes"
             :month="thisMonth.value"
             :format="format.identifier"
