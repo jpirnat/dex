@@ -13,12 +13,11 @@ const app = createApp({
             isFirstLoadComplete: false,
 
             format: {},
-            rating: 0,
-
             breadcrumbs: [],
+            ratings: [],
+            rating: 0,
             startMonth: {},
             endMonth: {},
-            ratings: [],
             showLeadsLink: false,
             pokemons: [],
 
@@ -64,24 +63,28 @@ const app = createApp({
         });
         const json = await response.json();
 
-        this.isFirstLoadComplete = true;
-
         if (!json.data) {
             return;
         }
 
         const data = json.data;
 
-        this.format = data.format;
-        this.rating = data.rating;
-        this.breadcrumbs = data.breadcrumbs;
-        this.startMonth = data.startMonth;
-        this.endMonth = data.endMonth;
-        this.ratings = data.ratings;
-        this.showLeadsLink = data.showLeadsLink;
-        this.pokemons = data.pokemons;
+        if (data.redirect) {
+            window.location.assign(data.redirect);
+            return;
+        }
+
+        this.isFirstLoadComplete = true;
 
         document.title = data.title;
+        this.format = data.format;
+        this.breadcrumbs = data.breadcrumbs;
+        this.ratings = data.ratings;
+        this.rating = data.rating;
+        this.startMonth = data.startMonth;
+        this.endMonth = data.endMonth;
+        this.showLeadsLink = data.showLeadsLink;
+        this.pokemons = data.pokemons;
 
         const filterName = url.searchParams.get('name');
         if (filterName) {

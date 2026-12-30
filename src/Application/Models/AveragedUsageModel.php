@@ -9,31 +9,37 @@ use Jp\Dex\Domain\BattleData\Usage\Averaged\MonthsCounter;
 use Jp\Dex\Domain\BattleData\Usage\Averaged\UsageAveragedPokemonRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Usage\Averaged\UsageRatedAveragedPokemonRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Usage\RatingQueriesInterface;
-use Jp\Dex\Domain\Formats\Format;
+use Jp\Dex\Domain\Formats\FormatNotFoundException;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
+use Jp\Dex\Domain\Pokemon\PokemonNotFoundException;
 use Jp\Dex\Domain\Usage\AveragedUsagePokemon;
+use Jp\Dex\Presentation\IntlFormatterFactory;
+use Jp\Dex\Presentation\MonthControlFormatter;
 
 final class AveragedUsageModel
 {
-    private(set) string $start;
-    private(set) string $end;
-    private(set) Format $format;
-    private(set) int $rating;
-    private(set) LanguageId $languageId;
+    private(set) string $redirect = '';
 
+    private(set) string $title = '';
+    private(set) array $format = [];
+    private(set) array $breadcrumbs = [];
     /** @var int[] $ratings */
     private(set) array $ratings = [];
-
-    private(set) bool $showLeadsLink;
+    private(set) int $rating;
+    private(set) array $startMonth = [];
+    private(set) array $endMonth = [];
+    private(set) bool $showLeadsLink = false;
 
     /** @var AveragedUsagePokemon[] $pokemon */
-    private(set) array $pokemon = [];
+    private(set) array $pokemons = [];
 
 
     public function __construct(
         private readonly FormatRepositoryInterface $formatRepository,
+        private readonly IntlFormatterFactory $formatterFactory,
+        private readonly MonthControlFormatter $monthFormatter,
         private readonly RatingQueriesInterface $ratingQueries,
         private readonly UsageAveragedPokemonRepositoryInterface $usageAveragedPokemonRepository,
         private readonly UsageRatedAveragedPokemonRepositoryInterface $usageRatedAveragedPokemonRepository,
@@ -53,67 +59,102 @@ final class AveragedUsageModel
         int $rating,
         LanguageId $languageId,
     ): void {
-        $this->start = $start;
-        $this->end = $end;
-        $this->rating = $rating;
-        $this->languageId = $languageId;
+        $this->redirect = '';
+        $this->title = '';
+        $this->format = [];
+        $this->breadcrumbs = [];
+        $this->ratings = [];
+        $this->rating = 0;
+        $this->startMonth = [];
+        $this->endMonth = [];
+        $this->showLeadsLink = false;
+        $this->pokemons = [];
 
-        // Get the start month and end month.
-        $start = new DateTimeImmutable("$start-01");
-        $end = new DateTimeImmutable("$end-01");
+        try {
+            $format = $this->formatRepository->getByIdentifier(
+                $formatIdentifier,
+                $languageId,
+            );
+        } catch (FormatNotFoundException) {
+            $this->redirect = '/battle-data';
+            return;
+        }
 
-        // Get the format.
-        $this->format = $this->formatRepository->getByIdentifier(
-            $formatIdentifier,
-            $languageId,
-        );
+        $startMonth = new DateTimeImmutable("$start-01");
+        $endMonth = new DateTimeImmutable("$end-01");
+
+        $formatter = $this->formatterFactory->createFor($languageId);
+        $this->startMonth = $this->monthFormatter->format($startMonth, $formatter);
+        $this->endMonth = $this->monthFormatter->format($endMonth,   $formatter);
+
+        $this->title = 'Porydex - Battle Data - ' . $this->startMonth['name']
+            . ' through ' . $this->endMonth['name'] . ' ' . $format->name;
+
+        $this->format = [
+            'identifier' => $format->identifier,
+            'name' => $format->name,
+        ];
+
+        $this->breadcrumbs = [[
+            'url' => '/battle-data',
+            'text' => 'Battle Data',
+        ], [
+            'text' => 'Formats',
+        ], [
+            'text' => $format->name,
+        ]];
 
         // Get the ratings for these months.
         $this->ratings = $this->ratingQueries->getByMonthsAndFormat(
-            $start,
-            $end,
-            $this->format->id,
+            $startMonth,
+            $endMonth,
+            $format->id,
         );
+        $this->rating = $rating;
 
         // Does leads rated data exist for these months?
         $this->showLeadsLink = $this->leadsRatedAveragedPokemonRepository->hasAny(
-            $start,
-            $end,
-            $this->format->id,
+            $startMonth,
+            $endMonth,
+            $format->id,
             $rating,
         );
 
         // Get usage Pokémon records for these months.
         $usageAveragedPokemons = $this->usageAveragedPokemonRepository->getByMonthsAndFormat(
-            $start,
-            $end,
-            $this->format->id,
+            $startMonth,
+            $endMonth,
+            $format->id,
         );
 
         // Get usage rated Pokémon records for these months.
         $usageRatedAveragedPokemons = $this->usageRatedAveragedPokemonRepository->getByMonthsAndFormatAndRating(
-            $start,
-            $end,
-            $this->format->id,
+            $startMonth,
+            $endMonth,
+            $format->id,
             $rating,
         );
 
         // Get each Pokémon's count of months with moveset data (to determine
         // whether the moveset link should be shown).
         $monthCounts = $this->monthsCounter->countMovesetMonthsAll(
-            $start,
-            $end,
-            $this->format->id,
+            $startMonth,
+            $endMonth,
+            $format->id,
             $rating,
         );
 
         // Get each usage record's data.
         foreach ($usageRatedAveragedPokemons as $usageRatedAveragedPokemon) {
-            $dexPokemon = $this->dexPokemonRepository->getById(
-                $this->format->versionGroupId,
-                $usageRatedAveragedPokemon->pokemonId,
-                $languageId,
-            );
+            try {
+                $dexPokemon = $this->dexPokemonRepository->getById(
+                    $format->versionGroupId,
+                    $usageRatedAveragedPokemon->pokemonId,
+                    $languageId,
+                );
+            } catch (PokemonNotFoundException) {
+                continue; // This shouldn't happen.
+            }
 
             $pokemonId = $usageRatedAveragedPokemon->pokemonId;
 
@@ -123,7 +164,7 @@ final class AveragedUsageModel
             // Get this Pokémon's non-rated usage record for these months.
             $usageAveragedPokemon = $usageAveragedPokemons[$pokemonId->value];
 
-            $this->pokemon[] = new AveragedUsagePokemon(
+            $pokemon = new AveragedUsagePokemon(
                 $usageRatedAveragedPokemon->rank,
                 $dexPokemon->icon,
                 $numberOfMonths,
@@ -135,6 +176,8 @@ final class AveragedUsageModel
                 $usageAveragedPokemon->real,
                 $usageAveragedPokemon->realPercent,
             );
+
+            $this->pokemons[] = $pokemon->toArray($formatter);
         }
     }
 }

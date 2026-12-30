@@ -69,21 +69,19 @@ final readonly class AveragedLeadsView
             'text' => 'Leads',
         ]];
 
-        return new JsonResponse([
-            'data' => [
-                'title' => 'Porydex - Battle Data - ' . $startMonth['name'] . ' through '
-                    . $endMonth['name'] . ' ' . $format->name . ' - Leads',
-                'format' => [
-                    'identifier' => $format->identifier,
-                    'name' => $format->name,
-                ],
-                'rating' => $rating,
-                'breadcrumbs' => $breadcrumbs,
-                'startMonth' => $startMonth,
-                'endMonth' => $endMonth,
-                'ratings' => $this->averagedLeadsModel->ratings,
-                'pokemons' => $pokemons,
-            ]
-        ]);
+        return new JsonResponse(['data' => [
+            'title' => 'Porydex - Battle Data - ' . $startMonth['name'] . ' through '
+                . $endMonth['name'] . ' ' . $format->name . ' - Leads',
+            'format' => [
+                'identifier' => $format->identifier,
+                'name' => $format->name,
+            ],
+            'rating' => $rating,
+            'breadcrumbs' => $breadcrumbs,
+            'startMonth' => $startMonth,
+            'endMonth' => $endMonth,
+            'ratings' => $this->averagedLeadsModel->ratings,
+            'pokemons' => $pokemons,
+        ]]);
     }
 }
