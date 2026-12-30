@@ -38,7 +38,7 @@ final class BattleDataUsageModel
 
     public function __construct(
         private readonly FormatRepositoryInterface $formatRepository,
-        private(set) readonly DateModel $dateModel,
+        private readonly DateModel $dateModel,
         private readonly IntlFormatterFactory $formatterFactory,
         private readonly MonthControlFormatter $monthFormatter,
         private readonly RatingQueriesInterface $ratingQueries,
@@ -75,7 +75,6 @@ final class BattleDataUsageModel
         $this->pokemons = [];
         $this->months = [];
 
-        // Get the format.
         try {
             $format = $this->formatRepository->getByIdentifier(
                 $formatIdentifier,
@@ -86,7 +85,6 @@ final class BattleDataUsageModel
             return;
         }
 
-        // Get the previous month and the next month.
         $this->dateModel->setMonthAndFormat($month, $format->id);
         $prevMonth = $this->dateModel->prevMonth;
         $thisMonth = $this->dateModel->thisMonth;
@@ -115,14 +113,12 @@ final class BattleDataUsageModel
             'text' => $format->name,
         ]];
 
-        // Get the ratings for this month.
         $this->ratings = $this->ratingQueries->getByMonthAndFormat(
             $thisMonth,
             $format->id,
         );
         $this->rating = $rating;
 
-        // Does leads data exist for this month?
         $this->showLeadsLink = $this->leadsRatedPokemonRepository->hasAny(
             $thisMonth,
             $format->id,
@@ -143,7 +139,6 @@ final class BattleDataUsageModel
         }
         $this->speedName = $speedName->name;
 
-        // Get the Pokémon usage data.
         $pokemons = $this->pokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,

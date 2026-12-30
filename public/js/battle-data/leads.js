@@ -15,13 +15,12 @@ const app = createApp({
             isFirstLoadComplete: false,
 
             format: {},
-            rating: 0,
-
             breadcrumbs: [],
             prevMonth: {},
             thisMonth: {},
             nextMonth: {},
             ratings: [],
+            rating: 0,
             speedName: '',
             pokemons: [],
             months: [],
@@ -71,29 +70,33 @@ const app = createApp({
         });
         const json = await response.json();
 
-        this.isFirstLoadComplete = true;
-
         if (!json.data) {
             return;
         }
 
         const data = json.data;
 
+        if (data.redirect) {
+            window.location.assign(data.redirect);
+            return;
+        }
+
+        this.isFirstLoadComplete = true;
+
+        document.title = data.title;
         this.format = data.format;
-        this.rating = data.rating;
         this.breadcrumbs = data.breadcrumbs;
         this.prevMonth = data.prevMonth;
         this.thisMonth = data.thisMonth;
         this.nextMonth = data.nextMonth;
         this.ratings = data.ratings;
+        this.rating = data.rating;
         this.speedName = data.speedName;
         this.pokemons = data.pokemons;
         this.months = data.months;
 
         this.start = data.thisMonth.value;
         this.end = data.thisMonth.value;
-
-        document.title = data.title;
 
         const filterName = url.searchParams.get('name');
         if (filterName) {
