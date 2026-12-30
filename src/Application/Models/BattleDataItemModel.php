@@ -108,7 +108,7 @@ final class BattleDataItemModel
         $this->nextMonth = $this->monthFormatter->format($nextMonth, $formatter);
 
         $dexItem = $this->dexItemRepository->getById(
-            $format->versionGroupId,
+            $versionGroup->id,
             $item->id,
             $languageId,
         );

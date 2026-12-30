@@ -4,42 +4,47 @@ declare(strict_types=1);
 namespace Jp\Dex\Application\Models;
 
 use Jp\Dex\Domain\BattleData\Usage\RatingQueriesInterface;
-use Jp\Dex\Domain\Formats\Format;
+use Jp\Dex\Domain\Formats\FormatNotFoundException;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
-use Jp\Dex\Domain\Moves\MoveDescriptionRepositoryInterface;
-use Jp\Dex\Domain\Moves\MoveNameRepositoryInterface;
+use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
+use Jp\Dex\Domain\Moves\MoveNotFoundException;
 use Jp\Dex\Domain\Moves\MoveRepositoryInterface;
 use Jp\Dex\Domain\Stats\StatId;
+use Jp\Dex\Domain\Stats\StatNameNotFoundException;
 use Jp\Dex\Domain\Stats\StatNameRepositoryInterface;
-use Jp\Dex\Domain\Usage\BattleDataMovePokemon;
 use Jp\Dex\Domain\Usage\BattleDataMovePokemonRepositoryInterface;
-use Jp\Dex\Domain\Versions\VersionGroup;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
+use Jp\Dex\Presentation\IntlFormatterFactory;
+use Jp\Dex\Presentation\MonthControlFormatter;
 
 final class BattleDataMoveModel
 {
-    private(set) string $month;
-    private(set) Format $format;
-    private(set) int $rating;
-    private(set) array $move;
-    private(set) LanguageId $languageId;
-    private(set) VersionGroup $versionGroup;
-
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $format = [];
+    private(set) array $versionGroup = [];
+    private(set) array $breadcrumbs = [];
+    private(set) ?array $prevMonth = null;
+    private(set) array $thisMonth = [];
+    private(set) ?array $nextMonth = null;
     /** @var int[] $ratings */
     private(set) array $ratings = [];
-
+    private(set) int $rating = 0;
+    private(set) array $move = [];
     private(set) string $speedName = '';
     private(set) array $pokemons = [];
 
     public function __construct(
-        private(set) readonly DateModel $dateModel,
         private readonly FormatRepositoryInterface $formatRepository,
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly MoveRepositoryInterface $moveRepository,
+        private readonly DateModel $dateModel,
+        private readonly IntlFormatterFactory $formatterFactory,
+        private readonly MonthControlFormatter $monthFormatter,
         private readonly RatingQueriesInterface $ratingQueries,
-        private readonly MoveNameRepositoryInterface $moveNameRepository,
-        private readonly MoveDescriptionRepositoryInterface $moveDescriptionRepository,
+        private readonly DexMoveRepositoryInterface $dexMoveRepository,
         private readonly StatNameRepositoryInterface $statNameRepository,
         private readonly BattleDataMovePokemonRepositoryInterface $pokemonRepository,
     ) {}
@@ -54,60 +59,111 @@ final class BattleDataMoveModel
         string $moveIdentifier,
         LanguageId $languageId,
     ): void {
-        $this->month = $month;
-        $this->rating = $rating;
-        $this->languageId = $languageId;
+        $this->redirect = '';
+        $this->title = '';
+        $this->format = [];
+        $this->versionGroup = [];
+        $this->breadcrumbs = [];
+        $this->prevMonth = null;
+        $this->thisMonth = [];
+        $this->nextMonth = null;
+        $this->ratings = [];
+        $this->rating = 0;
+        $this->move = [];
+        $this->speedName = '';
+        $this->pokemons = [];
 
-        // Get the format.
-        $this->format = $this->formatRepository->getByIdentifier(
-            $formatIdentifier,
-            $languageId,
-        );
+        try {
+            $format = $this->formatRepository->getByIdentifier(
+                $formatIdentifier,
+                $languageId,
+            );
+        } catch (FormatNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return;
+        }
 
-        $this->versionGroup = $this->vgRepository->getById(
-            $this->format->versionGroupId
-        );
+        try {
+            $versionGroup = $this->vgRepository->getById($format->versionGroupId);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return; // This shouldn't happen.
+        }
 
-        // Get the previous month and the next month.
-        $this->dateModel->setMonthAndFormat($month, $this->format->id);
-        $thisMonth = $this->dateModel->thisMonth;
+        try {
+            $move = $this->moveRepository->getByIdentifier($moveIdentifier);
+        } catch (MoveNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return;
+        }
+
+        $this->dateModel->setMonthAndFormat($month, $format->id);
         $prevMonth = $this->dateModel->prevMonth;
+        $thisMonth = $this->dateModel->thisMonth;
+        $nextMonth = $this->dateModel->nextMonth;
 
-        // Get the move.
-        $move = $this->moveRepository->getByIdentifier($moveIdentifier);
+        $formatter = $this->formatterFactory->createFor($languageId);
+        $this->prevMonth = $this->monthFormatter->format($prevMonth, $formatter);
+        $this->thisMonth = $this->monthFormatter->format($thisMonth, $formatter);
+        $this->nextMonth = $this->monthFormatter->format($nextMonth, $formatter);
 
-        // Get the ratings for this month.
-        $this->ratings = $this->ratingQueries->getByMonthAndFormat(
-            $thisMonth,
-            $this->format->id,
-        );
-
-        $moveName = $this->moveNameRepository->getByLanguageAndMove(
-            $languageId,
+        $dexMove = $this->dexMoveRepository->getById(
+            $versionGroup->id,
             $move->id,
-        );
-        $moveDescription = $this->moveDescriptionRepository->getByMove(
-            $this->format->versionGroupId,
             $languageId,
-            $move->id,
         );
 
-        $this->move = [
-            'identifier' => $moveIdentifier,
-            'name' => $moveName->name,
-            'description' => $moveDescription->description,
+        $this->title = 'Porydex - Battle Data - ' . $this->thisMonth['name'] . ' '
+            . $format->name . ' - ' . $dexMove->name;
+
+        $this->format = [
+            'identifier' => $format->identifier,
+            'name' => $format->name,
+        ];
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
         ];
 
-        $speedName = $this->statNameRepository->getByLanguageAndStat(
-            $languageId,
-            new StatId(StatId::SPEED),
+        $this->breadcrumbs = [[
+            'url' => '/battle-data',
+            'text' => 'Battle Data',
+        ], [
+            'url' => "/battle-data/$month",
+            'text' => $this->thisMonth['name'],
+        ], [
+            'url' => "/battle-data/$month/$format->identifier/$rating",
+            'text' => $format->name,
+        ], [
+            'text' => $dexMove->name,
+        ]];
+
+        $this->ratings = $this->ratingQueries->getByMonthAndFormat(
+            $thisMonth,
+            $format->id,
         );
+        $this->rating = $rating;
+
+        $this->move = [
+            'identifier' => $dexMove->identifier,
+            'name' => $dexMove->name,
+            'description' => $dexMove->description,
+        ];
+
+        try {
+            $speedName = $this->statNameRepository->getByLanguageAndStat(
+                $languageId,
+                new StatId(StatId::SPEED),
+            );
+        } catch (StatNameNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return; // This shouldn't happen.
+        }
         $this->speedName = $speedName->name;
 
         $pokemons = $this->pokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,
-            $this->format->id,
+            $format->id,
             $rating,
             $move->id,
             $languageId,

@@ -11,8 +11,6 @@ final readonly class BattleDataMoveView
 {
     public function __construct(
         private BattleDataMoveModel $model,
-        private IntlFormatterFactory $formatterFactory,
-        private MonthControlFormatter $monthControlFormatter,
     ) {}
 
     /**
@@ -20,66 +18,19 @@ final readonly class BattleDataMoveView
      */
     public function getData(): ResponseInterface
     {
-        $month = $this->model->month;
-        $format = $this->model->format;
-        $rating = $this->model->rating;
-        $move = $this->model->move;
-
-        $versionGroup = $this->model->versionGroup;
-
-        $formatter = $this->formatterFactory->createFor(
-            $this->model->languageId
-        );
-
-        // Get the previous month and the next month.
-        $dateModel = $this->model->dateModel;
-        $prevMonth = $dateModel->prevMonth;
-        $thisMonth = $dateModel->thisMonth;
-        $nextMonth = $dateModel->nextMonth;
-        $prevMonth = $this->monthControlFormatter->format($prevMonth, $formatter);
-        $thisMonth = $this->monthControlFormatter->format($thisMonth, $formatter);
-        $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
-
-
-        // Navigation breadcrumbs.
-        $formatIdentifier = $format->identifier;
-        $breadcrumbs = [[
-            'url' => '/battle-data',
-            'text' => 'Battle Data',
-        ], [
-            'url' => "/battle-data/$month",
-            'text' => $thisMonth['name'],
-        ], [
-            'url' => "/battle-data/$month/$formatIdentifier/$rating",
-            'text' => $format->name,
-        ], [
-            'text' => $move['name'],
-        ]];
-
         return new JsonResponse(['data' => [
-            'title' => 'Porydex - Battle Data - ' . $thisMonth['name'] . ' '
-                . $format->name . ' - ' . $move['name'],
+            'redirect' => $this->model->redirect,
 
-            'format' => [
-                'identifier' => $format->identifier,
-                'name' => $format->name,
-            ],
-            'rating' => $rating,
-
-            'breadcrumbs' => $breadcrumbs,
-            'prevMonth' => $prevMonth,
-            'thisMonth' => $thisMonth,
-            'nextMonth' => $nextMonth,
+            'title' => $this->model->title,
+            'format' => $this->model->format,
+            'versionGroup' => $this->model->versionGroup,
+            'breadcrumbs' => $this->model->breadcrumbs,
+            'prevMonth' => $this->model->prevMonth,
+            'thisMonth' => $this->model->thisMonth,
+            'nextMonth' => $this->model->nextMonth,
             'ratings' => $this->model->ratings,
-
-            'versionGroup' => [
-                'identifier' => $versionGroup->identifier,
-            ],
-            'move' => [
-                'identifier' => $move['identifier'],
-                'name' => $move['name'],
-                'description' => $move['description'],
-            ],
+            'rating' => $this->model->rating,
+            'move' => $this->model->move,
             'speedName' => $this->model->speedName,
             'pokemons' => $this->model->pokemons,
         ]]);
