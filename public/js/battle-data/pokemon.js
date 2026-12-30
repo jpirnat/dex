@@ -2,13 +2,13 @@ const { createApp, ref, useTemplateRef } = Vue;
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexTypeLink from '../components/dex-type-link.js';
-import StatsPokemonAbilities from '../components/stats-pokemon-abilities.js';
-import StatsPokemonItems from '../components/stats-pokemon-items.js';
-import StatsPokemonSpreads from '../components/stats-pokemon-spreads.js';
-import StatsPokemonMoves from '../components/stats-pokemon-moves.js';
-import StatsPokemonTeraTypes from '../components/stats-pokemon-tera-types.js';
-import StatsPokemonTeammates from '../components/stats-pokemon-teammates.js';
-import StatsPokemonCounters from '../components/stats-pokemon-counters.js';
+import BattleDataPokemonAbilities from '../components/battle-data-pokemon-abilities.js';
+import BattleDataPokemonItems from '../components/battle-data-pokemon-items.js';
+import BattleDataPokemonSpreads from '../components/battle-data-pokemon-spreads.js';
+import BattleDataPokemonMoves from '../components/battle-data-pokemon-moves.js';
+import BattleDataPokemonTeraTypes from '../components/battle-data-pokemon-tera-types.js';
+import BattleDataPokemonTeammates from '../components/battle-data-pokemon-teammates.js';
+import BattleDataPokemonCounters from '../components/battle-data-pokemon-counters.js';
 import DexChartDrawer from '../components/dex-chart-drawer.js';
 
 
@@ -19,13 +19,13 @@ const app = createApp({
     components: {
         DexBreadcrumbs,
         DexTypeLink,
-        StatsPokemonAbilities,
-        StatsPokemonItems,
-        StatsPokemonSpreads,
-        StatsPokemonMoves,
-        StatsPokemonTeraTypes,
-        StatsPokemonTeammates,
-        StatsPokemonCounters,
+        BattleDataPokemonAbilities,
+        BattleDataPokemonItems,
+        BattleDataPokemonSpreads,
+        BattleDataPokemonMoves,
+        BattleDataPokemonTeraTypes,
+        BattleDataPokemonTeammates,
+        BattleDataPokemonCounters,
         DexChartDrawer,
     },
     directives: {

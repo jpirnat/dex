@@ -2,7 +2,7 @@ const { vTooltip } = FloatingVue;
 FloatingVue.options.themes.tooltip.delay.show = 0;
 
 export default {
-    name: 'stats-pokemon-spreads',
+    name: 'battle-data-pokemon-spreads',
     directives: {
         tooltip: vTooltip,
     },

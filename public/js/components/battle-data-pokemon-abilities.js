@@ -1,13 +1,7 @@
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
-
 export default {
-    name: 'stats-pokemon-teammates',
-    directives: {
-        tooltip: vTooltip,
-    },
+    name: 'battle-data-pokemon-abilities',
     props: {
-        teammates: {
+        abilities: {
             type: Array,
             default: [],
         },
@@ -23,7 +17,7 @@ export default {
             type: Number,
             default: 0,
         },
-        pokemon: { // name, not identifier!!!
+        pokemon: {
             type: String,
             default: '',
         },
@@ -36,40 +30,52 @@ export default {
     },
     template: `
         <table class="moveset-usage">
-            <caption>Teammates</caption>
+            <caption>Abilities</caption>
             <thead>
                 <tr>
-                    <th></th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('name', 'asc', t => t.name)"
+                        @click="sortBy('name', 'asc', a => a.name)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'name' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'name' && sortDirection === 'desc',
                         }"
-                    >Teammate</th>
+                    >Ability</th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('percent', 'desc', t => t.percent)"
+                        @click="sortBy('percent', 'desc', a => a.percent)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'percent' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'percent' && sortDirection === 'desc',
                         }"
-                        v-tooltip="'X% of teams that use ' + pokemon + ' also use this Pokémon.'"
-                    >
-                        <abbr class="dex--tooltip">%</abbr>
-                    </th>
+                    >%</th>
+                    <th scope="col" class="dex-table__header--sortable"
+                        @click="sortBy('change', 'desc', a => a.change)"
+                        :class="{
+                            'dex-table__header--sorted-asc': sortColumn === 'change' && sortDirection === 'asc',
+                            'dex-table__header--sorted-desc': sortColumn === 'change' && sortDirection === 'desc',
+                        }"
+                    >Δ</th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="teammate in teammates" :key="teammate.identifier">
-                    <td class="dex-table__pokemon-icon">
-                        <img v-if="teammate.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + teammate.icon" alt="" />
-                    </td>
+                <tr v-for="ability in abilities" :key="ability.identifier">
                     <td>
-                        <a class="dex-link" :href="'/battle-data/' + month + '/' + format + '/' + rating + '/pokemon/' + teammate.identifier">
-                            {{ teammate.name }}
+                        <a class="dex-link" :href="'/battle-data/' + month + '/' + format + '/' + rating + '/abilities/' + ability.identifier">
+                            {{ ability.name }}
                         </a>
                     </td>
-                    <td class="dex-table--number">{{ teammate.percentText }}</td>
+                    <td class="dex-table--number">{{ ability.percentText }}</td>
+                    <td class="dex-table--number chart-link"
+                        :class="{
+                            'dex-table--percent-plus': ability.change > 0,
+                            'dex-table--percent-minus': ability.change < 0,
+                        }"
+                        @click="addChartLine(ability)"
+                    >
+                        <div class="chart-link__inner">
+                            {{ ability.changeText }}
+                            <img class="chart-link__icon" src="/images/porydex/chart-icon.png" />
+                        </div>
+                    </td>
                 </tr>
             </tbody>
         </table>
@@ -88,13 +94,22 @@ export default {
             const modifier = this.sortDirection === 'asc' ? 1 : -1;
 
             // Do the sort.
-            this.teammates.sort((a, b) => {
+            this.abilities.sort((a, b) => {
                 const aValue = sortValueCallback(a);
                 const bValue = sortValueCallback(b);
 
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
+            });
+        },
+        addChartLine(ability) {
+            this.$emit('add-chart-line', {
+                type: 'moveset-ability',
+                format: this.format,
+                rating: this.rating,
+                pokemon: this.pokemon,
+                ability: ability.identifier,
             });
         },
     },

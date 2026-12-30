@@ -1,5 +1,5 @@
 export default {
-    name: 'stats-pokemon-items',
+    name: 'battle-data-pokemon-items',
     props: {
         items: {
             type: Array,

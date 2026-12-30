@@ -4,7 +4,7 @@ const { vTooltip } = FloatingVue;
 FloatingVue.options.themes.tooltip.delay.show = 0;
 
 export default {
-    name: 'stats-pokemon-moves',
+    name: 'battle-data-pokemon-moves',
     components: {
         DexTypeLink,
     },

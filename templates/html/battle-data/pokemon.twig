@@ -138,30 +138,30 @@
             </ul>
         </nav>
 
-        <stats-pokemon-abilities v-if="versionGroup.hasAbilities" id="abilities"
+        <battle-data-pokemon-abilities v-if="versionGroup.hasAbilities" id="abilities"
             :abilities="abilities"
             :month="thisMonth.value"
             :format="format.identifier"
             :rating="rating"
             :pokemon="pokemon.identifier"
             @add-chart-line="addChartLine($event)"
-        ></stats-pokemon-abilities>
+        ></battle-data-pokemon-abilities>
 
-        <stats-pokemon-items v-if="versionGroup.hasHeldItems" id="items"
+        <battle-data-pokemon-items v-if="versionGroup.hasHeldItems" id="items"
             :items="items"
             :month="thisMonth.value"
             :format="format.identifier"
             :rating="rating"
             :pokemon="pokemon.identifier"
             @add-chart-line="addChartLine($event)"
-        ></stats-pokemon-items>
+        ></battle-data-pokemon-items>
 
-        <stats-pokemon-spreads id="spreads"
+        <battle-data-pokemon-spreads id="spreads"
             :spreads="spreads"
             :stats="stats"
-        ></stats-pokemon-spreads>
+        ></battle-data-pokemon-spreads>
 
-        <stats-pokemon-moves id="moves"
+        <battle-data-pokemon-moves id="moves"
             :moves="moves"
             :month="thisMonth.value"
             :format="format.identifier"
@@ -170,9 +170,9 @@
             :version-group="versionGroup.identifier"
             :field-size="format.fieldSize"
             @add-chart-line="addChartLine($event)"
-        ></stats-pokemon-moves>
+        ></battle-data-pokemon-moves>
 
-        <stats-pokemon-tera-types v-if="versionGroup.hasTeraTypes && teraTypes.length > 0" id="tera-types"
+        <battle-data-pokemon-tera-types v-if="versionGroup.hasTeraTypes && teraTypes.length > 0" id="tera-types"
             :tera-types="teraTypes"
             :month="thisMonth.value"
             :format="format.identifier"
@@ -180,23 +180,23 @@
             :pokemon="pokemon.identifier"
             :version-group="versionGroup.identifier"
             @add-chart-line="addChartLine($event)"
-        ></stats-pokemon-tera-types>
+        ></battle-data-pokemon-tera-types>
 
-        <stats-pokemon-teammates id="teammates"
+        <battle-data-pokemon-teammates id="teammates"
             :teammates="teammates"
             :month="thisMonth.value"
             :format="format.identifier"
             :rating="rating"
             :pokemon="pokemon.name"
-        ></stats-pokemon-teammates>
+        ></battle-data-pokemon-teammates>
 
-        <stats-pokemon-counters id="counters"
+        <battle-data-pokemon-counters id="counters"
             :counters="counters"
             :month="thisMonth.value"
             :format="format.identifier"
             :rating="rating"
             :pokemon="pokemon.name"
-        ></stats-pokemon-counters>
+        ></battle-data-pokemon-counters>
 
         <p>
             View the averaged battle data

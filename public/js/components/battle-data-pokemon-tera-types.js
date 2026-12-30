@@ -1,7 +1,7 @@
 import DexTypeLink from './dex-type-link.js';
 
 export default {
-    name: 'stats-pokemon-tera-types',
+    name: 'battle-data-pokemon-tera-types',
     components: {
         DexTypeLink,
     },
