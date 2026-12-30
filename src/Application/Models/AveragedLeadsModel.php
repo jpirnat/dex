@@ -26,7 +26,7 @@ final class AveragedLeadsModel
     private(set) array $breadcrumbs = [];
     /** @var int[] $ratings */
     private(set) array $ratings = [];
-    private(set) int $rating;
+    private(set) int $rating = 0;
     private(set) array $startMonth = [];
     private(set) array $endMonth = [];
     private(set) array $pokemons = [];

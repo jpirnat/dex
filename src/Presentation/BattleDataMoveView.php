@@ -40,25 +40,6 @@ final readonly class BattleDataMoveView
         $thisMonth = $this->monthControlFormatter->format($thisMonth, $formatter);
         $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
 
-        // Get the Pokémon usage data.
-        $pokemonData = $this->model->pokemon;
-        $pokemons = [];
-        foreach ($pokemonData as $pokemon) {
-            $pokemons[] = [
-                'icon' => $pokemon->icon,
-                'identifier' => $pokemon->identifier,
-                'name' => $pokemon->name,
-                'pokemonPercent' => $pokemon->pokemonPercent,
-                'pokemonPercentText' => $formatter->formatPercent($pokemon->pokemonPercent),
-                'movePercent' => $pokemon->movePercent,
-                'movePercentText' => $formatter->formatPercent($pokemon->movePercent),
-                'usagePercent' => $pokemon->usagePercent,
-                'usagePercentText' => $formatter->formatPercent($pokemon->usagePercent),
-                'usageChange' => $pokemon->usageChange,
-                'usageChangeText' => $formatter->formatChange($pokemon->usageChange),
-                'baseSpeed' => $pokemon->baseSpeed,
-            ];
-        }
 
         // Navigation breadcrumbs.
         $formatIdentifier = $format->identifier;
@@ -100,7 +81,7 @@ final readonly class BattleDataMoveView
                 'description' => $move['description'],
             ],
             'speedName' => $this->model->speedName,
-            'pokemons' => $pokemons,
+            'pokemons' => $this->model->pokemons,
         ]]);
     }
 }

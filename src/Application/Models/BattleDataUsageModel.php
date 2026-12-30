@@ -28,7 +28,7 @@ final class BattleDataUsageModel
     private(set) ?array $nextMonth = null;
     /** @var int[] $ratings */
     private(set) array $ratings = [];
-    private(set) int $rating;
+    private(set) int $rating = 0;
     private(set) bool $showLeadsLink = false;
     private(set) string $myFormat = '';
     private(set) string $myRating = '';

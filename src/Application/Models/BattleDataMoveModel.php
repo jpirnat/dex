@@ -30,10 +30,7 @@ final class BattleDataMoveModel
     private(set) array $ratings = [];
 
     private(set) string $speedName = '';
-
-    /** @var BattleDataMovePokemon[] $pokemon */
-    private(set) array $pokemon = [];
-
+    private(set) array $pokemons = [];
 
     public function __construct(
         private(set) readonly DateModel $dateModel,
@@ -46,7 +43,6 @@ final class BattleDataMoveModel
         private readonly StatNameRepositoryInterface $statNameRepository,
         private readonly BattleDataMovePokemonRepositoryInterface $pokemonRepository,
     ) {}
-
 
     /**
      * Set data for the battle data move page.
@@ -108,8 +104,7 @@ final class BattleDataMoveModel
         );
         $this->speedName = $speedName->name;
 
-        // Get the Pokémon usage data.
-        $this->pokemon = $this->pokemonRepository->getByMonth(
+        $pokemons = $this->pokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,
             $this->format->id,
@@ -117,5 +112,8 @@ final class BattleDataMoveModel
             $move->id,
             $languageId,
         );
+        foreach ($pokemons as $pokemon) {
+            $this->pokemons[] = $pokemon->toArray($formatter);
+        }
     }
 }

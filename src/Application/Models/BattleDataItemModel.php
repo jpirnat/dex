@@ -4,47 +4,50 @@ declare(strict_types=1);
 namespace Jp\Dex\Application\Models;
 
 use Jp\Dex\Domain\BattleData\Usage\RatingQueriesInterface;
-use Jp\Dex\Domain\Formats\Format;
+use Jp\Dex\Domain\Formats\FormatNotFoundException;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
 use Jp\Dex\Domain\Items\DexItemRepositoryInterface;
+use Jp\Dex\Domain\Items\ItemNotFoundException;
 use Jp\Dex\Domain\Items\ItemRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Stats\StatId;
+use Jp\Dex\Domain\Stats\StatNameNotFoundException;
 use Jp\Dex\Domain\Stats\StatNameRepositoryInterface;
-use Jp\Dex\Domain\Usage\BattleDataItemPokemon;
 use Jp\Dex\Domain\Usage\BattleDataItemPokemonRepositoryInterface;
-use Jp\Dex\Domain\Versions\VersionGroup;
+use Jp\Dex\Domain\Versions\VersionGroupNotFoundException;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
+use Jp\Dex\Presentation\IntlFormatterFactory;
+use Jp\Dex\Presentation\MonthControlFormatter;
 
 final class BattleDataItemModel
 {
-    private(set) string $month;
-    private(set) Format $format;
-    private(set) int $rating;
-    private(set) array $item;
-    private(set) LanguageId $languageId;
-    private(set) VersionGroup $versionGroup;
-
+    private(set) string $redirect = '';
+    private(set) string $title = '';
+    private(set) array $format = [];
+    private(set) array $versionGroup = [];
+    private(set) array $breadcrumbs = [];
+    private(set) ?array $prevMonth = null;
+    private(set) array $thisMonth = [];
+    private(set) ?array $nextMonth = null;
     /** @var int[] $ratings */
     private(set) array $ratings = [];
-
+    private(set) int $rating = 0;
+    private(set) array $item = [];
     private(set) string $speedName = '';
-
-    /** @var BattleDataItemPokemon[] $pokemon */
-    private(set) array $pokemon = [];
-
+    private(set) array $pokemons = [];
 
     public function __construct(
-        private(set) readonly DateModel $dateModel,
         private readonly FormatRepositoryInterface $formatRepository,
         private readonly VersionGroupRepositoryInterface $vgRepository,
+        private readonly DateModel $dateModel,
+        private readonly IntlFormatterFactory $formatterFactory,
+        private readonly MonthControlFormatter $monthFormatter,
         private readonly ItemRepositoryInterface $itemRepository,
         private readonly RatingQueriesInterface $ratingQueries,
         private readonly DexItemRepositoryInterface $dexItemRepository,
         private readonly StatNameRepositoryInterface $statNameRepository,
         private readonly BattleDataItemPokemonRepositoryInterface $pokemonRepository,
     ) {}
-
 
     /**
      * Set data for the battle data item page.
@@ -56,40 +59,91 @@ final class BattleDataItemModel
         string $itemIdentifier,
         LanguageId $languageId,
     ): void {
-        $this->month = $month;
-        $this->rating = $rating;
+        $this->redirect = '';
+        $this->title = '';
+        $this->format = [];
+        $this->versionGroup = [];
+        $this->breadcrumbs = [];
+        $this->prevMonth = null;
+        $this->thisMonth = [];
+        $this->nextMonth = null;
+        $this->ratings = [];
+        $this->rating = 0;
         $this->item = [];
-        $this->languageId = $languageId;
+        $this->speedName = '';
+        $this->pokemons = [];
 
-        // Get the format.
-        $this->format = $this->formatRepository->getByIdentifier(
-            $formatIdentifier,
-            $languageId,
-        );
+        try {
+            $format = $this->formatRepository->getByIdentifier(
+                $formatIdentifier,
+                $languageId,
+            );
+        } catch (FormatNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return;
+        }
 
-        $this->versionGroup = $this->vgRepository->getById(
-            $this->format->versionGroupId
-        );
+        try {
+            $versionGroup = $this->vgRepository->getById($format->versionGroupId);
+        } catch (VersionGroupNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return; // This shouldn't happen.
+        }
+
+        try {
+            $item = $this->itemRepository->getByIdentifier($itemIdentifier);
+        } catch (ItemNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return;
+        }
 
         // Get the previous month and the next month.
-        $this->dateModel->setMonthAndFormat($month, $this->format->id);
-        $thisMonth = $this->dateModel->thisMonth;
+        $this->dateModel->setMonthAndFormat($month, $format->id);
         $prevMonth = $this->dateModel->prevMonth;
+        $thisMonth = $this->dateModel->thisMonth;
+        $nextMonth = $this->dateModel->nextMonth;
 
-        // Get the item.
-        $item = $this->itemRepository->getByIdentifier($itemIdentifier);
-
-        // Get the ratings for this month.
-        $this->ratings = $this->ratingQueries->getByMonthAndFormat(
-            $thisMonth,
-            $this->format->id,
-        );
+        $formatter = $this->formatterFactory->createFor($languageId);
+        $this->prevMonth = $this->monthFormatter->format($prevMonth, $formatter);
+        $this->thisMonth = $this->monthFormatter->format($thisMonth, $formatter);
+        $this->nextMonth = $this->monthFormatter->format($nextMonth, $formatter);
 
         $dexItem = $this->dexItemRepository->getById(
-            $this->format->versionGroupId,
+            $format->versionGroupId,
             $item->id,
             $languageId,
         );
+
+        $this->title = 'Porydex - Battle Data - ' . $this->thisMonth['name'] . ' '
+            . $format->name . ' - ' . $dexItem->name;
+
+        $this->format = [
+            'identifier' => $format->identifier,
+            'name' => $format->name,
+        ];
+        $this->versionGroup = [
+            'identifier' => $versionGroup->identifier,
+        ];
+
+        $this->breadcrumbs = [[
+            'url' => '/battle-data',
+            'text' => 'Battle Data',
+        ], [
+            'url' => "/battle-data/$month",
+            'text' => $this->thisMonth['name'],
+        ], [
+            'url' => "/battle-data/$month/$format->identifier/$rating",
+            'text' => $format->name,
+        ], [
+            'text' => $dexItem->name,
+        ]];
+
+        $this->ratings = $this->ratingQueries->getByMonthAndFormat(
+            $thisMonth,
+            $format->id,
+        );
+        $this->rating = $rating;
+
         $this->item = [
             'icon' => $dexItem->icon,
             'identifier' => $dexItem->identifier,
@@ -97,20 +151,27 @@ final class BattleDataItemModel
             'description' => $dexItem->description,
         ];
 
-        $speedName = $this->statNameRepository->getByLanguageAndStat(
-            $languageId,
-            new StatId(StatId::SPEED),
-        );
+        try {
+            $speedName = $this->statNameRepository->getByLanguageAndStat(
+                $languageId,
+                new StatId(StatId::SPEED),
+            );
+        } catch (StatNameNotFoundException) {
+            $this->redirect = "/battle-data/$month";
+            return; // This shouldn't happen.
+        }
         $this->speedName = $speedName->name;
 
-        // Get the Pokémon usage data.
-        $this->pokemon = $this->pokemonRepository->getByMonth(
+        $pokemons = $this->pokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,
-            $this->format->id,
+            $format->id,
             $rating,
             $item->id,
             $languageId,
         );
+        foreach ($pokemons as $pokemon) {
+            $this->pokemons[] = $pokemon->toArray($formatter);
+        }
     }
 }

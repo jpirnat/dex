@@ -40,26 +40,6 @@ final readonly class BattleDataAbilityView
         $thisMonth = $this->monthControlFormatter->format($thisMonth, $formatter);
         $nextMonth = $this->monthControlFormatter->format($nextMonth, $formatter);
 
-        // Get the Pokémon usage data.
-        $pokemonData = $this->model->pokemon;
-        $pokemons = [];
-        foreach ($pokemonData as $pokemon) {
-            $pokemons[] = [
-                'icon' => $pokemon->icon,
-                'identifier' => $pokemon->identifier,
-                'name' => $pokemon->name,
-                'pokemonPercent' => $pokemon->pokemonPercent,
-                'pokemonPercentText' => $formatter->formatPercent($pokemon->pokemonPercent),
-                'abilityPercent' => $pokemon->abilityPercent,
-                'abilityPercentText' => $formatter->formatPercent($pokemon->abilityPercent),
-                'usagePercent' => $pokemon->usagePercent,
-                'usagePercentText' => $formatter->formatPercent($pokemon->usagePercent),
-                'usageChange' => $pokemon->usageChange,
-                'usageChangeText' => $formatter->formatChange($pokemon->usageChange),
-                'baseSpeed' => $pokemon->baseSpeed,
-            ];
-        }
-
         // Navigation breadcrumbs.
         $formatIdentifier = $format->identifier;
         $breadcrumbs = [[
@@ -100,7 +80,7 @@ final readonly class BattleDataAbilityView
                 'description' => $ability['description'],
             ],
             'speedName' => $this->model->speedName,
-            'pokemons' => $pokemons,
+            'pokemons' => $this->model->pokemons,
         ]]);
     }
 }

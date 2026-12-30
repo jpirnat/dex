@@ -30,9 +30,7 @@ final class BattleDataAbilityModel
     private(set) array $ratings = [];
 
     private(set) string $speedName = '';
-
-    /** @var BattleDataAbilityPokemon[] $pokemon */
-    private(set) array $pokemon = [];
+    private(set) array $pokemons = [];
 
 
     public function __construct(
@@ -108,8 +106,7 @@ final class BattleDataAbilityModel
         );
         $this->speedName = $speedName->name;
 
-        // Get the Pokémon usage data.
-        $this->pokemon = $this->pokemonRepository->getByMonth(
+        $pokemons = $this->pokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,
             $this->format->id,
@@ -117,5 +114,8 @@ final class BattleDataAbilityModel
             $ability->id,
             $languageId,
         );
+        foreach ($pokemons as $pokemon) {
+            $this->pokemons[] = $pokemon->toArray($formatter);
+        }
     }
 }

@@ -27,7 +27,7 @@ final class BattleDataLeadsModel
     private(set) ?array $nextMonth = null;
     /** @var int[] $ratings */
     private(set) array $ratings = [];
-    private(set) int $rating;
+    private(set) int $rating = 0;
     private(set) string $speedName = '';
     private(set) array $pokemons = [];
     private(set) array $months = [];

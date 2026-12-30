@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Domain\Usage;
 
+use Jp\Dex\Presentation\IntlFormatter;
+
 final readonly class BattleDataItemPokemon
 {
     public function __construct(
@@ -15,4 +17,22 @@ final readonly class BattleDataItemPokemon
         private(set) float $usageChange,
         private(set) int $baseSpeed,
     ) {}
+
+    public function toArray(IntlFormatter $formatter): array
+    {
+        return [
+            'icon' => $this->icon,
+            'identifier' => $this->identifier,
+            'name' => $this->name,
+            'pokemonPercent' => $this->pokemonPercent,
+            'pokemonPercentText' => $formatter->formatPercent($this->pokemonPercent),
+            'itemPercent' => $this->itemPercent,
+            'itemPercentText' => $formatter->formatPercent($this->itemPercent),
+            'usagePercent' => $this->usagePercent,
+            'usagePercentText' => $formatter->formatPercent($this->usagePercent),
+            'usageChange' => $this->usageChange,
+            'usageChangeText' => $formatter->formatChange($this->usageChange),
+            'baseSpeed' => $this->baseSpeed,
+        ];
+    }
 }
