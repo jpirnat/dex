@@ -7,20 +7,20 @@ use DateTimeInterface;
 use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Moves\MoveId;
-use Jp\Dex\Domain\Usage\StatsMovePokemon;
-use Jp\Dex\Domain\Usage\StatsMovePokemonRepositoryInterface;
+use Jp\Dex\Domain\Usage\BattleDataMovePokemon;
+use Jp\Dex\Domain\Usage\BattleDataMovePokemonRepositoryInterface;
 use PDO;
 
-final readonly class DatabaseStatsMovePokemonRepository implements StatsMovePokemonRepositoryInterface
+final readonly class DatabaseBattleDataMovePokemonRepository implements BattleDataMovePokemonRepositoryInterface
 {
     public function __construct(
         private PDO $db,
     ) {}
 
     /**
-     * Get stats move Pokémon by month, format, rating, and move.
+     * Get battle data move Pokémon by month, format, rating, and move.
      *
-     * @return StatsMovePokemon[] Ordered by usage percent descending.
+     * @return BattleDataMovePokemon[] Ordered by usage percent descending.
      */
     public function getByMonth(
         DateTimeInterface $month,
@@ -78,7 +78,7 @@ final readonly class DatabaseStatsMovePokemonRepository implements StatsMovePoke
         $pokemons = [];
 
         while ($result = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $pokemon = new StatsMovePokemon(
+            $pokemon = new BattleDataMovePokemon(
                 $result['icon'] ?? '',
                 $result['identifier'],
                 $result['name'],

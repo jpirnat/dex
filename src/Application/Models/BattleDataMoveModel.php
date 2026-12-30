@@ -12,8 +12,8 @@ use Jp\Dex\Domain\Moves\MoveNameRepositoryInterface;
 use Jp\Dex\Domain\Moves\MoveRepositoryInterface;
 use Jp\Dex\Domain\Stats\StatId;
 use Jp\Dex\Domain\Stats\StatNameRepositoryInterface;
-use Jp\Dex\Domain\Usage\StatsMovePokemon;
-use Jp\Dex\Domain\Usage\StatsMovePokemonRepositoryInterface;
+use Jp\Dex\Domain\Usage\BattleDataMovePokemon;
+use Jp\Dex\Domain\Usage\BattleDataMovePokemonRepositoryInterface;
 use Jp\Dex\Domain\Versions\VersionGroup;
 use Jp\Dex\Domain\Versions\VersionGroupRepositoryInterface;
 
@@ -31,7 +31,7 @@ final class BattleDataMoveModel
 
     private(set) string $speedName = '';
 
-    /** @var StatsMovePokemon[] $pokemon */
+    /** @var BattleDataMovePokemon[] $pokemon */
     private(set) array $pokemon = [];
 
 
@@ -44,7 +44,7 @@ final class BattleDataMoveModel
         private readonly MoveNameRepositoryInterface $moveNameRepository,
         private readonly MoveDescriptionRepositoryInterface $moveDescriptionRepository,
         private readonly StatNameRepositoryInterface $statNameRepository,
-        private readonly StatsMovePokemonRepositoryInterface $statsMovePokemonRepository,
+        private readonly BattleDataMovePokemonRepositoryInterface $pokemonRepository,
     ) {}
 
 
@@ -109,7 +109,7 @@ final class BattleDataMoveModel
         $this->speedName = $speedName->name;
 
         // Get the Pokémon usage data.
-        $this->pokemon = $this->statsMovePokemonRepository->getByMonth(
+        $this->pokemon = $this->pokemonRepository->getByMonth(
             $thisMonth,
             $prevMonth,
             $this->format->id,

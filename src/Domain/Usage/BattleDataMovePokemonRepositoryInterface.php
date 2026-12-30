@@ -8,12 +8,12 @@ use Jp\Dex\Domain\Formats\FormatId;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Moves\MoveId;
 
-interface StatsMovePokemonRepositoryInterface
+interface BattleDataMovePokemonRepositoryInterface
 {
     /**
-     * Get stats move Pokémon by month, format, rating, and move.
+     * Get battle data move Pokémon by month, format, rating, and move.
      *
-     * @return StatsMovePokemon[] Ordered by usage percent descending.
+     * @return BattleDataMovePokemon[] Ordered by usage percent descending.
      */
     public function getByMonth(
         DateTimeInterface $month,
