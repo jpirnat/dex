@@ -121,7 +121,7 @@ final class DexMoveModel
             'hasAbilities' => $versionGroup->hasAbilities,
         ];
 
-        $this->move = $dexMove->asArray;
+        $this->move = $dexMove->toArray;
 
         // Set the move's detailed data.
         $this->setDetailedData($versionGroup->id, $move->id, $languageId);
@@ -248,7 +248,7 @@ final class DexMoveModel
             $versionGroup->id,
             $languageId,
         );
-        $this->types = DexType::asArray($dexTypes);
+        $this->types = DexType::toArray($dexTypes);
 
         $attackingMatchups = $this->typeMatchupRepository->getByAttackingType(
             $versionGroup->generationId,

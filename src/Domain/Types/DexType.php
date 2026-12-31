@@ -11,7 +11,7 @@ final class DexType
         private(set) readonly string $icon,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get => [
             'identifier' => $this->identifier,
             'name' => $this->name,
@@ -22,12 +22,12 @@ final class DexType
     /**
      * @param self[] $types
      */
-    public static function asArray(array $types): array
+    public static function toArray(array $types): array
     {
         $t = [];
 
         foreach ($types as $type) {
-            $t[] = $type->asArray;
+            $t[] = $type->toArray;
         }
 
         return $t;

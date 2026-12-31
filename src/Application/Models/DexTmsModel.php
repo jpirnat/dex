@@ -89,13 +89,8 @@ final class DexTmsModel
             $move = $moves[$moveId];
 
             $this->machines[] = [
-                'item' => [
-                    'icon' => $item->icon,
-                    'identifier' => $item->identifier,
-                    'name' => $item->name,
-                    'description' => $item->description,
-                ],
-                'move' => $move->asArray,
+                'item' => $item->toArray,
+                'move' => $move->toArray,
             ];
         }
     }

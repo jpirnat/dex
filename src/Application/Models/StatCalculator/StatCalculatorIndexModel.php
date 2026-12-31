@@ -71,7 +71,7 @@ final class StatCalculatorIndexModel
 
         $pokemons = $this->queries->getPokemons($versionGroup->id, $languageId);
         foreach ($pokemons as $pokemon) {
-            $this->pokemons[] = $pokemon->asArray;
+            $this->pokemons[] = $pokemon->toArray;
         }
 
         $natures = $this->queries->getNatures($languageId);

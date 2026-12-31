@@ -52,7 +52,7 @@ final class DexPokemonMatchupsModel
             $versionGroup->id,
             $languageId,
         );
-        $this->types = DexType::asArray($allTypes);
+        $this->types = DexType::toArray($allTypes);
         foreach ($allTypes as $type) {
             $this->damageTaken[self::NO_ABILITY][$type->identifier] = 1;
         }

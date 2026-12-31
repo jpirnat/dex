@@ -12,7 +12,7 @@ final class ExpandedDexPokemonAbility
         private(set) readonly bool $isHiddenAbility,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get => [
             'identifier' => $this->identifier,
             'name' => $this->name,
@@ -24,12 +24,12 @@ final class ExpandedDexPokemonAbility
     /**
      * @param self[] $abilities
      */
-    public static function asArray(array $abilities): array
+    public static function toArray(array $abilities): array
     {
         $a = [];
 
         foreach ($abilities as $ability) {
-            $a[] = $ability->asArray;
+            $a[] = $ability->toArray;
         }
 
         return $a;

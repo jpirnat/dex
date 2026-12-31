@@ -143,12 +143,7 @@ final class BattleDataItemModel
         );
         $this->rating = $rating;
 
-        $this->item = [
-            'icon' => $dexItem->icon,
-            'identifier' => $dexItem->identifier,
-            'name' => $dexItem->name,
-            'description' => $dexItem->description,
-        ];
+        $this->item = $dexItem->toArray;
 
         try {
             $speedName = $this->statNameRepository->getByLanguageAndStat(

@@ -165,7 +165,7 @@ final class AveragedPokemonModel
             'identifier' => $expandedDexPokemon->identifier,
             'name' => $expandedDexPokemon->name,
             'sprite' => $expandedDexPokemon->sprite,
-            'types' => DexType::asArray($expandedDexPokemon->types),
+            'types' => DexType::toArray($expandedDexPokemon->types),
             'baseStats' => $expandedDexPokemon->baseStats,
             'bst' => $expandedDexPokemon->bst,
             'smogonDexIdentifier' => $pokemon->smogonDexIdentifier,

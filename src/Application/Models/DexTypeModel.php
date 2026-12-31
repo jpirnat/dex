@@ -123,7 +123,7 @@ final class DexTypeModel
             $versionGroup->id,
             $languageId,
         );
-        $this->types = DexType::asArray($dexTypes);
+        $this->types = DexType::toArray($dexTypes);
 
         $this->damageDealt = [];
         $this->damageTaken = [];
@@ -151,7 +151,7 @@ final class DexTypeModel
             $languageId,
         );
         foreach ($dexPokemons as $dexPokemon) {
-            $this->pokemon[] = $dexPokemon->asArray;
+            $this->pokemon[] = $dexPokemon->toArray;
         }
 
         $this->stats = $this->dexStatRepository->getByVersionGroup(
@@ -166,7 +166,7 @@ final class DexTypeModel
             $languageId,
         );
         foreach ($dexMoves as $dexMove) {
-            $this->moves[] = $dexMove->asArray;
+            $this->moves[] = $dexMove->toArray;
         }
     }
 }

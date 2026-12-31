@@ -90,12 +90,7 @@ final class DexItemModel
             'identifier' => $versionGroup->identifier,
         ];
 
-        $this->item = [
-            'icon' => $dexItem->icon,
-            'identifier' => $dexItem->identifier,
-            'name' => $dexItem->name,
-            'description' => $dexItem->description,
-        ];
+        $this->item = $dexItem->toArray;
 
         $evolutions = $this->evolutionRepository->getByItem(
             $versionGroup->id,

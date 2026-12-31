@@ -11,7 +11,7 @@ final class DexCategory
         private(set) readonly string $name,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get => [
             'identifier' => $this->identifier,
             'icon' => $this->icon,
@@ -22,12 +22,12 @@ final class DexCategory
     /**
      * @param self[] $categories
      */
-    public static function asArray(array $categories): array
+    public static function toArray(array $categories): array
     {
         $c = [];
 
         foreach ($categories as $category) {
-            $c[] = $category->asArray;
+            $c[] = $category->toArray;
         }
 
         return $c;

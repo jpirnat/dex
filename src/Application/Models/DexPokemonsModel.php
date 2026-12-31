@@ -74,7 +74,7 @@ final class DexPokemonsModel
             $languageId,
         );
         foreach ($dexPokemons as $dexPokemon) {
-            $this->pokemon[] = $dexPokemon->asArray;
+            $this->pokemon[] = $dexPokemon->toArray;
         }
 
         $this->stats = $this->dexStatRepository->getByVersionGroup(

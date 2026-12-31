@@ -57,7 +57,7 @@ final class DexPokemonMovesModel
         $dexCategories = $this->dexCategoryRepository->getByLanguage(
             $languageId,
         );
-        $this->categories = DexCategory::asArray($dexCategories);
+        $this->categories = DexCategory::toArray($dexCategories);
 
         $this->learnsetVgs = $this->dexVgRepository->getByIntoVgWithPokemon(
             $versionGroupId,

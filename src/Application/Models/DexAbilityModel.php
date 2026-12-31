@@ -3,11 +3,10 @@ declare(strict_types=1);
 
 namespace Jp\Dex\Application\Models;
 
-use Jp\Dex\Domain\Abilities\AbilityDescriptionRepositoryInterface;
 use Jp\Dex\Domain\Abilities\AbilityId;
-use Jp\Dex\Domain\Abilities\AbilityNameRepositoryInterface;
 use Jp\Dex\Domain\Abilities\AbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\AbilityRepositoryInterface;
+use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\Abilities\Flags\AbilityFlagRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\DexPokemonRepositoryInterface;
@@ -31,8 +30,7 @@ final class DexAbilityModel
     public function __construct(
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly AbilityRepositoryInterface $abilityRepository,
-        private readonly AbilityNameRepositoryInterface $abilityNameRepository,
-        private readonly AbilityDescriptionRepositoryInterface $abilityDescriptionRepository,
+        private readonly DexAbilityRepositoryInterface $dexAbilityRepository,
         private readonly AbilityFlagRepositoryInterface $flagRepository,
         private readonly DexStatRepositoryInterface $dexStatRepository,
         private readonly DexPokemonRepositoryInterface $dexPokemonRepository,
@@ -70,18 +68,13 @@ final class DexAbilityModel
             return;
         }
 
-        $abilityName = $this->abilityNameRepository->getByLanguageAndAbility(
-            $languageId,
-            $ability->id,
-        );
-
-        $abilityDescription = $this->abilityDescriptionRepository->getByAbility(
+        $dexAbility = $this->dexAbilityRepository->getById(
             $versionGroup->id,
-            $languageId,
             $ability->id,
+            $languageId,
         );
 
-        $this->title = "Porydex - Abilities - $abilityName->name";
+        $this->title = 'Porydex - Abilities - ' . $dexAbility['name'];
         $this->breadcrumbs = [[
             'url' => "/dex/$versionGroup->identifier",
             'text' => 'Dex',
@@ -89,7 +82,7 @@ final class DexAbilityModel
             'url' => "/dex/$versionGroup->identifier/abilities",
             'text' => 'Abilities',
         ], [
-            'text' => $abilityName->name,
+            'text' => $dexAbility['name'],
         ]];
 
         $versionGroups = $this->vgRepository->getWithAbility($ability->id);
@@ -109,9 +102,9 @@ final class DexAbilityModel
         ];
 
         $this->ability = [
-            'identifier' => $ability->identifier,
-            'name' => $abilityName->name,
-            'description' => $abilityDescription->description,
+            'identifier' => $dexAbility['identifier'],
+            'name' => $dexAbility['name'],
+            'description' => $dexAbility['description'],
         ];
 
         $this->setFlags($versionGroup->id, $ability->id, $languageId);
@@ -124,7 +117,7 @@ final class DexAbilityModel
             $languageId,
         );
         foreach ($dexPokemons as $dexPokemon) {
-            $this->pokemon[] = $dexPokemon->asArray;
+            $this->pokemon[] = $dexPokemon->toArray;
         }
     }
 

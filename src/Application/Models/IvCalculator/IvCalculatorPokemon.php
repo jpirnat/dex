@@ -20,13 +20,13 @@ final class IvCalculatorPokemon
         private(set) readonly int $bst,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get {
             return [
                 'identifier' => $this->identifier,
                 'name' => $this->name,
                 'sprite' => $this->sprite,
-                'types' => DexType::asArray($this->types),
+                'types' => DexType::toArray($this->types),
                 'baseStats' => $this->baseStats,
                 'bst' => $this->bst,
             ];

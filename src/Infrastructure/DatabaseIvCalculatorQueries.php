@@ -18,6 +18,8 @@ final readonly class DatabaseIvCalculatorQueries implements IvCalculatorQueriesI
 
     /**
      * Get Pokémon for the IV calculator page.
+     *
+     * @return IvCalculatorPokemon[]
      */
     public function getPokemons(
         VersionGroupId $versionGroupId,

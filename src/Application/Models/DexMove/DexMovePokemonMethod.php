@@ -35,13 +35,13 @@ final class DexMovePokemonMethod
         uasort($this->pokemon, $sortBy);
     }
 
-    public array $asArray {
+    public array $toArray {
         get {
             return [
                 'identifier' => $this->identifier,
                 'name' => $this->name,
                 'description' => $this->description,
-                'pokemon' => DexMovePokemon::asArray($this->pokemon),
+                'pokemons' => DexMovePokemon::toArray($this->pokemon),
             ];
         }
     }
@@ -49,12 +49,12 @@ final class DexMovePokemonMethod
     /**
      * @param self[] $methods
      */
-    public static function asArray(array $methods): array
+    public static function toArray(array $methods): array
     {
         $m = [];
 
         foreach ($methods as $method) {
-            $m[] = $method->asArray;
+            $m[] = $method->toArray;
         }
 
         return $m;

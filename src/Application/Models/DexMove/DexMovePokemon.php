@@ -27,15 +27,15 @@ final class DexMovePokemon
         private(set) readonly int $sort,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get {
             return [
                 'vgData' => $this->versionGroupData,
                 'icon' => $this->icon,
                 'identifier' => $this->identifier,
                 'name' => $this->name,
-                'types' => DexType::asArray($this->types),
-                'abilities' => DexPokemonAbility::asArray($this->abilities),
+                'types' => DexType::toArray($this->types),
+                'abilities' => DexPokemonAbility::toArray($this->abilities),
                 'baseStats' => $this->baseStats,
                 'bst' => $this->baseStatTotal,
                 'sort' => $this->sort,
@@ -46,12 +46,12 @@ final class DexMovePokemon
     /**
      * @param self[] $pokemons
      */
-    public static function asArray(array $pokemons): array
+    public static function toArray(array $pokemons): array
     {
         $p = [];
 
         foreach ($pokemons as $pokemon) {
-            $p[] = $pokemon->asArray;
+            $p[] = $pokemon->toArray;
         }
 
         return $p;

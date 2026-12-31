@@ -68,12 +68,7 @@ final class DexItemsModel
             $languageId,
         );
         foreach ($dexItems as $dexItem) {
-            $this->items[] = [
-                'icon' => $dexItem->icon,
-                'identifier' => $dexItem->identifier,
-                'name' => $dexItem->name,
-                'description' => $dexItem->description,
-            ];
+            $this->items[] = $dexItem->toArray;
         }
     }
 }

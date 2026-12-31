@@ -30,17 +30,17 @@ final class DexPokemon
         private(set) readonly int $sort,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get {
             return [
                 'icon' => $this->icon,
                 'identifier' => $this->identifier,
                 'name' => $this->name,
-                'types' => DexType::asArray($this->types),
-                'abilities' => DexPokemonAbility::asArray($this->abilities),
+                'types' => DexType::toArray($this->types),
+                'abilities' => DexPokemonAbility::toArray($this->abilities),
                 'baseStats' => $this->baseStats,
                 'bst' => $this->bst,
-                'eggGroups' => DexEggGroup::asArray($this->eggGroups),
+                'eggGroups' => DexEggGroup::toArray($this->eggGroups),
                 'genderRatio' => [
                     'icon' => $this->genderRatio->icon,
                     'description' => $this->genderRatio->description,

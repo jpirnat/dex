@@ -20,13 +20,13 @@ final class DexPokemonMove
         private(set) readonly string $description,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get => [
             'vgData' => $this->versionGroupData,
             'identifier' => $this->identifier,
             'name' => $this->name,
-            'type' => $this->type->asArray,
-            'category' => $this->category->asArray,
+            'type' => $this->type->toArray,
+            'category' => $this->category->toArray,
             'pp' => $this->pp,
             'power' => $this->power,
             'accuracy' => $this->accuracy,

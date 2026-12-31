@@ -94,10 +94,7 @@ final class DexEggGroupModel
             'hasEvBasedStats' => $versionGroup->hasEvBasedStats,
         ];
 
-        $this->eggGroup = [
-            'identifier' => $dexEggGroup->identifier,
-            'name' => $dexEggGroup->name,
-        ];
+        $this->eggGroup = $dexEggGroup->toArray;
 
         $this->stats = $this->dexStatRepository->getByVersionGroup($versionGroup->id, $languageId);
 
@@ -107,7 +104,7 @@ final class DexEggGroupModel
             $languageId,
         );
         foreach ($dexPokemons as $dexPokemon) {
-            $this->pokemon[] = $dexPokemon->asArray;
+            $this->pokemon[] = $dexPokemon->toArray;
         }
     }
 }

@@ -147,7 +147,7 @@ final readonly class DexPokemonView
         $methods = [];
 
         foreach ($dexPokemonMoveMethods as $method) {
-            $methods[] = $method->asArray;
+            $methods[] = $method->toArray;
         }
 
         return $methods;

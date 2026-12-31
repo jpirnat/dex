@@ -123,7 +123,7 @@ final class DexPokemonModel
             'hasMoveDescriptions' => $versionGroup->id->hasMoveDescriptions(),
         ];
 
-        $this->pokemon = $expandedDexPokemon->asArray;
+        $this->pokemon = $expandedDexPokemon->toArray;
 
         $this->stats = $this->dexStatRepository->getByVersionGroup(
             $versionGroup->id,

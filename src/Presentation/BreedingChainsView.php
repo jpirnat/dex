@@ -32,7 +32,7 @@ final readonly class BreedingChainsView
                     'versionGroup' => $this->dexFormatter->formatDexVersionGroup(
                         $record->versionGroup
                     ),
-                    'eggGroups' => DexEggGroup::asArray($record->eggGroups),
+                    'eggGroups' => DexEggGroup::toArray($record->eggGroups),
                     'genderRatio' => [
                         'icon' => $record->genderRatio->icon,
                         'description' => $record->genderRatio->description,

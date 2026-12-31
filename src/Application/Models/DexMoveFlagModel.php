@@ -101,7 +101,7 @@ final class DexMoveFlagModel
             $languageId,
         );
         foreach ($dexMoves as $dexMove) {
-            $this->moves[] = $dexMove->asArray;
+            $this->moves[] = $dexMove->toArray;
         }
     }
 }

@@ -84,10 +84,10 @@ final class AdvancedMoveSearchIndexModel
             $versionGroup->id,
             $languageId,
         );
-        $this->types = DexType::asArray($dexTypes);
+        $this->types = DexType::toArray($dexTypes);
 
         $dexCategories = $this->dexCategoryRepository->getByLanguage($languageId);
-        $this->categories = DexCategory::asArray($dexCategories);
+        $this->categories = DexCategory::toArray($dexCategories);
 
         $flags = $this->flagRepository->getByVersionGroupPlural(
             $versionGroup->id,

@@ -10,7 +10,7 @@ final class DexEggGroup
         private(set) readonly string $name,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get => [
             'identifier' => $this->identifier,
             'name' => $this->name,
@@ -20,12 +20,12 @@ final class DexEggGroup
     /**
      * @param self[] $eggGroups
      */
-    public static function asArray(array $eggGroups): array
+    public static function toArray(array $eggGroups): array
     {
         $e = [];
 
         foreach ($eggGroups as $eggGroup) {
-            $e[] = $eggGroup->asArray;
+            $e[] = $eggGroup->toArray;
         }
 
         return $e;

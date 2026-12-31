@@ -97,7 +97,7 @@ final class AdvancedMoveSearchSubmitModel
             $languageId,
         );
         foreach ($moves as $move) {
-            $this->moves[] = $move->asArray;
+            $this->moves[] = $move->toArray;
         }
     }
 }

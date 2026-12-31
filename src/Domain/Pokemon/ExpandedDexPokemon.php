@@ -65,14 +65,14 @@ final class ExpandedDexPokemon
         );
     }
 
-    public array $asArray {
+    public array $toArray {
         get {
             return [
                 'identifier' => $this->identifier,
                 'name' => $this->name,
                 'sprite' => $this->sprite,
-                'types' => DexType::asArray($this->types),
-                'abilities' => ExpandedDexPokemonAbility::asArray($this->abilities),
+                'types' => DexType::toArray($this->types),
+                'abilities' => ExpandedDexPokemonAbility::toArray($this->abilities),
                 'baseStats' => $this->baseStats,
                 'bst' => $this->bst,
                 'baseExperience' => $this->baseExperience,
@@ -84,7 +84,7 @@ final class ExpandedDexPokemon
                     'name' => $this->experienceGroup->name,
                     'points' => $this->experienceGroup->points,
                 ],
-                'eggGroups' => DexEggGroup::asArray($this->eggGroups),
+                'eggGroups' => DexEggGroup::toArray($this->eggGroups),
                 'genderRatio' => [
                     'icon' => $this->genderRatio->icon,
                     'description' => $this->genderRatio->description,

@@ -141,7 +141,7 @@ final class AdvancedPokemonSearchSubmitModel
         }
 
         foreach ($pokemons as $pokemon) {
-            $this->pokemons[] = $pokemon->asArray;
+            $this->pokemons[] = $pokemon->toArray;
         }
     }
 

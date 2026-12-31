@@ -19,12 +19,12 @@ final class DexMove
         private(set) readonly string $description,
     ) {}
 
-    public array $asArray {
+    public array $toArray {
         get => [
             'identifier' => $this->identifier,
             'name' => $this->name,
-            'type' => $this->type->asArray,
-            'category' => $this->category->asArray,
+            'type' => $this->type->toArray,
+            'category' => $this->category->toArray,
             'pp' => $this->pp,
             'power' => $this->power,
             'accuracy' => $this->accuracy,

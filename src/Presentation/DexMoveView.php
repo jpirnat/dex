@@ -48,7 +48,7 @@ final readonly class DexMoveView
             'damageDealt' => $this->model->damageDealt,
             'flags' => $this->model->flags,
 
-            'methods' => DexMovePokemonMethod::asArray($methods),
+            'methods' => DexMovePokemonMethod::toArray($methods),
             'learnsetVgs' => $this->dexFormatter->formatDexVersionGroups($learnsetVgs),
             'stats' => $stats,
         ]]);
