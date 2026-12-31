@@ -1,3 +1,5 @@
+const { ref, computed, watch, nextTick } = Vue;
+
 export default {
     name: 'dex-chart-drawer',
     props: {
@@ -6,35 +8,27 @@ export default {
             default: () => [],
         },
     },
-    data() {
-        return {
-            isLoading: true,
+    setup(props) {
+        const isVisible = ref(false);
+        const isLoading = ref(true);
 
-            isVisible: false,
-            chart: null,
-            chartTitle: "Loading...",
-            lines: [],
-            responseLines: [],
-            locale: 'en',
-            addingAnotherLine: false,
-            seeingAllRatings: false,
-        };
-    },
-    computed: {
-        chartData() {
+        const responseLines = ref([]);
+        const chartData = computed(function() {
             return {
-                datasets: this.responseLines.map(l => {
+                datasets: responseLines.value.map(l => {
                     return {
                         label: l.label,
                         data: l.data, // This is already in {x: 'YYYY-MM', y: Number} format.
                         borderColor: l.color,
                         fill: false,
                         tension: 0.4,
-                    }
+                    };
                 }),
             };
-        },
-        chartOptions() {
+        });
+
+        const chartTitle = ref('Loading...');
+        const chartOptions = computed(function() {
             return {
                 scales: {
                     x: {
@@ -51,10 +45,10 @@ export default {
                 plugins: {
                     title: {
                         display: true,
-                        text: this.chartTitle,
+                        text: chartTitle.value,
                         font: {
                             size: 16,
-                        }
+                        },
                     },
                     tooltip: {
                         mode: 'nearest',
@@ -62,11 +56,114 @@ export default {
                     },
                 },
             };
-        },
-        chartUrl() {
-            const encoded = encodeURIComponent(JSON.stringify(this.lines))
+        });
+
+        let chart = null;
+        const renderChart = function() {
+            if (chart) {
+                chart.destroy();
+            }
+
+            let ctx = document.getElementById('dex-chart__canvas').getContext('2d');
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: chartData.value,
+                options: chartOptions.value,
+            });
+        };
+
+        const lines = ref([]);
+        const chartUrl = computed(function() {
+            const encoded = encodeURIComponent(JSON.stringify(lines.value))
             return `/battle-data/chart?lines=${encoded}`;
-        },
+        });
+
+        const addingAnotherLine = ref(false);
+        const seeingAllRatings = ref(false);
+        const addLine = function(line) {
+            if (addingAnotherLine.value) {
+                lines.value.push(line);
+
+                return;
+            }
+
+            lines.value = [line];
+        };
+        const addAnotherLine = function() {
+            addingAnotherLine.value = true;
+            seeingAllRatings.value = false;
+            isVisible.value = false;
+        };
+        const seeAllRatings = function() {
+            if (lines.value.length !== 1) {
+                return;
+            }
+
+            const oldLine = lines.value[0];
+            lines.value = [];
+            props.ratings.forEach(r => {
+                const newLine = Object.assign({}, oldLine);
+                newLine.rating = r;
+                lines.value.push(newLine);
+            });
+
+            seeingAllRatings.value = true;
+        };
+        const closeAndClear = function() {
+            addingAnotherLine.value = false;
+            seeingAllRatings.value = false;
+            isVisible.value = false;
+        };
+
+        const locale = ref('en');
+
+        watch(
+            lines,
+            async () => {
+                isVisible.value = true;
+
+                isLoading.value = true;
+                const response = await fetch('/battle-data/chart', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: new Headers({
+                        'Content-Type': 'application/json',
+                    }),
+                    body: JSON.stringify({
+                        lines: lines.value,
+                    }),
+                });
+                const json = await response.json();
+
+                isLoading.value = false;
+
+                if (!json.data) {
+                    return;
+                }
+
+                const data = json.data;
+
+                chartTitle.value = data.chartTitle;
+                responseLines.value = data.lines;
+                locale.value = data.locale;
+
+                await nextTick();
+                renderChart();
+            },
+            { deep: 1 },
+        );
+
+        return {
+            addLine, // Used externally.
+            isVisible,
+            isLoading,
+            chartUrl,
+            addAnotherLine,
+            seeingAllRatings,
+            seeAllRatings,
+            responseLines,
+            closeAndClear,
+        };
     },
     template: `
         <div v-show="isVisible">
@@ -101,88 +198,4 @@ export default {
             <div class="dex-drawer__overlay" @click="closeAndClear"></div>
         </div>
     `,
-    methods: {
-        renderChart() {
-            if (this.chart) {
-                this.chart.destroy();
-            }
-
-            let ctx = document.getElementById('dex-chart__canvas').getContext('2d');
-            this.chart = new Chart(ctx, {
-                type: 'line',
-                data: this.chartData,
-                options: this.chartOptions,
-            });
-        },
-        addLine(line) {
-            if (this.addingAnotherLine) {
-                this.lines.push(line);
-
-                return;
-            }
-
-            this.lines = [line];
-        },
-        addAnotherLine() {
-            this.addingAnotherLine = true;
-            this.seeingAllRatings = false;
-            this.isVisible = false;
-        },
-        seeAllRatings() {
-            if (this.lines.length !== 1) {
-                return;
-            }
-
-            const oldLine = this.lines[0];
-            this.lines = [];
-            this.ratings.forEach(r => {
-                const newLine = Object.assign({}, oldLine);
-                newLine.rating = r;
-                this.lines.push(newLine);
-            });
-
-            this.seeingAllRatings = true;
-        },
-        closeAndClear() {
-            this.addingAnotherLine = false;
-            this.seeingAllRatings = false;
-            this.isVisible = false;
-        },
-    },
-    watch: {
-        lines: {
-            deep: 1,
-            async handler() {
-                this.isVisible = true;
-
-                this.isLoading = true;
-                const response = await fetch('/battle-data/chart', {
-                    method: 'POST',
-                    credentials: 'same-origin',
-                    headers: new Headers({
-                        'Content-Type': 'application/json',
-                    }),
-                    body: JSON.stringify({
-                        lines: this.lines,
-                    }),
-                });
-                const json = await response.json();
-
-                this.isLoading = false;
-
-                if (!json.data) {
-                    return;
-                }
-
-                const data = json.data;
-
-                this.chartTitle = data.chartTitle;
-                this.responseLines = data.lines;
-                this.locale = data.locale;
-
-                await this.$nextTick();
-                this.renderChart();
-            },
-        },
-    },
 };

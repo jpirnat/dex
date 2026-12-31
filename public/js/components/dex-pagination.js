@@ -1,3 +1,5 @@
+const { ref, computed } = Vue;
+
 const { Dropdown } = FloatingVue;
 
 export default {
@@ -20,25 +22,21 @@ export default {
         },
     },
     emits: ['update:currentPage'],
-    data() {
-        return {
-            inputPage: this.currentPage,
-        };
-    },
-    computed: {
-        numberOfPages() {
-            return Math.ceil(this.numberOfItems / this.itemsPerPage);
-        },
-        visiblePages() {
+    setup(props, ctx) {
+        const numberOfPages = computed(function() {
+            return Math.ceil(props.numberOfItems / props.itemsPerPage);
+        });
+
+        const visiblePages = computed(function() {
             const visiblePages = [];
 
             const first = 1;
-            const last = this.numberOfPages;
+            const last = numberOfPages.value;
 
             const numberOfVisiblePages = 9; // Includes the ellipsis boxes.
 
             // If there are few enough pages, just show them all.
-            if (this.numberOfPages <= numberOfVisiblePages) {
+            if (numberOfPages.value <= numberOfVisiblePages) {
                 for (let page = first; page <= last; page++) {
                     visiblePages.push({ number: page });
                 }
@@ -47,7 +45,7 @@ export default {
 
             // If we're in the beginning section, show pages from first through
             // [number of visible pages, minus 1 for the ellipsis box].
-            if (this.currentPage <= numberOfVisiblePages - 2) {
+            if (props.currentPage <= numberOfVisiblePages - 2) {
                 for (let page = first; page <= numberOfVisiblePages - 1; page++) {
                     visiblePages.push({ number: page });
                 }
@@ -57,7 +55,7 @@ export default {
 
             // If we're in the end section, show pages from [last minus number
             // of visible pages] through last.
-            if (this.currentPage >= last - numberOfVisiblePages + 3) {
+            if (props.currentPage >= last - numberOfVisiblePages + 3) {
                 visiblePages.push({ gap: true });
                 for (let page = last - numberOfVisiblePages + 2; page <= last; page++) {
                     visiblePages.push({ number: page });
@@ -67,15 +65,31 @@ export default {
 
             // We're in the middle section. Show pages from (current page - 3) through
             // (current page + 3).
-            const leftLimit = this.currentPage - 3;
-            const rightLimit = this.currentPage + 3;
+            const leftLimit = props.currentPage - 3;
+            const rightLimit = props.currentPage + 3;
             visiblePages.push({ gap: true });
             for (let page = leftLimit; page <= rightLimit; page++) {
                 visiblePages.push({ number: page });
             }
             visiblePages.push({ gap: true });
             return visiblePages;
-        },
+        });
+
+        const inputPage = ref(props.currentPage);
+        const setCurrentPage = function(page) {
+            page = Math.min(Math.max(1, page), numberOfPages.value);
+
+            inputPage.value = page;
+
+            ctx.emit('update:currentPage', page);
+        };
+
+        return {
+            setCurrentPage,
+            visiblePages,
+            numberOfPages,
+            inputPage,
+        };
     },
     template: `
         <nav class="dex-pagination" v-if="numberOfItems > itemsPerPage">
@@ -88,18 +102,20 @@ export default {
                 >
                     &laquo;
                 </li>
-                <li class="dex-pagination__page" @click="setCurrentPage(currentPage - 1)"
+                <li class="dex-pagination__page"
                     :class="{
                         'dex-pagination__page--disabled': currentPage === 1,
                     }"
+                    @click="setCurrentPage(currentPage - 1)"
                 >
                     &lsaquo;
                 </li>
                 <template v-for="page in visiblePages">
-                    <li v-if="page.number" class="dex-pagination__page" @click="setCurrentPage(page.number)"
+                    <li v-if="page.number" class="dex-pagination__page"
                         :class="{
                             'dex-pagination__page--current': currentPage === page.number,
                         }"
+                        @click="setCurrentPage(page.number)"
                     >
                         {{ page.number }}
                     </li>
@@ -120,10 +136,11 @@ export default {
                         </template>
                     </dropdown>
                 </template>
-                <li class="dex-pagination__page" @click="setCurrentPage(currentPage + 1)"
+                <li class="dex-pagination__page"
                     :class="{
                         'dex-pagination__page--disabled': currentPage === numberOfPages,
                     }"
+                    @click="setCurrentPage(currentPage + 1)"
                 >
                     &rsaquo;
                 </li>
@@ -138,13 +155,4 @@ export default {
             </ol>
         </nav>
     `,
-    methods: {
-        setCurrentPage(page) {
-            page = Math.min(Math.max(1, page), this.numberOfPages);
-
-            this.inputPage = page;
-
-            this.$emit('update:currentPage', page);
-        },
-    },
 };

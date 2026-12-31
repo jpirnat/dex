@@ -17,7 +17,7 @@ const app = createApp({
                         borderColor: l.color,
                         fill: false,
                         tension: 0.4,
-                    }
+                    };
                 }),
             };
         });
@@ -42,7 +42,7 @@ const app = createApp({
                         text: chartTitle.value,
                         font: {
                             size: 16,
-                        }
+                        },
                     },
                     tooltip: {
                         mode: 'nearest',
@@ -52,10 +52,10 @@ const app = createApp({
             };
         });
 
-        const chart = ref(null);
+        let chart = null;
         const renderChart = function() {
             let ctx = document.getElementById('dex-chart__canvas').getContext('2d');
-            chart.value = new Chart(ctx, {
+            chart = new Chart(ctx, {
                 type: 'line',
                 data: chartData.value,
                 options: chartOptions.value,
