@@ -1,3 +1,5 @@
+const { ref, watch } = Vue;
+
 export default {
     name: 'battle-data-pokemon-abilities',
     props: {
@@ -22,10 +24,56 @@ export default {
             default: '',
         },
     },
-    data() {
+    emits: ['add-chart-line'],
+    setup(props, ctx) {
+        const abilities = ref([]);
+        watch(
+            () => props.abilities,
+            () => abilities.value = [...props.abilities],
+            { immediate: true },
+        );
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(columnName, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== columnName) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = columnName;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            abilities.value.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
+        };
+
+        const addChartLine = function(ability) {
+            ctx.emit('add-chart-line', {
+                type: 'moveset-ability',
+                format: props.format,
+                rating: props.rating,
+                pokemon: props.pokemon,
+                ability: ability.identifier,
+            });
+        };
+
         return {
-            sortColumn: '',
-            sortDirection: '',
+            sortColumn,
+            sortDirection,
+            sortBy,
+            abilities,
+            addChartLine,
         };
     },
     template: `
@@ -80,37 +128,4 @@ export default {
             </tbody>
         </table>
     `,
-    methods: {
-        sortBy(columnName, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== columnName) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = columnName;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.abilities.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-        addChartLine(ability) {
-            this.$emit('add-chart-line', {
-                type: 'moveset-ability',
-                format: this.format,
-                rating: this.rating,
-                pokemon: this.pokemon,
-                ability: ability.identifier,
-            });
-        },
-    },
 };

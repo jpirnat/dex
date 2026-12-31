@@ -1,3 +1,5 @@
+const { ref, computed, watch } = Vue;
+
 import DexTypeLink from './dex-type-link.js';
 
 const { vTooltip } = FloatingVue;
@@ -41,16 +43,80 @@ export default {
             default: 1,
         },
     },
-    data() {
-        return {
-            sortColumn: '',
-            sortDirection: '',
+    emits: ['add-chart-line'],
+    setup(props, ctx) {
+        const moves = ref([]);
+        watch(
+            () => props.moves,
+            () => moves.value = [...props.moves],
+            { immediate: true },
+        );
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(columnName, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== columnName) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = columnName;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            moves.value.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
         };
-    },
-    computed: {
-        showPriority() {
-            return this.moves.some(m => m.priority !== 0);
-        },
+
+        const showPriority = computed(function() {
+            return moves.value.some(m => m.priority !== 0);
+        });
+
+        const powerText = function(move) {
+            if (move.power === 0) {
+                return '—'; // em dash
+            }
+            if (move.power === 1) {
+                return '*';
+            }
+            return move.power;
+        };
+        const accuracyText = function(move) {
+            if (move.accuracy === 101) {
+                return '—'; // em dash
+            }
+            return move.accuracy + '%';
+        };
+
+        const addChartLine = function(move) {
+            ctx.emit('add-chart-line', {
+                type: 'moveset-move',
+                format: props.format,
+                rating: props.rating,
+                pokemon: props.pokemon,
+                move: move.identifier,
+            });
+        };
+
+        return {
+            sortColumn,
+            sortDirection,
+            sortBy,
+            moves,
+            showPriority,
+            addChartLine,
+            powerText,
+            accuracyText,
+        };
     },
     template: `
         <table class="moveset-usage">
@@ -161,52 +227,4 @@ export default {
             </tbody>
         </table>
     `,
-    methods: {
-        sortBy(columnName, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== columnName) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = columnName;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.moves.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-        powerText(move) {
-            if (move.power === 0) {
-                return '—'; // em dash
-            }
-            if (move.power === 1) {
-                return '*';
-            }
-            return move.power;
-        },
-        accuracyText(move) {
-            if (move.accuracy === 101) {
-                return '—'; // em dash
-            }
-            return move.accuracy + '%';
-        },
-        addChartLine(move) {
-            this.$emit('add-chart-line', {
-                type: 'moveset-move',
-                format: this.format,
-                rating: this.rating,
-                pokemon: this.pokemon,
-                move: move.identifier,
-            });
-        },
-    },
 };

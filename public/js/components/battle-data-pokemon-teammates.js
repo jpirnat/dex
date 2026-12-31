@@ -1,3 +1,5 @@
+const { ref, watch } = Vue;
+
 const { vTooltip } = FloatingVue;
 FloatingVue.options.themes.tooltip.delay.show = 0;
 
@@ -28,10 +30,44 @@ export default {
             default: '',
         },
     },
-    data() {
+    setup(props) {
+        const teammates = ref([]);
+        watch(
+            () => props.teammates,
+            () => teammates.value = [...props.teammates],
+            { immediate: true },
+        );
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(columnName, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== columnName) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = columnName;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            teammates.value.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
+        };
+
         return {
-            sortColumn: '',
-            sortDirection: '',
+            sortColumn,
+            sortDirection,
+            sortBy,
+            teammates,
         };
     },
     template: `
@@ -74,28 +110,4 @@ export default {
             </tbody>
         </table>
     `,
-    methods: {
-        sortBy(columnName, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== columnName) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = columnName;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.teammates.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-    },
 };

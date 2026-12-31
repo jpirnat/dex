@@ -1,3 +1,5 @@
+const { ref, watch } = Vue;
+
 import DexTypeLink from './dex-type-link.js';
 
 export default {
@@ -31,10 +33,56 @@ export default {
             default: '',
         },
     },
-    data() {
+    emits: ['add-chart-line'],
+    setup(props, ctx) {
+        const teraTypes = ref([]);
+        watch(
+            () => props.teraTypes,
+            () => teraTypes.value = [...props.teraTypes],
+            { immediate: true },
+        );
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(columnName, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== columnName) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = columnName;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            teraTypes.value.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
+        };
+
+        const addChartLine = function(type) {
+            ctx.emit('add-chart-line', {
+                type: 'moveset-tera',
+                format: props.format,
+                rating: props.rating,
+                pokemon: props.pokemon,
+                tera: type.identifier,
+            });
+        };
+
         return {
-            sortColumn: '',
-            sortDirection: '',
+            sortColumn,
+            sortDirection,
+            sortBy,
+            teraTypes,
+            addChartLine,
         };
     },
     template: `
@@ -90,37 +138,4 @@ export default {
             </tbody>
         </table>
     `,
-    methods: {
-        sortBy(columnName, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== columnName) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = columnName;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.teraTypes.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-        addChartLine(type) {
-            this.$emit('add-chart-line', {
-                type: 'moveset-tera',
-                format: this.format,
-                rating: this.rating,
-                pokemon: this.pokemon,
-                tera: type.identifier,
-            });
-        },
-    },
 };
