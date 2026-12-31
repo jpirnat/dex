@@ -1,3 +1,5 @@
+const { ref, computed } = Vue;
+
 import DexTypeLink from './dex-type-link.js';
 
 const { vTooltip } = FloatingVue;
@@ -44,24 +46,106 @@ export default {
             default: true,
         },
     },
-    data() {
-        return {
-            sortColumn: '',
-            sortDirection: '',
+    setup(props) {
+        const colspan = computed(function() {
+            const md = props.versionGroup.hasMoveDescriptions && props.showMoveDescriptions ? 1 : 0;
+            return 6 + props.versionGroups.length + md;
+        });
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            props.method.moves.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
         };
-    },
-    computed: {
-        colspan() {
-            return 6 + this.versionGroups.length + (this.showMoveDescriptions ? 1 : 0);
-        },
-        visibleMoves() {
-            return this.method.moves.filter(m => {
-                return this.versionGroups.some(vg => vg.identifier in m.vgData)
-                    && this.types.includes(m.type.identifier)
-                    && this.categories.includes(m.category.identifier)
+
+        const visibleMoves = computed(function() {
+            return props.method.moves.filter(m => {
+                return props.versionGroups.some(vg => vg.identifier in m.vgData)
+                    && props.types.includes(m.type.identifier)
+                    && props.categories.includes(m.category.identifier)
                 ;
             });
-        },
+        });
+
+        const pokemonMoveTooltip = function(pokemon, move, vg, method) {
+            if (method.identifier === 'level-up') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} at Level ${move.vgData[vg.identifier]}.`;
+            }
+            if (method.identifier === 'machine') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${move.vgData[vg.identifier].item}.`;
+            }
+            if (method.identifier === 'egg') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} as an Egg Move. Click for breeding chains.`;
+            }
+            if (method.identifier === 'sketch') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
+            }
+            if (method.identifier === 'tutor') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
+            }
+            if (method.identifier === 'light-ball') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} as an Egg Move if a parent is holding a ${method.name}.`;
+            }
+            if (method.identifier === 'form-change') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} when it changes to this form.`;
+            }
+            if (method.identifier === 'reminder') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
+            }
+            if (method.identifier === 'shadow') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} as a ${method.name} move.`;
+            }
+            if (method.identifier === 'purification') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} when it is purified.`;
+            }
+            return '';
+        };
+
+        const powerText = function(move) {
+            if (move.power === 0) {
+                return '—'; // em dash
+            }
+            if (move.power === 1) {
+                return '*';
+            }
+            return move.power;
+        };
+        const accuracyText = function(move) {
+            if (move.accuracy === 101) {
+                return '—'; // em dash
+            }
+            return move.accuracy + '%';
+        };
+
+        return {
+            colspan,
+            sortColumn,
+            sortDirection,
+            sortBy,
+            visibleMoves,
+            pokemonMoveTooltip,
+            powerText,
+            accuracyText,
+        };
     },
     template: `
         <tbody :id="method.identifier + '-moves'">
@@ -215,76 +299,4 @@ export default {
             </tr>
         </tbody>
     `,
-    methods: {
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.method.moves.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-        pokemonMoveTooltip(pokemon, move, vg, method) {
-            if (method.identifier === 'level-up') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} at Level ${move.vgData[vg.identifier]}.`;
-            }
-            if (method.identifier === 'machine') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${move.vgData[vg.identifier].item}.`;
-            }
-            if (method.identifier === 'egg') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} as an Egg Move. Click for breeding chains.`;
-            }
-            if (method.identifier === 'sketch') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
-            }
-            if (method.identifier === 'tutor') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
-            }
-            if (method.identifier === 'light-ball') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} as an Egg Move if a parent is holding a ${method.name}.`;
-            }
-            if (method.identifier === 'form-change') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} when it changes to this form.`;
-            }
-            if (method.identifier === 'reminder') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}`;
-            }
-            if (method.identifier === 'shadow') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} as a ${method.name} move.`;
-            }
-            if (method.identifier === 'purification') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} when it is purified.`;
-            }
-            return '';
-        },
-        powerText(move) {
-            if (move.power === 0) {
-                return '—'; // em dash
-            }
-            if (move.power === 1) {
-                return '*';
-            }
-            return move.power;
-        },
-        accuracyText(move) {
-            if (move.accuracy === 101) {
-                return '—'; // em dash
-            }
-            return move.accuracy + '%';
-        },
-    },
 };

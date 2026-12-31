@@ -1,3 +1,5 @@
+const { ref, computed } = Vue;
+
 import DexTypeLink from './dex-type-link.js';
 
 const { vTooltip } = FloatingVue;
@@ -33,19 +35,82 @@ export default {
             default: () => [],
         },
     },
-    data() {
-        return {
-            sortColumn: '',
-            sortDirection: '',
+    setup(props) {
+        const colspan = computed(function() {
+            return 4 + props.versionGroups.length + props.stats.length + (props.versionGroup.hasAbilities ? 1 : 0);
+        });
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            props.method.pokemons.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
         };
-    },
-    computed: {
-        colspan() {
-            return 4 + this.versionGroups.length + this.stats.length + (this.versionGroup.hasAbilities ? 1 : 0);
-        },
-        visiblePokemons() {
-            return this.method.pokemons.filter(p => this.versionGroups.some(vg => vg.identifier in p.vgData));
-        },
+
+        const visiblePokemons = computed(function() {
+            return props.method.pokemons.filter(p => props.versionGroups.some(vg => vg.identifier in p.vgData));
+        });
+
+        const pokemonMoveTooltip = function(pokemon, move, vg, method) {
+            if (method.identifier === 'level-up') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} at Level ${pokemon.vgData[vg.identifier]}.`;
+            }
+            if (method.identifier === 'machine') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${pokemon.vgData[vg.identifier]}.`;
+            }
+            if (method.identifier === 'egg') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} as an Egg Move. Click for breeding chains.`;
+            }
+            if (method.identifier === 'sketch') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
+            }
+            if (method.identifier === 'tutor') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
+            }
+            if (method.identifier === 'light-ball') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} as an Egg Move if a parent is holding a ${method.name}.`;
+            }
+            if (method.identifier === 'form-change') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} when it changes to this form.`;
+            }
+            if (method.identifier === 'reminder') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
+            }
+            if (method.identifier === 'shadow') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} as a ${method.name} move.`;
+            }
+            if (method.identifier === 'purification') {
+                return `${pokemon.name} learns ${move.name} in ${vg.name} when it is purified.`;
+            }
+            return '';
+        };
+
+        return {
+            colspan,
+            sortColumn,
+            sortDirection,
+            sortBy,
+            visiblePokemons,
+            pokemonMoveTooltip,
+        };
     },
     template: `
         <tbody :id="'via-' + method.identifier">
@@ -208,61 +273,4 @@ export default {
             </tr>
         </tbody>
     `,
-    methods: {
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.method.pokemons.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-        pokemonMoveTooltip(pokemon, move, vg, method) {
-            if (method.identifier === 'level-up') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} at Level ${pokemon.vgData[vg.identifier]}.`;
-            }
-            if (method.identifier === 'machine') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${pokemon.vgData[vg.identifier]}.`;
-            }
-            if (method.identifier === 'egg') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} as an Egg Move. Click for breeding chains.`;
-            }
-            if (method.identifier === 'sketch') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
-            }
-            if (method.identifier === 'tutor') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}.`;
-            }
-            if (method.identifier === 'light-ball') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} as an Egg Move if a parent is holding a ${method.name}.`;
-            }
-            if (method.identifier === 'form-change') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} when it changes to this form.`;
-            }
-            if (method.identifier === 'reminder') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} via ${method.name}`;
-            }
-            if (method.identifier === 'shadow') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} as a ${method.name} move.`;
-            }
-            if (method.identifier === 'purification') {
-                return `${pokemon.name} learns ${move.name} in ${vg.name} when it is purified.`;
-            }
-            return '';
-        },
-    },
 };
