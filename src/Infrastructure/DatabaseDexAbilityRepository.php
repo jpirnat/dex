@@ -51,8 +51,8 @@ final readonly class DatabaseDexAbilityRepository implements DexAbilityRepositor
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return [
-            'identifier' => $result['identifier'],
-            'name' => $result['name'],
+            'identifier' => $result['identifier'] ?? '-',
+            'name' => $result['name'] ?? '-',
             'description' => $result['description'] ?? '-',
         ];
     }
