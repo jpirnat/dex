@@ -1,3 +1,5 @@
+const { ref, computed, watch } = Vue;
+
 import DexTypeLink from './dex-type-link.js';
 import DexPokemonMethodMoves from './dex-pokemon-method-moves.js';
 
@@ -45,69 +47,127 @@ export default {
             default: () => [],
         },
     },
-    data() {
-        const showTransferMoves = JSON.parse(
-            window.localStorage.getItem('dexPokemonShowTransferMoves') ?? 'false'
-        );
-        const showMoveDescriptions = JSON.parse(
-            window.localStorage.getItem('dexPokemonShowMoveDescriptions') ?? 'true'
-        );
-
-        return {
-            showTransferMoves: showTransferMoves,
-            showTypeFilters: false,
-            filterTypes: [],
-            showCategoryFilters: false,
-            filterCategories: [],
-            showMoveDescriptions: showMoveDescriptions,
-        };
-    },
-    computed: {
-        hasTransferMoves() {
+    setup(props) {
+        const hasTransferMoves = computed(function() {
             // The Pokémon has transfer moves if there are multiple generations
             // among the version groups.
-            const generationIds = this.versionGroups.map(vg => vg.generationId);
+            const generationIds = props.versionGroups.map(vg => vg.generationId);
             return new Set(generationIds).size > 1;
-        },
-        visibleVersionGroups() {
-            if (this.showTransferMoves) {
-                return this.versionGroups;
+        });
+
+        const showTransferMovesJson = window.localStorage.getItem('dexPokemonShowTransferMoves') ?? 'false';
+        const showTransferMovesParsed = JSON.parse(showTransferMovesJson);
+        const showTransferMoves = ref(showTransferMovesParsed);
+
+        const toggleTransferMoves = function() {
+            showTransferMoves.value = !showTransferMoves.value;
+            window.localStorage.setItem('dexPokemonShowTransferMoves', showTransferMoves.value);
+        };
+
+        const showTypeFilters = ref(false);
+        const toggleTypeFilters = function() {
+            showTypeFilters.value = !showTypeFilters.value;
+        };
+
+        const filterTypes = ref([]);
+        watch(
+            () => props.types,
+            () => filterTypes.value = props.types.map(t => t.identifier),
+            { immediate: true },
+        );
+
+        const selectAllTypes = function() {
+            filterTypes.value = props.types.map(t => t.identifier);
+        };
+        const unselectAllTypes = function() {
+            filterTypes.value = [];
+        };
+
+        const showCategoryFilters = ref(false);
+        const toggleCategoryFilters = function() {
+            showCategoryFilters.value = !showCategoryFilters.value;
+        };
+
+        const filterCategories = ref([]);
+        watch(
+            () => props.categories,
+            () => filterCategories.value = props.categories.map(c => c.identifier),
+            { immediate: true },
+        );
+
+        const selectAllCategories = function() {
+            filterCategories.value = props.categories.map(c => c.identifier);
+        };
+        const unselectAllCategories = function() {
+            filterCategories.value = [];
+        };
+
+        const visibleVersionGroups = computed(function() {
+            if (showTransferMoves.value) {
+                return props.versionGroups;
             }
 
-            return this.versionGroups.filter(vg => vg.generationId === this.versionGroup.generationId);
-        },
-        visibleTypes() {
-            if (!this.showTypeFilters || this.filterTypes.length === 0) {
-                return this.types.map(t => t.identifier);
+            return props.versionGroups.filter(vg => vg.generationId === props.versionGroup.generationId);
+        });
+        const visibleTypes = computed(function() {
+            if (!showTypeFilters.value || filterTypes.value.length === 0) {
+                return props.types.map(t => t.identifier);
             }
 
-            return this.filterTypes;
-        },
-        visibleCategories() {
-            if (!this.showCategoryFilters || this.filterCategories.length === 0) {
-                return this.categories.map(c => c.identifier);
+            return filterTypes.value;
+        });
+        const visibleCategories = computed(function() {
+            if (!showCategoryFilters.value || filterCategories.value.length === 0) {
+                return props.categories.map(c => c.identifier);
             }
 
-            return this.filterCategories;
-        },
-        visibleMethods() {
-            if (this.showTransferMoves && !this.showTypeFilters && !this.showCategoryFilters) {
-                return this.methods;
+            return filterCategories.value;
+        });
+        const visibleMethods = computed(function() {
+            if (showTransferMoves.value && !showTypeFilters.value && !showCategoryFilters.value) {
+                return props.methods;
             }
 
-            return this.methods.filter(me => {
+            return props.methods.filter(me => {
                 return me.moves.some(mo => {
-                    return this.visibleVersionGroups.some(vg => vg.identifier in mo.vgData)
-                        && this.visibleTypes.includes(mo.type.identifier)
-                        && this.visibleCategories.includes(mo.category.identifier)
+                    return visibleVersionGroups.value.some(vg => vg.identifier in mo.vgData)
+                        && visibleTypes.value.includes(mo.type.identifier)
+                        && visibleCategories.value.includes(mo.category.identifier)
                     ;
                 });
             });
-        },
-    },
-    created() {
-        this.types.forEach(t => this.filterTypes.push(t.identifier));
-        this.categories.forEach(c => this.filterCategories.push(c.identifier));
+        });
+
+        const showMoveDescriptionsJson = window.localStorage.getItem('dexPokemonShowMoveDescriptions') ?? 'true';
+        const showMoveDescriptionsParsed = JSON.parse(showMoveDescriptionsJson);
+        const showMoveDescriptions = ref(showMoveDescriptionsParsed);
+
+        const toggleMoveDescriptions = function() {
+            showMoveDescriptions.value = !showMoveDescriptions.value;
+            window.localStorage.setItem('dexPokemonShowMoveDescriptions', showMoveDescriptions.value);
+        };
+
+        return {
+            hasTransferMoves,
+            showTransferMoves,
+            toggleTransferMoves,
+            showTypeFilters,
+            toggleTypeFilters,
+            filterTypes,
+            selectAllTypes,
+            unselectAllTypes,
+            showCategoryFilters,
+            toggleCategoryFilters,
+            filterCategories,
+            selectAllCategories,
+            unselectAllCategories,
+            visibleVersionGroups,
+            visibleTypes,
+            visibleCategories,
+            visibleMethods,
+            showMoveDescriptions,
+            toggleMoveDescriptions,
+        };
     },
     template: `
         <div>
@@ -122,11 +182,11 @@ export default {
             </div>
 
             <div>
-                <label @click="toggleTypeFilters">
+                <span @click="toggleTypeFilters">
                     <template v-if="!showTypeFilters">&#9654;</template>
                     <template v-if="showTypeFilters">&#9660;</template>
                     Filter by type
-                </label>
+                </span>
             </div>
             <div v-if="showTypeFilters">
                 <div class="dex-pokemon-moves__filter-types">
@@ -148,11 +208,11 @@ export default {
             </div>
 
             <div>
-                <label @click="toggleCategoryFilters">
+                <span @click="toggleCategoryFilters">
                     <template v-if="!showCategoryFilters">&#9654;</template>
                     <template v-if="showCategoryFilters">&#9660;</template>
                     Filter by category
-                </label>
+                </span>
             </div>
             <div v-if="showCategoryFilters">
                 <div class="dex-pokemon-moves__filter-categories">
@@ -203,35 +263,4 @@ export default {
             </table>
         </div>
     `,
-    methods: {
-        toggleTransferMoves() {
-            this.showTransferMoves = !this.showTransferMoves;
-            window.localStorage.setItem('dexPokemonShowTransferMoves', this.showTransferMoves);
-        },
-
-        toggleTypeFilters() {
-            this.showTypeFilters = !this.showTypeFilters;
-        },
-        selectAllTypes() {
-            this.filterTypes = this.types.map(t => t.identifier);
-        },
-        unselectAllTypes() {
-            this.filterTypes = [];
-        },
-
-        toggleCategoryFilters() {
-            this.showCategoryFilters = !this.showCategoryFilters;
-        },
-        selectAllCategories() {
-            this.filterCategories = this.categories.map(c => c.identifier);
-        },
-        unselectAllCategories() {
-            this.filterCategories = [];
-        },
-
-        toggleMoveDescriptions() {
-            this.showMoveDescriptions = !this.showMoveDescriptions;
-            window.localStorage.setItem('dexPokemonShowMoveDescriptions', this.showMoveDescriptions);
-        },
-    },
 };
