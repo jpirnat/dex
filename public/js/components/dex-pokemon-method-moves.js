@@ -14,30 +14,30 @@ export default {
     props: {
         method: {
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         versionGroup: {
             // Required fields: identifier, hasMoveDescriptions.
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         pokemon: {
             // Required fields: identifier, name.
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         versionGroups: {
             // Required fields: identifier, name, versions.
             type: Array,
-            default: [],
+            default: () => [],
         },
         types: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         categories: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         showMoveDescriptions: {
             type: Boolean,

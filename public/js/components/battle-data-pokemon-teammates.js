@@ -9,7 +9,7 @@ export default {
     props: {
         teammates: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         month: {
             type: String,

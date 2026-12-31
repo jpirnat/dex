@@ -3,7 +3,7 @@ export default {
     props: {
         abilities: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         month: {
             type: String,

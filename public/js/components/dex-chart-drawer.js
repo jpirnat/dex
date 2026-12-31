@@ -3,7 +3,7 @@ export default {
     props: {
         ratings: {
             type: Array,
-            default: [],
+            default: () => [],
         },
     },
     data() {

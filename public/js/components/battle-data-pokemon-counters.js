@@ -9,7 +9,7 @@ export default {
     props: {
         counters: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         month: {
             type: String,
@@ -25,7 +25,7 @@ export default {
         },
         pokemon: { // name, not identifier!!!
             type: String,
-            default: {},
+            default: '',
         },
     },
     data() {

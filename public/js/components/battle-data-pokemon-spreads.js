@@ -9,11 +9,11 @@ export default {
     props: {
         spreads: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         stats: {
             type: Array,
-            default: [],
+            default: () => [],
         },
     },
     template: `

@@ -14,23 +14,23 @@ export default {
     props: {
         method: {
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         versionGroup: {
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         move: {
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         versionGroups: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         stats: {
             type: Array,
-            default: [],
+            default: () => [],
         },
     },
     data() {

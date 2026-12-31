@@ -1,3 +1,5 @@
+const { ref, computed, watch } = Vue;
+
 import DexPagination from './dex-pagination.js';
 import DexTypeLink from './dex-type-link.js';
 
@@ -16,16 +18,16 @@ export default {
     props: {
         pokemons: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         versionGroup: {
-            // Required fields: identifier, hasAbilities, hasBreeding, hasEvYields, hasEvBasedStats
+            // Required fields: identifier, hasAbilities, hasBreeding, hasEvYields, hasEvBasedStats.
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         stats: {
             type: Array,
-            default: []
+            default: () => []
         },
         filterName: {
             type: String,
@@ -33,34 +35,80 @@ export default {
         },
     },
     emits: ['update:filterName'],
-    data() {
-        return {
-            currentPage: 1,
-            itemsPerPage: 10,
+    setup(props) {
+        const pokemons = ref([]);
+        watch(
+            () => props.pokemons,
+            () => pokemons.value = [...props.pokemons],
+            { immediate: true },
+        );
 
-            currentTab: 'baseStats',
+        const filteredPokemons = computed(function() {
+            let results = pokemons.value;
 
-            sortColumn: '',
-            sortDirection: '',
-        };
-    },
-    computed: {
-        filteredPokemons() {
-            let filteredPokemons = this.pokemons;
-
-            if (this.filterName) {
-                filteredPokemons = filteredPokemons.filter(p => p.name.toLowerCase().includes(
-                    this.filterName.toLowerCase()
-                ));
+            const name = props.filterName.toLowerCase();
+            if (name) {
+                results = results.filter(p => p.name.toLowerCase().includes(name));
             }
 
-            return filteredPokemons;
-        },
-        paginatedPokemons() {
-            const start = (this.currentPage - 1) * this.itemsPerPage;
-            const end = start + this.itemsPerPage;
-            return this.filteredPokemons.slice(start, end);
-        },
+            return results;
+        });
+
+        const currentPage = ref(1);
+        const itemsPerPage = 10;
+        const paginatedPokemons = computed(function() {
+            const start = (currentPage.value - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            return filteredPokemons.value.slice(start, end);
+        });
+        watch(() => props.pokemons, function() {
+            currentPage.value = 1;
+        });
+        watch(() => props.filterName, function() {
+            currentPage.value = 1;
+        });
+
+        const currentTab = ref('baseStats');
+        const showTab = function(tab) {
+            currentTab.value = tab;
+        };
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            pokemons.value.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
+        };
+
+        return {
+            filteredPokemons,
+            currentPage,
+            itemsPerPage,
+            paginatedPokemons,
+            currentTab,
+            showTab,
+            sortColumn,
+            sortDirection,
+            sortBy,
+        };
     },
     template: `
         <div>
@@ -263,40 +311,4 @@ export default {
             ></dex-pagination>
         </div>
     `,
-    methods: {
-        showTab(tab) {
-            this.currentTab = tab;
-        },
-
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.pokemons.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-    },
-    watch: {
-        pokemons() {
-            this.currentPage = 1;
-        },
-        filterName() {
-            this.currentPage = 1;
-        },
-    },
 };

@@ -3,7 +3,7 @@ export default {
     props: {
         moves: {
             type: Array,
-            default: [],
+            default: () => [],
         },
     },
     data() {

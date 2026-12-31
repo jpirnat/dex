@@ -3,7 +3,7 @@ export default {
     props: {
         items: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         month: {
             type: String,

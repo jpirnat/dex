@@ -17,32 +17,32 @@ export default {
         versionGroup: {
             // Required fields: identifier, generationId, hasMoveDescriptions.
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         pokemon: {
             // Required fields: identifier, name.
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         types: {
             // Required fields: identifier, icon, name.
             type: Array,
-            default: [],
+            default: () => [],
         },
         categories: {
             // Required fields: identifier, icon, name.
             type: Array,
-            default: [],
+            default: () => [],
         },
         versionGroups: {
             // Required fields: identifier, generationId, name, versions.
             type: Array,
-            default: [],
+            default: () => [],
         },
         methods: {
             // Required fields: identifier, name, moves.
             type: Array,
-            default: [],
+            default: () => [],
         },
     },
     data() {

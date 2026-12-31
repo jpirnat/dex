@@ -1,3 +1,5 @@
+const { ref, computed, watch } = Vue;
+
 import DexPagination from './dex-pagination.js';
 
 const { vTooltip } = FloatingVue;
@@ -14,11 +16,12 @@ export default {
     props: {
         abilities: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         versionGroup: {
+            // Required fields: identifier.
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         filterName: {
             type: String,
@@ -30,38 +33,81 @@ export default {
         },
     },
     emits: ['update:filterName', 'update:filterDescription'],
-    data() {
-        return {
-            currentPage: 1,
-            itemsPerPage: 10,
+    setup(props) {
+        const abilities = ref([]);
+        watch(
+            () => props.abilities,
+            () => abilities.value = [...props.abilities],
+            { immediate: true },
+        );
 
-            sortColumn: '',
-            sortDirection: '',
+        const filteredAbilities = computed(function() {
+            let results = abilities.value;
+
+            const name = props.filterName.toLowerCase();
+            if (name) {
+                results = results.filter(a => a.name.toLowerCase().includes(name));
+            }
+
+            const description = props.filterDescription.toLowerCase();
+            if (description) {
+                results = results.filter(a => a.description.toLowerCase().includes(description));
+            }
+
+            return results;
+        });
+
+        const currentPage = ref(1);
+        const itemsPerPage = 10;
+        const paginatedAbilities = computed(function() {
+            const start = (currentPage.value - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            return filteredAbilities.value.slice(start, end);
+        });
+        watch(() => props.abilities, function() {
+            currentPage.value = 1;
+        });
+        watch(() => props.filterName, function() {
+            currentPage.value = 1;
+        });
+        watch(() => props.filterDescription, function() {
+            currentPage.value = 1;
+        });
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            abilities.value.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
         };
-    },
-    computed: {
-        filteredAbilities() {
-            let filteredAbilities = this.abilities;
 
-            if (this.filterName) {
-                filteredAbilities = filteredAbilities.filter(a => a.name.toLowerCase().includes(
-                    this.filterName.toLowerCase()
-                ));
-            }
-
-            if (this.filterDescription) {
-                filteredAbilities = filteredAbilities.filter(a => a.description.toLowerCase().includes(
-                    this.filterDescription.toLowerCase()
-                ));
-            }
-
-            return filteredAbilities;
-        },
-        paginatedAbilities() {
-            const start = (this.currentPage - 1) * this.itemsPerPage;
-            const end = start + this.itemsPerPage;
-            return this.filteredAbilities.slice(start, end);
-        },
+        return {
+            filteredAbilities,
+            currentPage,
+            itemsPerPage,
+            paginatedAbilities,
+            sortColumn,
+            sortDirection,
+            sortBy,
+        };
     },
     template: `
         <div>
@@ -95,7 +141,7 @@ export default {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="ability in paginatedAbilities">
+                    <tr v-for="ability in paginatedAbilities" :key="ability.identifier">
                         <th scope="row" class="dex-table__ability-name">
                             <a :href="'/dex/' + versionGroup.identifier + '/abilities/' + ability.identifier">
                                 {{ ability.name }}
@@ -103,7 +149,7 @@ export default {
                         </th>
                         <td class="dex-table__ability-description">{{ ability.description }}</td>
                         <td class="dex-table__ability-pokemon">
-                            <a v-for="p in ability.pokemon" class="dex-pokemon-icon-link" :href="'/dex/' + versionGroup.identifier + '/pokemon/' + p.identifier">
+                            <a v-for="p in ability.pokemon" :key="p.identifier" class="dex-pokemon-icon-link" :href="'/dex/' + versionGroup.identifier + '/pokemon/' + p.identifier">
                                 <img class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + p.icon" :alt="p.name" v-tooltip="p.name" />
                             </a>
                         </td>
@@ -118,36 +164,4 @@ export default {
             ></dex-pagination>
         </div>
     `,
-    methods: {
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.abilities.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-    },
-    watch: {
-        filterName() {
-            this.currentPage = 1;
-        },
-        filterDescription() {
-            this.currentPage = 1;
-        },
-    },
 };

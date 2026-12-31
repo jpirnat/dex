@@ -1,3 +1,5 @@
+const { ref, computed, watch } = Vue;
+
 import DexPagination from './dex-pagination.js';
 import DexTypeLink from './dex-type-link.js';
 
@@ -16,12 +18,12 @@ export default {
     props: {
         moves: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         versionGroup: {
-            // Required fields: identifier, hasMoveDescriptions
+            // Required fields: identifier, hasMoveDescriptions.
             type: Object,
-            default: {},
+            default: () => ({}),
         },
         filterName: {
             type: String,
@@ -33,38 +35,99 @@ export default {
         },
     },
     emits: ['update:filterName', 'update:filterDescription'],
-    data() {
-        return {
-            currentPage: 1,
-            itemsPerPage: 20,
+    setup(props) {
+        const moves = ref([]);
+        watch(
+            () => props.moves,
+            () => moves.value = [...props.moves],
+            { immediate: true },
+        );
 
-            sortColumn: '',
-            sortDirection: '',
-        };
-    },
-    computed: {
-        filteredMoves() {
-            let filteredMoves = this.moves;
+        const filteredMoves = computed(function() {
+            let results = moves.value;
 
-            if (this.filterName) {
-                filteredMoves = filteredMoves.filter(m => m.name.toLowerCase().includes(
-                    this.filterName.toLowerCase()
-                ));
+            const name = props.filterName.toLowerCase();
+            if (name) {
+                results = results.filter(m => m.name.toLowerCase().includes(name));
             }
 
-            if (this.filterDescription) {
-                filteredMoves = filteredMoves.filter(m => m.description.toLowerCase().includes(
-                    this.filterDescription.toLowerCase()
-                ));
-            };
+            const description = props.filterDescription.toLowerCase();
+            if (description) {
+                results = results.filter(m => m.description.toLowerCase().includes(description));
+            }
 
-            return filteredMoves;
-        },
-        paginatedMoves() {
-            const start = (this.currentPage - 1) * this.itemsPerPage;
-            const end = start + this.itemsPerPage;
-            return this.filteredMoves.slice(start, end);
-        },
+            return results;
+        });
+
+        const currentPage = ref(1);
+        const itemsPerPage = 10;
+        const paginatedMoves = computed(function() {
+            const start = (currentPage.value - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            return filteredMoves.value.slice(start, end);
+        });
+        watch(() => props.moves, function() {
+            currentPage.value = 1;
+        });
+        watch(() => props.filterName, function() {
+            currentPage.value = 1;
+        });
+        watch(() => props.filterDescription, function() {
+            currentPage.value = 1;
+        });
+
+        const sortColumn = ref('');
+        const sortDirection = ref('');
+        const sortBy = function(column, defaultDirection, sortValueCallback) {
+            if (sortColumn.value !== column) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = column;
+                sortDirection.value = defaultDirection;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            // Do the sort.
+            moves.value.sort((a, b) => {
+                const aValue = sortValueCallback(a);
+                const bValue = sortValueCallback(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
+        };
+
+        const powerText = function(move) {
+            if (move.power === 0) {
+                return '—'; // em dash
+            }
+            if (move.power === 1) {
+                return '*';
+            }
+            return move.power;
+        };
+        const accuracyText = function(move) {
+            if (move.accuracy === 101) {
+                return '—'; // em dash
+            }
+            return move.accuracy + '%';
+        };
+
+        return {
+            filteredMoves,
+            currentPage,
+            itemsPerPage,
+            paginatedMoves,
+            sortColumn,
+            sortDirection,
+            sortBy,
+            powerText,
+            accuracyText,
+        };
     },
     template: `
         <div>
@@ -162,54 +225,4 @@ export default {
             ></dex-pagination>
         </div>
     `,
-    methods: {
-        sortBy(column, defaultDirection, sortValueCallback) {
-            if (this.sortColumn !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                this.sortColumn = column;
-                this.sortDirection = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = this.sortDirection === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            this.moves.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        },
-        powerText(move) {
-            if (move.power === 0) {
-                return '—'; // em dash
-            }
-            if (move.power === 1) {
-                return '*';
-            }
-            return move.power;
-        },
-        accuracyText(move) {
-            if (move.accuracy === 101) {
-                return '—'; // em dash
-            }
-            return move.accuracy + '%';
-        },
-    },
-    watch: {
-        moves() {
-            this.currentPage = 1;
-        },
-        filterName() {
-            this.currentPage = 1;
-        },
-        filterDescription() {
-            this.currentPage = 1;
-        },
-    },
 };

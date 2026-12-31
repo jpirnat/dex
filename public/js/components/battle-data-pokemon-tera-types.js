@@ -8,7 +8,7 @@ export default {
     props: {
         teraTypes: {
             type: Array,
-            default: [],
+            default: () => [],
         },
         month: {
             type: String,
