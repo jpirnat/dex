@@ -7,6 +7,7 @@ use Jp\Dex\Domain\BattleData\Usage\RatingQueriesInterface;
 use Jp\Dex\Domain\Formats\FormatNotFoundException;
 use Jp\Dex\Domain\Formats\FormatRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
+use Jp\Dex\Domain\Moves\DexMoveNotFoundException;
 use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
 use Jp\Dex\Domain\Moves\MoveNotFoundException;
 use Jp\Dex\Domain\Moves\MoveRepositoryInterface;
@@ -40,11 +41,11 @@ final class BattleDataMoveModel
         private readonly FormatRepositoryInterface $formatRepository,
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly MoveRepositoryInterface $moveRepository,
+        private readonly DexMoveRepositoryInterface $dexMoveRepository,
         private readonly DateModel $dateModel,
         private readonly IntlFormatterFactory $formatterFactory,
         private readonly MonthControlFormatter $monthFormatter,
         private readonly RatingQueriesInterface $ratingQueries,
-        private readonly DexMoveRepositoryInterface $dexMoveRepository,
         private readonly StatNameRepositoryInterface $statNameRepository,
         private readonly BattleDataMovePokemonRepositoryInterface $pokemonRepository,
     ) {}
@@ -93,7 +94,18 @@ final class BattleDataMoveModel
         try {
             $move = $this->moveRepository->getByIdentifier($moveIdentifier);
         } catch (MoveNotFoundException) {
-            $this->redirect = "/battle-data/$month";
+            $this->redirect = "/battle-data/$month/$format->identifier/$rating";
+            return;
+        }
+
+        try {
+            $dexMove = $this->dexMoveRepository->getById(
+                $versionGroup->id,
+                $move->id,
+                $languageId,
+            );
+        } catch (DexMoveNotFoundException) {
+            $this->redirect = "/battle-data/$month/$format->identifier/$rating";
             return;
         }
 
@@ -106,12 +118,6 @@ final class BattleDataMoveModel
         $this->prevMonth = $this->monthFormatter->format($prevMonth, $formatter);
         $this->thisMonth = $this->monthFormatter->format($thisMonth, $formatter);
         $this->nextMonth = $this->monthFormatter->format($nextMonth, $formatter);
-
-        $dexMove = $this->dexMoveRepository->getById(
-            $versionGroup->id,
-            $move->id,
-            $languageId,
-        );
 
         $this->title = 'Porydex - Battle Data - ' . $this->thisMonth['name'] . ' '
             . $format->name . ' - ' . $dexMove->name;

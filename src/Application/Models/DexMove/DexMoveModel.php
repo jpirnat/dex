@@ -5,6 +5,7 @@ namespace Jp\Dex\Application\Models\DexMove;
 
 use Jp\Dex\Domain\Categories\CategoryId;
 use Jp\Dex\Domain\Languages\LanguageId;
+use Jp\Dex\Domain\Moves\DexMoveNotFoundException;
 use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
 use Jp\Dex\Domain\Moves\Flags\MoveFlagRepositoryInterface;
 use Jp\Dex\Domain\Moves\Inflictions\InflictionId;
@@ -88,11 +89,16 @@ final class DexMoveModel
             return;
         }
 
-        $dexMove = $this->dexMoveRepository->getById(
-            $versionGroup->id,
-            $move->id,
-            $languageId,
-        );
+        try {
+            $dexMove = $this->dexMoveRepository->getById(
+                $versionGroup->id,
+                $move->id,
+                $languageId,
+            );
+        } catch (DexMoveNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/moves";
+            return;
+        }
 
         $this->title = "Porydex - Moves - $dexMove->name";
         $this->breadcrumbs = [[

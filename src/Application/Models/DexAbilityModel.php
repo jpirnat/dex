@@ -6,6 +6,7 @@ namespace Jp\Dex\Application\Models;
 use Jp\Dex\Domain\Abilities\AbilityId;
 use Jp\Dex\Domain\Abilities\AbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\AbilityRepositoryInterface;
+use Jp\Dex\Domain\Abilities\DexAbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\Abilities\Flags\AbilityFlagRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
@@ -68,11 +69,16 @@ final class DexAbilityModel
             return;
         }
 
-        $dexAbility = $this->dexAbilityRepository->getById(
-            $versionGroup->id,
-            $ability->id,
-            $languageId,
-        );
+        try {
+            $dexAbility = $this->dexAbilityRepository->getById(
+                $versionGroup->id,
+                $ability->id,
+                $languageId,
+            );
+        } catch (DexAbilityNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/abilities";
+            return;
+        }
 
         $this->title = 'Porydex - Abilities - ' . $dexAbility['name'];
         $this->breadcrumbs = [[

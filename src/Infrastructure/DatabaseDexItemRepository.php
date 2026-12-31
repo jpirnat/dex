@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Jp\Dex\Infrastructure;
 
 use Jp\Dex\Domain\Items\DexItem;
+use Jp\Dex\Domain\Items\DexItemNotFoundException;
 use Jp\Dex\Domain\Items\DexItemRepositoryInterface;
 use Jp\Dex\Domain\Items\ItemId;
 use Jp\Dex\Domain\Languages\LanguageId;
@@ -66,6 +67,8 @@ LEFT JOIN `item_descriptions` AS `id`
 
     /**
      * Get a dex item by its id.
+     *
+     * @throws DexItemNotFoundException if this dex item doesn't exist.
      */
     public function getById(
         VersionGroupId $versionGroupId,
@@ -85,6 +88,10 @@ LEFT JOIN `item_descriptions` AS `id`
         $stmt->bindValue(':language_id', $languageId->value, PDO::PARAM_INT);
         $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$result) {
+            throw new DexItemNotFoundException();
+        }
 
         return $this->fromRecord($result);
     }

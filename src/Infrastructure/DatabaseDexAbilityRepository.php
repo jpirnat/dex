@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Jp\Dex\Infrastructure;
 
 use Jp\Dex\Domain\Abilities\AbilityId;
+use Jp\Dex\Domain\Abilities\DexAbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\Abilities\Flags\AbilityFlagId;
 use Jp\Dex\Domain\Languages\LanguageId;
@@ -19,6 +20,8 @@ final readonly class DatabaseDexAbilityRepository implements DexAbilityRepositor
     /**
      * Get a dex ability by its id.
      * This method is used to get data for the dex ability page.
+     *
+     * @throws DexAbilityNotFoundException if this dex ability doesn't exist.
      */
     public function getById(
         VersionGroupId $versionGroupId,
@@ -49,6 +52,10 @@ final readonly class DatabaseDexAbilityRepository implements DexAbilityRepositor
         $stmt->bindValue(':language_id', $languageId->value, PDO::PARAM_INT);
         $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$result) {
+            throw new DexAbilityNotFoundException();
+        }
 
         return [
             'identifier' => $result['identifier'] ?? '-',

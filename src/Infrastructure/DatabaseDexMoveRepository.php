@@ -6,6 +6,7 @@ namespace Jp\Dex\Infrastructure;
 use Jp\Dex\Domain\Categories\DexCategory;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Moves\DexMove;
+use Jp\Dex\Domain\Moves\DexMoveNotFoundException;
 use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
 use Jp\Dex\Domain\Moves\Flags\MoveFlagId;
 use Jp\Dex\Domain\Moves\MoveId;
@@ -112,6 +113,8 @@ INNER JOIN `category_names` AS `cn`
     /**
      * Get a dex move by its id.
      * This method is used to get data for the dex move page.
+     *
+     * @throws DexMoveNotFoundException if this dex move doesn't exist.
      */
     public function getById(
         VersionGroupId $versionGroupId,
@@ -131,6 +134,10 @@ INNER JOIN `category_names` AS `cn`
         $stmt->bindValue(':language_id', $languageId->value, PDO::PARAM_INT);
         $stmt->execute();
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$result) {
+            throw new DexMoveNotFoundException();
+        }
 
         return $this->fromRecord($result);
     }

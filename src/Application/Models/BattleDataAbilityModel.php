@@ -5,6 +5,7 @@ namespace Jp\Dex\Application\Models;
 
 use Jp\Dex\Domain\Abilities\AbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\AbilityRepositoryInterface;
+use Jp\Dex\Domain\Abilities\DexAbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Usage\RatingQueriesInterface;
 use Jp\Dex\Domain\Formats\FormatNotFoundException;
@@ -41,10 +42,10 @@ final class BattleDataAbilityModel
         private readonly FormatRepositoryInterface $formatRepository,
         private readonly VersionGroupRepositoryInterface $vgRepository,
         private readonly AbilityRepositoryInterface $abilityRepository,
+        private readonly DexAbilityRepositoryInterface $dexAbilityRepository,
         private readonly DateModel $dateModel,
         private readonly IntlFormatterFactory $formatterFactory,
         private readonly MonthControlFormatter $monthFormatter,
-        private readonly DexAbilityRepositoryInterface $dexAbilityRepository,
         private readonly RatingQueriesInterface $ratingQueries,
         private readonly StatNameRepositoryInterface $statNameRepository,
         private readonly BattleDataAbilityPokemonRepositoryInterface $pokemonRepository,
@@ -99,6 +100,17 @@ final class BattleDataAbilityModel
             return;
         }
 
+        try {
+            $dexAbility = $this->dexAbilityRepository->getById(
+                $versionGroup->id,
+                $ability->id,
+                $languageId,
+            );
+        } catch (DexAbilityNotFoundException) {
+            $this->redirect = "/battle-data/$month/$format->identifier/$rating";
+            return;
+        }
+
         $this->dateModel->setMonthAndFormat($month, $format->id);
         $prevMonth = $this->dateModel->prevMonth;
         $thisMonth = $this->dateModel->thisMonth;
@@ -108,12 +120,6 @@ final class BattleDataAbilityModel
         $this->prevMonth = $this->monthFormatter->format($prevMonth, $formatter);
         $this->thisMonth = $this->monthFormatter->format($thisMonth, $formatter);
         $this->nextMonth = $this->monthFormatter->format($nextMonth, $formatter);
-
-        $dexAbility = $this->dexAbilityRepository->getById(
-            $versionGroup->id,
-            $ability->id,
-            $languageId,
-        );
 
         $this->title = 'Porydex - Battle Data - ' . $this->thisMonth['name'] . ' '
             . $format->name . ' - ' . $dexAbility['name'];

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Jp\Dex\Application\Models;
 
 use Jp\Dex\Domain\Evolutions\EvolutionRepositoryInterface;
+use Jp\Dex\Domain\Items\DexItemNotFoundException;
 use Jp\Dex\Domain\Items\DexItemRepositoryInterface;
 use Jp\Dex\Domain\Items\ItemNotFoundException;
 use Jp\Dex\Domain\Items\ItemRepositoryInterface;
@@ -60,11 +61,16 @@ final class DexItemModel
             return;
         }
 
-        $dexItem = $this->dexItemRepository->getById(
-            $versionGroup->id,
-            $item->id,
-            $languageId,
-        );
+        try {
+            $dexItem = $this->dexItemRepository->getById(
+                $versionGroup->id,
+                $item->id,
+                $languageId,
+            );
+        } catch (DexItemNotFoundException) {
+            $this->redirect = "/dex/$versionGroup->identifier/items";
+            return;
+        }
 
         $this->title = "Porydex - Items - $dexItem->name";
         $this->breadcrumbs = [[

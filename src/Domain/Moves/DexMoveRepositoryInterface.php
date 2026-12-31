@@ -14,6 +14,8 @@ interface DexMoveRepositoryInterface
     /**
      * Get a dex move by its id.
      * This method is used to get data for the dex move page.
+     *
+     * @throws DexMoveNotFoundException if this dex move doesn't exist.
      */
     public function getById(
         VersionGroupId $versionGroupId,

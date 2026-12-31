@@ -10,6 +10,8 @@ interface DexItemRepositoryInterface
 {
     /**
      * Get a dex item by its id.
+     *
+     * @throws DexItemNotFoundException if this dex item doesn't exist.
      */
     public function getById(
         VersionGroupId $versionGroupId,

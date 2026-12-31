@@ -6,6 +6,7 @@ namespace Jp\Dex\Application\Models\BattleDataAveragedPokemon;
 use DateTimeImmutable;
 use Jp\Dex\Domain\BattleData\Moveset\Averaged\MovesetRatedAveragedItemRepositoryInterface;
 use Jp\Dex\Domain\Formats\Format;
+use Jp\Dex\Domain\Items\DexItemNotFoundException;
 use Jp\Dex\Domain\Items\DexItemRepositoryInterface;
 use Jp\Dex\Domain\Languages\LanguageId;
 use Jp\Dex\Domain\Pokemon\PokemonId;
@@ -45,11 +46,15 @@ final readonly class ItemModel
         foreach ($movesetRatedAveragedItems as $movesetRatedAveragedItem) {
             $itemId = $movesetRatedAveragedItem->itemId;
 
-            $item = $this->dexItemRepository->getById(
-                $format->versionGroupId,
-                $itemId,
-                $languageId,
-            );
+            try {
+                $item = $this->dexItemRepository->getById(
+                    $format->versionGroupId,
+                    $itemId,
+                    $languageId,
+                );
+            } catch (DexItemNotFoundException) {
+                continue; // This shouldn't happen.
+            }
 
             $items[] = [
                 'identifier' => $item->identifier,

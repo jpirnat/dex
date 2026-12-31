@@ -12,6 +12,8 @@ interface DexAbilityRepositoryInterface
     /**
      * Get a dex ability by its id.
      * This method is used to get data for the dex ability page.
+     *
+     * @throws DexAbilityNotFoundException if this dex ability doesn't exist.
      */
     public function getById(
         VersionGroupId $versionGroupId,

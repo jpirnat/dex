@@ -7,6 +7,7 @@ use DateTimeImmutable;
 use Jp\Dex\Domain\BattleData\Moveset\Averaged\MovesetRatedAveragedMoveRepositoryInterface;
 use Jp\Dex\Domain\Formats\Format;
 use Jp\Dex\Domain\Languages\LanguageId;
+use Jp\Dex\Domain\Moves\DexMoveNotFoundException;
 use Jp\Dex\Domain\Moves\DexMoveRepositoryInterface;
 use Jp\Dex\Domain\Pokemon\PokemonId;
 use Jp\Dex\Presentation\IntlFormatter;
@@ -45,11 +46,15 @@ final readonly class MoveModel
         foreach ($movesetRatedAveragedMoves as $movesetRatedAveragedMove) {
             $moveId = $movesetRatedAveragedMove->moveId;
 
-            $move = $this->dexMoveRepository->getById(
-                $format->versionGroupId,
-                $moveId,
-                $languageId,
-            );
+            try {
+                $move = $this->dexMoveRepository->getById(
+                    $format->versionGroupId,
+                    $moveId,
+                    $languageId,
+                );
+            } catch (DexMoveNotFoundException) {
+                continue; // This shouldn't happen.
+            }
 
             $moves[] = [
                 'identifier' => $move->identifier,

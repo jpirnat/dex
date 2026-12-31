@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Jp\Dex\Application\Models\BattleDataAveragedPokemon;
 
 use DateTimeImmutable;
+use Jp\Dex\Domain\Abilities\DexAbilityNotFoundException;
 use Jp\Dex\Domain\Abilities\DexAbilityRepositoryInterface;
 use Jp\Dex\Domain\BattleData\Moveset\Averaged\MovesetRatedAveragedAbilityRepositoryInterface;
 use Jp\Dex\Domain\Formats\Format;
@@ -45,11 +46,15 @@ final readonly class AbilityModel
         foreach ($movesetRatedAveragedAbilities as $movesetRatedAveragedAbility) {
             $abilityId = $movesetRatedAveragedAbility->abilityId;
 
-            $ability = $this->dexAbilityRepository->getById(
-                $format->versionGroupId,
-                $abilityId,
-                $languageId,
-            );
+            try {
+                $ability = $this->dexAbilityRepository->getById(
+                    $format->versionGroupId,
+                    $abilityId,
+                    $languageId,
+                );
+            } catch (DexAbilityNotFoundException) {
+                continue; // This shouldn't happen.
+            }
 
             $abilities[] = [
                 'identifier' => $ability['identifier'],
