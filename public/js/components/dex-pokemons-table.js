@@ -36,15 +36,8 @@ export default {
     },
     emits: ['update:filterName'],
     setup(props) {
-        const pokemons = ref([]);
-        watch(
-            () => props.pokemons,
-            () => pokemons.value = [...props.pokemons],
-            { immediate: true },
-        );
-
         const filteredPokemons = computed(function() {
-            let results = pokemons.value;
+            let results = props.pokemons;
 
             const name = props.filterName.toLowerCase();
             if (name) {
@@ -54,12 +47,51 @@ export default {
             return results;
         });
 
+        const columnCallbackSort = p => p.sort;
+        const columnCallbackName = p => p.name;
+        const columnCallbackBaseStat = statIdentifier => p => p.baseStats[statIdentifier];
+        const columnCallbackBst = p => p.bst;
+        const columnCallbackEggCycles = p => p.eggCycles;
+        const columnCallbackStepsToHatch = p => p.stepsToHatch;
+        const columnCallbackEvYield = statIdentifier => p => p.evYield[statIdentifier] ? p.evYield[statIdentifier] : 0;
+
+        const sortColumn = ref('sort');
+        const sortDirection = ref('asc');
+        const sortCallback = ref(columnCallbackSort);
+
+        const sortBy = function(columnName, defaultDirection, columnCallback) {
+            if (sortColumn.value !== columnName) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = columnName;
+                sortDirection.value = defaultDirection;
+                sortCallback.value = columnCallback;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+        };
+
+        const sortedPokemons = computed(function() {
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+
+            const pokemons = [...filteredPokemons.value];
+            pokemons.sort((a, b) => {
+                const aValue = sortCallback.value(a);
+                const bValue = sortCallback.value(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
+            return pokemons;
+        });
+
         const currentPage = ref(1);
         const itemsPerPage = 10;
         const paginatedPokemons = computed(function() {
             const start = (currentPage.value - 1) * itemsPerPage;
             const end = start + itemsPerPage;
-            return filteredPokemons.value.slice(start, end);
+            return sortedPokemons.value.slice(start, end);
         });
         watch(() => props.pokemons, function() {
             currentPage.value = 1;
@@ -73,31 +105,6 @@ export default {
             currentTab.value = tab;
         };
 
-        const sortColumn = ref('');
-        const sortDirection = ref('');
-        const sortBy = function(column, defaultDirection, sortValueCallback) {
-            if (sortColumn.value !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                sortColumn.value = column;
-                sortDirection.value = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = sortDirection.value === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            pokemons.value.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        };
-
         return {
             filteredPokemons,
             currentPage,
@@ -105,6 +112,13 @@ export default {
             paginatedPokemons,
             currentTab,
             showTab,
+            columnCallbackSort,
+            columnCallbackName,
+            columnCallbackBaseStat,
+            columnCallbackBst,
+            columnCallbackEggCycles,
+            columnCallbackStepsToHatch,
+            columnCallbackEvYield,
             sortColumn,
             sortDirection,
             sortBy,
@@ -163,14 +177,14 @@ export default {
                 <thead>
                     <tr>
                         <th class="dex-table__header--sortable"
-                            @click="sortBy('sort', 'asc', p => p.sort)"
+                            @click="sortBy('sort', 'asc', columnCallbackSort)"
                             :class="{
                                 'dex-table__header--sorted-asc': sortColumn === 'sort' && sortDirection === 'asc',
                                 'dex-table__header--sorted-desc': sortColumn === 'sort' && sortDirection === 'desc',
                             }"
                         ></th>
                         <th scope="col" class="dex-table__pokemon-name dex-table__header--sortable"
-                            @click="sortBy('name', 'asc', p => p.name)"
+                            @click="sortBy('name', 'asc', columnCallbackName)"
                             :class="{
                                 'dex-table__header--sorted-asc': sortColumn === 'name' && sortDirection === 'asc',
                                 'dex-table__header--sorted-desc': sortColumn === 'name' && sortDirection === 'desc',
@@ -180,7 +194,7 @@ export default {
                         <th v-if="versionGroup.hasAbilities" scope="col">Abilities</th>
                         <template v-if="currentTab === 'baseStats'">
                             <th v-for="stat in stats" :key="stat.identifier" scope="col" class="dex-table--number dex-table__header--sortable"
-                                @click="sortBy('base-' + stat.identifier, 'desc', p => p.baseStats[stat.identifier])"
+                                @click="sortBy('base-' + stat.identifier, 'desc', columnCallbackBaseStat(stat.identifier))"
                                 :class="{
                                     ['dex-table__stat--' + stat.identifier]: true,
                                     'dex-table__header--sorted-asc': sortColumn === 'base-' + stat.identifier && sortDirection === 'asc',
@@ -191,7 +205,7 @@ export default {
                                 <abbr class="dex--tooltip">{{ stat.abbreviation }}</abbr>
                             </th>
                             <th scope="col" class="dex-table--number dex-table__header--sortable"
-                                @click="sortBy('bst', 'desc', p => p.bst)"
+                                @click="sortBy('bst', 'desc', columnCallbackBst)"
                                 :class="{
                                     'dex-table__header--sorted-asc': sortColumn === 'bst' && sortDirection === 'asc',
                                     'dex-table__header--sorted-desc': sortColumn === 'bst' && sortDirection === 'desc',
@@ -205,14 +219,14 @@ export default {
                             <th scope="col">Egg Groups</th>
                             <th scope="col">Gender Ratio</th>
                             <th scope="col" class="dex-table--number dex-table__header--sortable"
-                                @click="sortBy('eggCycles', 'asc', p => p.eggCycles)"
+                                @click="sortBy('eggCycles', 'asc', columnCallbackEggCycles)"
                                 :class="{
                                     'dex-table__header--sorted-asc': sortColumn === 'eggCycles' && sortDirection === 'asc',
                                     'dex-table__header--sorted-desc': sortColumn === 'eggCycles' && sortDirection === 'desc',
                                 }"
                             >Egg Cycles</th>
                             <th scope="col" class="dex-table--number dex-table__header--sortable"
-                                @click="sortBy('stepsToHatch', 'asc', p => p.stepsToHatch)"
+                                @click="sortBy('stepsToHatch', 'asc', columnCallbackStepsToHatch)"
                                 :class="{
                                     'dex-table__header--sorted-asc': sortColumn === 'stepsToHatch' && sortDirection === 'asc',
                                     'dex-table__header--sorted-desc': sortColumn === 'stepsToHatch' && sortDirection === 'desc',
@@ -221,7 +235,7 @@ export default {
                         </template>
                         <template v-if="currentTab === 'evYields'">
                             <th v-for="stat in stats" :key="stat.identifier" scope="col" class="dex-table--number dex-table__header--sortable"
-                                @click="sortBy('ev-' + stat.identifier, 'desc', p => p.evYield[stat.identifier] ? p.evYield[stat.identifier] : 0)"
+                                @click="sortBy('ev-' + stat.identifier, 'desc', columnCallbackEvYield(stat.identifier))"
                                 :class="{
                                     ['dex-table__stat--' + stat.identifier]: true,
                                     'dex-table__header--sorted-asc': sortColumn === 'ev-' + stat.identifier && sortDirection === 'asc',

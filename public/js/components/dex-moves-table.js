@@ -36,15 +36,8 @@ export default {
     },
     emits: ['update:filterName', 'update:filterDescription'],
     setup(props) {
-        const moves = ref([]);
-        watch(
-            () => props.moves,
-            () => moves.value = [...props.moves],
-            { immediate: true },
-        );
-
         const filteredMoves = computed(function() {
-            let results = moves.value;
+            let results = props.moves;
 
             const name = props.filterName.toLowerCase();
             if (name) {
@@ -59,12 +52,53 @@ export default {
             return results;
         });
 
+        const columnCallbackName = m => m.name;
+        const columnCallbackType = m => m.type.name;
+        const columnCallbackCategory = m => m.category.name;
+        const columnCallbackPp = m => m.pp;
+        const columnCallbackPower = m => m.power;
+        const columnCallbackAccuracy = m => m.accuracy;
+
+        const sortColumn = ref('name');
+        const sortDirection = ref('asc');
+        const sortCallback = ref(columnCallbackName);
+
+        const sortBy = function(columnName, defaultDirection, columnCallback) {
+            if (sortColumn.value !== columnName) {
+                // If we're not already sorted by this column, sort in its default direction.
+                sortColumn.value = columnName;
+                sortDirection.value = defaultDirection;
+                sortCallback.value = columnCallback;
+            } else {
+                // If we're already sorted by this column, reverse the direction.
+                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
+            }
+        };
+
+        const sortedMoves = computed(function() {
+            const moves = [...filteredMoves.value];
+            if (!sortCallback.value) {
+                return moves;
+            }
+
+            const modifier = sortDirection.value === 'asc' ? 1 : -1;
+            moves.sort((a, b) => {
+                const aValue = sortCallback.value(a);
+                const bValue = sortCallback.value(b);
+
+                if (aValue < bValue) { return -1 * modifier; }
+                if (aValue > bValue) { return +1 * modifier; }
+                return 0;
+            });
+            return moves;
+        });
+
         const currentPage = ref(1);
         const itemsPerPage = 10;
         const paginatedMoves = computed(function() {
             const start = (currentPage.value - 1) * itemsPerPage;
             const end = start + itemsPerPage;
-            return filteredMoves.value.slice(start, end);
+            return sortedMoves.value.slice(start, end);
         });
         watch(() => props.moves, function() {
             currentPage.value = 1;
@@ -75,31 +109,6 @@ export default {
         watch(() => props.filterDescription, function() {
             currentPage.value = 1;
         });
-
-        const sortColumn = ref('');
-        const sortDirection = ref('');
-        const sortBy = function(column, defaultDirection, sortValueCallback) {
-            if (sortColumn.value !== column) {
-                // If we're not already sorted by this column, sort in its default direction.
-                sortColumn.value = column;
-                sortDirection.value = defaultDirection;
-            } else {
-                // If we're already sorted by this column, reverse the direction.
-                sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
-            }
-
-            const modifier = sortDirection.value === 'asc' ? 1 : -1;
-
-            // Do the sort.
-            moves.value.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
-
-                if (aValue < bValue) { return -1 * modifier; }
-                if (aValue > bValue) { return +1 * modifier; }
-                return 0;
-            });
-        };
 
         const powerText = function(move) {
             if (move.power === 0) {
@@ -122,6 +131,12 @@ export default {
             currentPage,
             itemsPerPage,
             paginatedMoves,
+            columnCallbackName,
+            columnCallbackType,
+            columnCallbackCategory,
+            columnCallbackPp,
+            columnCallbackPower,
+            columnCallbackAccuracy,
             sortColumn,
             sortDirection,
             sortBy,
@@ -150,42 +165,42 @@ export default {
                 <thead>
                     <tr>
                         <th scope="col" class="dex-table__header--sortable"
-                            @click="sortBy('name', 'asc', m => m.name)"
+                            @click="sortBy('name', 'asc', columnCallbackName)"
                             :class="{
                                 'dex-table__header--sorted-asc': sortColumn === 'name' && sortDirection === 'asc',
                                 'dex-table__header--sorted-desc': sortColumn === 'name' && sortDirection === 'desc',
                             }"
                         >Move</th>
                         <th scope="col" class="dex-table__header--sortable"
-                            @click="sortBy('type', 'asc', m => m.type.name)"
+                            @click="sortBy('type', 'asc', columnCallbackType)"
                             :class="{
                                 'dex-table__header--sorted-asc': sortColumn === 'type' && sortDirection === 'asc',
                                 'dex-table__header--sorted-desc': sortColumn === 'type' && sortDirection === 'desc',
                             }"
                         >Type</th>
                         <th scope="col" class="dex-table__header--sortable"
-                            @click="sortBy('category', 'asc', m => m.category.name)"
+                            @click="sortBy('category', 'asc', columnCallbackCategory)"
                             :class="{
                                 'dex-table__header--sorted-asc': sortColumn === 'category' && sortDirection === 'asc',
                                 'dex-table__header--sorted-desc': sortColumn === 'category' && sortDirection === 'desc',
                             }"
                         >Category</th>
                         <th scope="col" class="dex-table--number dex-table__header--sortable"
-                            @click="sortBy('pp', 'desc', m => m.pp)"
+                            @click="sortBy('pp', 'desc', columnCallbackPp)"
                             :class="{
                                 'dex-table__header--sorted-asc': sortColumn === 'pp' && sortDirection === 'asc',
                                 'dex-table__header--sorted-desc': sortColumn === 'pp' && sortDirection === 'desc',
                             }"
                         >PP</th>
                         <th scope="col" class="dex-table--number dex-table__header--sortable"
-                            @click="sortBy('power', 'desc', m => m.power)"
+                            @click="sortBy('power', 'desc', columnCallbackPower)"
                             :class="{
                                 'dex-table__header--sorted-asc': sortColumn === 'power' && sortDirection === 'asc',
                                 'dex-table__header--sorted-desc': sortColumn === 'power' && sortDirection === 'desc',
                             }"
                         >Power</th>
                         <th scope="col" class="dex-table--number dex-table__header--sortable"
-                            @click="sortBy('accuracy', 'desc', m => m.accuracy)"
+                            @click="sortBy('accuracy', 'desc', columnCallbackAccuracy)"
                             :class="{
                                 'dex-table__header--sorted-asc': sortColumn === 'accuracy' && sortDirection === 'asc',
                                 'dex-table__header--sorted-desc': sortColumn === 'accuracy' && sortDirection === 'desc',
