@@ -1,4 +1,4 @@
-const { ref, watch } = Vue;
+const { ref, computed } = Vue;
 
 const { vTooltip } = FloatingVue;
 FloatingVue.options.themes.tooltip.delay.show = 0;
@@ -31,43 +31,55 @@ export default {
         },
     },
     setup(props) {
-        const counters = ref([]);
-        watch(
-            () => props.counters,
-            () => counters.value = [...props.counters],
-            { immediate: true },
-        );
+        const columnCallbackName = c => c.name;
+        const columnCallbackScore = c => c.score;
+        const columnCallbackPercent = c => c.percent;
+        const columnCallbackStandardDeviation = c => c.standardDeviation;
+        const columnCallbackPercentKnockedOut = c => c.percentKnockedOut;
+        const columnCallbackPercentSwitchedOut = c => c.percentSwitchedOut;
 
-        const sortColumn = ref('');
-        const sortDirection = ref('');
-        const sortBy = function(columnName, defaultDirection, sortValueCallback) {
+        const sortColumn = ref('percent');
+        const sortDirection = ref('desc');
+        const sortCallback = ref(columnCallbackPercent);
+
+        const sortBy = function(columnName, defaultDirection, columnCallback) {
             if (sortColumn.value !== columnName) {
                 // If we're not already sorted by this column, sort in its default direction.
                 sortColumn.value = columnName;
                 sortDirection.value = defaultDirection;
+                sortCallback.value = columnCallback;
             } else {
                 // If we're already sorted by this column, reverse the direction.
                 sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc';
             }
+        };
 
+        const sortedCounters = computed(function() {
             const modifier = sortDirection.value === 'asc' ? 1 : -1;
 
-            // Do the sort.
-            counters.value.sort((a, b) => {
-                const aValue = sortValueCallback(a);
-                const bValue = sortValueCallback(b);
+            const counters = [...props.counters];
+            counters.sort((a, b) => {
+                const aValue = sortCallback.value(a);
+                const bValue = sortCallback.value(b);
 
                 if (aValue < bValue) { return -1 * modifier; }
                 if (aValue > bValue) { return +1 * modifier; }
                 return 0;
             });
-        };
+            return counters;
+        });
 
         return {
+            columnCallbackName,
+            columnCallbackScore,
+            columnCallbackPercent,
+            columnCallbackStandardDeviation,
+            columnCallbackPercentKnockedOut,
+            columnCallbackPercentSwitchedOut,
             sortColumn,
             sortDirection,
             sortBy,
-            counters,
+            sortedCounters,
         };
     },
     template: `
@@ -77,14 +89,14 @@ export default {
                 <tr>
                     <th></th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('name', 'asc', c => c.name)"
+                        @click="sortBy('name', 'asc', columnCallbackName)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'name' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'name' && sortDirection === 'desc',
                         }"
                     >Counter</th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('score', 'desc', c => c.score)"
+                        @click="sortBy('score', 'desc', columnCallbackScore)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'score' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'score' && sortDirection === 'desc',
@@ -94,7 +106,7 @@ export default {
                         <abbr class="dex--tooltip">Score</abbr>
                     </th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('percent', 'desc', c => c.percent)"
+                        @click="sortBy('percent', 'desc', columnCallbackPercent)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'percent' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'percent' && sortDirection === 'desc',
@@ -104,7 +116,7 @@ export default {
                         <abbr class="dex--tooltip">%</abbr>
                     </th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('standardDeviation', 'desc', c => c.standardDeviation)"
+                        @click="sortBy('standardDeviation', 'desc', columnCallbackStandardDeviation)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'standardDeviation' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'standardDeviation' && sortDirection === 'desc',
@@ -114,14 +126,14 @@ export default {
                         <abbr class="dex--tooltip">σ</abbr>
                     </th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('percentKnockedOut', 'desc', c => c.percentKnockedOut)"
+                        @click="sortBy('percentKnockedOut', 'desc', columnCallbackPercentKnockedOut)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'percentKnockedOut' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'percentKnockedOut' && sortDirection === 'desc',
                         }"
                     >% KOed</th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('percentSwitchedOut', 'desc', c => c.percentSwitchedOut)"
+                        @click="sortBy('percentSwitchedOut', 'desc', columnCallbackPercentSwitchedOut)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'percentSwitchedOut' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'percentSwitchedOut' && sortDirection === 'desc',
@@ -130,20 +142,20 @@ export default {
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="counter in counters" :key="counter.identifier">
+                <tr v-for="c in sortedCounters" :key="c.identifier">
                     <td class="dex-table__pokemon-icon">
-                        <img v-if="counter.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + counter.icon" alt="" />
+                        <img v-if="c.icon" class="dex-pokemon-icon" :src="'/images/pokemon/icons/' + c.icon" alt="" />
                     </td>
                     <td>
-                        <a class="dex-link" :href="'/battle-data/' + month + '/' + format + '/' + rating + '/pokemon/' + counter.identifier">
-                            {{ counter.name }}
+                        <a class="dex-link" :href="'/battle-data/' + month + '/' + format + '/' + rating + '/pokemon/' + c.identifier">
+                            {{ c.name }}
                         </a>
                     </td>
-                    <td class="dex-table--number">{{ counter.scoreText }}</td>
-                    <td class="dex-table--number">{{ counter.percentText }}</td>
-                    <td class="dex-table--number">{{ counter.standardDeviationText }}</td>
-                    <td class="dex-table--number">{{ counter.percentKnockedOutText }}</td>
-                    <td class="dex-table--number">{{ counter.percentSwitchedOutText }}</td>
+                    <td class="dex-table--number">{{ c.scoreText }}</td>
+                    <td class="dex-table--number">{{ c.percentText }}</td>
+                    <td class="dex-table--number">{{ c.standardDeviationText }}</td>
+                    <td class="dex-table--number">{{ c.percentKnockedOutText }}</td>
+                    <td class="dex-table--number">{{ c.percentSwitchedOutText }}</td>
                 </tr>
             </tbody>
         </table>

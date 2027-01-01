@@ -9,12 +9,12 @@ export default {
         },
     },
     setup(props) {
-        const sortByName = i => i.name;
-        const sortByPercent = i => i.percent;
+        const columnCallbackName = i => i.name;
+        const columnCallbackPercent = i => i.percent;
 
         const sortColumn = ref('percent');
         const sortDirection = ref('desc');
-        const sortCallback = ref(sortByPercent);
+        const sortCallback = ref(columnCallbackPercent);
 
         const sortBy = function(columnName, defaultDirection, columnCallback) {
             if (sortColumn.value !== columnName) {
@@ -44,8 +44,8 @@ export default {
         });
 
         return {
-            sortByName,
-            sortByPercent,
+            columnCallbackName,
+            columnCallbackPercent,
             sortColumn,
             sortDirection,
             sortBy,
@@ -58,14 +58,14 @@ export default {
             <thead>
                 <tr>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('name', 'asc', sortByName)"
+                        @click="sortBy('name', 'asc', columnCallbackName)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'name' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'name' && sortDirection === 'desc',
                         }"
                     >Item</th>
                     <th scope="col" class="dex-table__header--sortable"
-                        @click="sortBy('percent', 'desc', sortByPercent)"
+                        @click="sortBy('percent', 'desc', columnCallbackPercent)"
                         :class="{
                             'dex-table__header--sorted-asc': sortColumn === 'percent' && sortDirection === 'asc',
                             'dex-table__header--sorted-desc': sortColumn === 'percent' && sortDirection === 'desc',
