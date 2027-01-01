@@ -316,6 +316,7 @@ language_id,ability_id,name
 1,316,ほのおのたてがみ
 1,318,とびだすハバネロ
 1,319,はどうのぼうご
+1,320,とくじょう
 2,1,Stench
 2,2,Drizzle
 2,3,Speed Boost
@@ -633,6 +634,7 @@ language_id,ability_id,name
 2,316,Fire Mane
 2,318,Spicy Spray
 2,319,Aura Guard
+2,320,Special Order
 3,1,Puanteur
 3,2,Crachin
 3,3,Turbo
@@ -950,6 +952,7 @@ language_id,ability_id,name
 3,316,Crinière de Feu
 3,318,Habanéruption
 3,319,Aura Protectrice
+3,320,Saveur Spéciale
 4,1,Duftnote
 4,2,Niesel
 4,3,Temposchub
@@ -1267,6 +1270,7 @@ language_id,ability_id,name
 4,316,Flammenmähne
 4,318,Chilispritzer
 4,319,Aura-Abwehr
+4,320,Spezialqualität
 5,1,Tanfo
 5,2,Piovischio
 5,3,Acceleratore
@@ -1584,6 +1588,7 @@ language_id,ability_id,name
 5,316,Pirocriniera
 5,318,Spargipiccante
 5,319,Ondascudo
+5,320,Primascelta
 6,1,Hedor
 6,2,Llovizna
 6,3,Impulso
@@ -1901,6 +1906,7 @@ language_id,ability_id,name
 6,316,Crin de Fuego
 6,318,Salpicante
 6,319,Aura Protectora
+6,320,Comanda Especial
 7,1,악취
 7,2,잔비
 7,3,가속
@@ -2218,6 +2224,7 @@ language_id,ability_id,name
 7,316,불꽃의갈기
 7,318,하바네로분출
 7,319,파동의방호
+7,320,특상
 8,1,あくしゅう
 8,2,あめふらし
 8,3,かそく
@@ -2535,6 +2542,7 @@ language_id,ability_id,name
 8,316,ほのおのたてがみ
 8,318,とびだすハバネロ
 8,319,はどうのぼうご
+8,320,とくじょう
 9,1,恶臭
 9,2,降雨
 9,3,加速
@@ -2852,6 +2860,7 @@ language_id,ability_id,name
 9,316,火焰鬃毛
 9,318,辣椒喷发
 9,319,波导防护
+9,320,特级
 10,1,惡臭
 10,2,降雨
 10,3,加速
@@ -3169,6 +3178,7 @@ language_id,ability_id,name
 10,316,火焰鬃毛
 10,318,辣椒噴發
 10,319,波導防護
+10,320,特級
 11,1,Hedor
 11,2,Llovizna
 11,3,Impulso
@@ -3486,3 +3496,4 @@ language_id,ability_id,name
 11,316,Melena de Fuego
 11,318,Salpicante
 11,319,Aura Protectora
+11,320,Menú Especial
