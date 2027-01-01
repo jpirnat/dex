@@ -1,5 +1,5 @@
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
+import { vTooltip, options } from 'floating-vue';
+options.themes.tooltip.delay.show = 0;
 
 export default {
     name: 'dex-type-link',

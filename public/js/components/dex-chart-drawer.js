@@ -1,4 +1,10 @@
-const { ref, computed, watch, nextTick } = Vue;
+import { ref, computed, watch, nextTick } from 'vue';
+
+import { Chart, registerables } from 'chart.js';
+import 'moment';
+import 'chartjs-adapter-moment';
+
+Chart.register(...registerables);
 
 export default {
     name: 'dex-chart-drawer',

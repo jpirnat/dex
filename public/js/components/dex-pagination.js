@@ -1,6 +1,6 @@
-const { ref, computed } = Vue;
+import { ref, computed } from 'vue';
 
-const { Dropdown } = FloatingVue;
+import { Dropdown } from 'floating-vue';
 
 export default {
     name: 'dex-pagination',

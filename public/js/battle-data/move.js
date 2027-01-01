@@ -1,4 +1,4 @@
-const { createApp, ref, computed, watch, useTemplateRef } = Vue;
+import { createApp, ref, computed, watch, useTemplateRef } from 'vue';
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexPagination from '../components/dex-pagination.js';

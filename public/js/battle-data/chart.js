@@ -1,4 +1,10 @@
-const { createApp, ref, computed, nextTick } = Vue;
+import { createApp, ref, computed, nextTick } from 'vue';
+
+import { Chart, registerables } from 'chart.js';
+import 'moment';
+import 'chartjs-adapter-moment';
+
+Chart.register(...registerables);
 
 const app = createApp({
     setup() {

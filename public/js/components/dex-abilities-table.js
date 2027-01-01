@@ -1,9 +1,9 @@
-const { ref, computed, watch } = Vue;
+import { ref, computed, watch } from 'vue';
 
 import DexPagination from './dex-pagination.js';
 
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
+import { vTooltip, options } from 'floating-vue';
+options.themes.tooltip.delay.show = 0;
 
 export default {
     name: 'dex-abilities-table',

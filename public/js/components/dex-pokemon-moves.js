@@ -1,10 +1,10 @@
-const { ref, computed, watch } = Vue;
+import { ref, computed, watch } from 'vue';
 
 import DexTypeLink from './dex-type-link.js';
 import DexPokemonMethodMoves from './dex-pokemon-method-moves.js';
 
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
+import { vTooltip, options } from 'floating-vue';
+options.themes.tooltip.delay.show = 0;
 
 export default {
     name: 'dex-pokemon-moves',

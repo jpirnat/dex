@@ -1,4 +1,4 @@
-const { createApp, ref, useTemplateRef } = Vue;
+import { createApp, ref, useTemplateRef } from 'vue';
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexTypeLink from '../components/dex-type-link.js';
@@ -11,9 +11,8 @@ import BattleDataPokemonTeammates from '../components/battle-data-pokemon-teamma
 import BattleDataPokemonCounters from '../components/battle-data-pokemon-counters.js';
 import DexChartDrawer from '../components/dex-chart-drawer.js';
 
-
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
+import { vTooltip, options } from 'floating-vue';
+options.themes.tooltip.delay.show = 0;
 
 const app = createApp({
     components: {

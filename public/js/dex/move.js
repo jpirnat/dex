@@ -1,11 +1,11 @@
-const { createApp, ref, computed } = Vue;
+import { createApp, ref, computed } from 'vue';
 
 import DexBreadcrumbs from '../components/dex-breadcrumbs.js';
 import DexTypeLink from '../components/dex-type-link.js';
 import DexMoveMethodPokemons from '../components/dex-move-method-pokemons.js';
 
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
+import { vTooltip, options } from 'floating-vue';
+options.themes.tooltip.delay.show = 0;
 
 const app = createApp({
     components: {

@@ -1,4 +1,4 @@
-const { createApp, ref, computed } = Vue;
+import { createApp, ref, computed } from 'vue';
 
 import DexBreadcrumbs from '../../components/dex-breadcrumbs.js';
 import DexTypeLink from '../../components/dex-type-link.js';

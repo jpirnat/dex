@@ -1,4 +1,4 @@
-const { ref, computed } = Vue;
+import { ref, computed } from 'vue';
 
 export default {
     name: 'battle-data-pokemon-items',

@@ -94,6 +94,22 @@
                 <input type="submit" value="Change Language" />
             </form>
         </footer>
+
+        <script type="importmap">
+            {
+                "imports": {
+                    "vue": "https://cdnjs.cloudflare.com/ajax/libs/vue/3.5.48/vue.esm-browser.prod.min.js",
+
+                    "floating-vue": "https://esm.sh/floating-vue@5.4.0?external=vue",
+
+                    "chart.js": "https://cdn.jsdelivr.net/npm/chart.js@4.6.5/+esm",
+                    "moment": "https://cdn.jsdelivr.net/npm/moment@2.31.0/+esm",
+                    "chartjs-adapter-moment": "https://cdnjs.cloudflare.com/ajax/libs/chartjs-adapter-moment/1.0.1/chartjs-adapter-moment.esm.min.js",
+
+                    "sweetalert2": "https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.27.2/sweetalert2.esm.all.min.js"
+                }
+            }
+        </script>
         {% block scripts %}
         {% endblock %}
     </body>

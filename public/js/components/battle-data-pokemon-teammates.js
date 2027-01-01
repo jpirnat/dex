@@ -1,7 +1,7 @@
-const { ref, computed } = Vue;
+import { ref, computed } from 'vue';
 
-const { vTooltip } = FloatingVue;
-FloatingVue.options.themes.tooltip.delay.show = 0;
+import { vTooltip, options } from 'floating-vue';
+options.themes.tooltip.delay.show = 0;
 
 export default {
     name: 'battle-data-pokemon-teammates',

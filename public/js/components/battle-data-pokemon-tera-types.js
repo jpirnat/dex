@@ -1,4 +1,4 @@
-const { ref, computed } = Vue;
+import { ref, computed } from 'vue';
 
 import DexTypeLink from './dex-type-link.js';
 
