@@ -69,7 +69,6 @@ const app = createApp({
 
             const response = await fetch('/battle-data/chart', {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: new Headers({
                     'Content-Type': 'application/json'
                 }),

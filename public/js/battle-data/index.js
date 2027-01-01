@@ -13,9 +13,7 @@ const app = createApp({
         const years = ref([]);
 
         const loadData = async function() {
-            const response = await fetch('/data/battle-data', {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data/battle-data');
             const json = await response.json();
 
             isFirstLoadComplete.value = true;

@@ -125,7 +125,6 @@ export default {
                 isLoading.value = true;
                 const response = await fetch('/battle-data/chart', {
                     method: 'POST',
-                    credentials: 'same-origin',
                     headers: new Headers({
                         'Content-Type': 'application/json',
                     }),

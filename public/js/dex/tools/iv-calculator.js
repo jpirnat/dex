@@ -170,9 +170,7 @@ const app = createApp({
         const loadData = async function() {
             const url = new URL(window.location);
 
-            const response = await fetch('/data' + url.pathname, {
-                credentials: 'same-origin',
-            });
+            const response = await fetch('/data' + url.pathname);
             const json = await response.json();
 
             if (!json.data) {
@@ -239,7 +237,6 @@ const app = createApp({
 
             const response = await fetch(url.pathname, {
                 method: 'POST',
-                credentials: 'same-origin',
                 headers: new Headers({
                     'Content-Type': 'application/json',
                 }),
